@@ -1,11 +1,13 @@
+import 'package:app/models/request/refresh_token_request.dart';
 import 'dart:async';
 
 import 'package:app/src/core/constant/constant.dart';
 import 'package:app/src/data/local/token_storage.dart';
 import 'package:app/src/data/network/app_logger.dart';
+import 'package:app/src/data/network/dio_factory.dart';
+import 'package:app/src/data/network/services/auth_service.dart';
 import 'package:app/src/feature/main_controller/main_controller.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart' hide Response;
 
 class ApiInterceptor extends Interceptor {
@@ -13,21 +15,13 @@ class ApiInterceptor extends Interceptor {
   static final List<Completer<String>> _pendingQueue = [];
 
   final TokenStorage _tokenStorage;
+
+  /// Has no interceptors, so refreshing and retrying never re-enter this one.
   final Dio _refreshDio;
 
   ApiInterceptor({required TokenStorage tokenStorage})
     : _tokenStorage = tokenStorage,
-      _refreshDio = Dio(
-        BaseOptions(
-          baseUrl: dotenv.env['BASE_URL'] ?? "",
-          connectTimeout: const Duration(seconds: 10),
-          receiveTimeout: const Duration(seconds: 10),
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-          },
-        ),
-      );
+      _refreshDio = createDio();
 
   @override
   void onRequest(
@@ -36,17 +30,16 @@ class ApiInterceptor extends Interceptor {
   ) async {
     final token = await _tokenStorage.getAccessToken();
 
+    if (token != null && !_isPublicPath(options.path)) {
+      options.headers['Authorization'] = 'Bearer $token';
+    }
+
     AppLogger.request(
       options.method,
       options.uri,
       options.headers,
       options.data,
     );
-
-    if (token != null &&
-        !Constants.apiPublicPaths.any((path) => options.path.contains(path))) {
-      options.headers['Authorization'] = 'Bearer $token';
-    }
 
     handler.next(options);
   }
@@ -56,7 +49,7 @@ class ApiInterceptor extends Interceptor {
     AppLogger.response(
       response.statusCode,
       response.requestOptions.path,
-      response,
+      response.data,
     );
     handler.next(response);
   }
@@ -66,39 +59,41 @@ class ApiInterceptor extends Interceptor {
     final statusCode = err.response?.statusCode;
 
     AppLogger.error(err.type.toString(), err.message, err.response?.data);
-    if (statusCode != 401) {
+    // A 401 from a public API (wrong password, ...) is not an expired session.
+    if (statusCode != 401 || _isPublicPath(err.requestOptions.path)) {
       return handler.next(err);
     }
 
-    if (err.requestOptions.path.contains('/auth/refresh')) {
-      await _onRefreshFailed();
+    final String newAccessToken;
+    try {
+      newAccessToken = _isRefreshing
+          ? await _waitForNewToken()
+          : await _startRefresh();
+    } catch (_) {
       return handler.next(err);
     }
 
-    final requestOptions = err.requestOptions;
-
-    if (_isRefreshing) {
-      try {
-        final newToken = await _waitForNewToken();
-        final response = await _retryRequest(requestOptions, newToken);
-        return handler.resolve(response);
-      } catch (e) {
-        return handler.next(err);
-      }
+    // A failed retry is an ordinary request error, not a reason to log out.
+    try {
+      handler.resolve(await _retryRequest(err.requestOptions, newAccessToken));
+    } on DioException catch (e) {
+      handler.next(e);
     }
+  }
 
+  bool _isPublicPath(String path) =>
+      Constants.apiPublicPaths.any(path.contains);
+
+  Future<String> _startRefresh() async {
     _isRefreshing = true;
-
     try {
       final newAccessToken = await _refreshToken();
-      await _tokenStorage.saveAccessToken(newAccessToken);
       _resolveQueue(newAccessToken);
-      final response = await _retryRequest(requestOptions, newAccessToken);
-      return handler.resolve(response);
-    } catch (e) {
+      return newAccessToken;
+    } catch (_) {
       _rejectQueue();
       await _onRefreshFailed();
-      return handler.next(err);
+      rethrow;
     } finally {
       _isRefreshing = false;
     }
@@ -128,25 +123,23 @@ class ApiInterceptor extends Interceptor {
     final refreshToken = await _tokenStorage.getRefreshToken();
     if (refreshToken == null) throw Exception('No refresh token');
 
-    final response = await _refreshDio.post(
-      '/auth/refresh',
-      data: {'refreshToken': refreshToken},
-    );
+    // The backend reports a rejected refresh token with HTTP 200 and an error
+    // statusCode in the body, so both have to be checked.
+    final response = await AuthService(
+      _refreshDio,
+    ).refreshToken(RefreshTokenRequest(refreshToken: refreshToken));
+    final accessToken = response.data?.accessToken;
+    if (!response.isSuccess || accessToken == null) {
+      throw Exception(response.message);
+    }
 
-    return response.data['access_token'] as String;
+    await _tokenStorage.saveAccessToken(accessToken);
+    return accessToken;
   }
 
   Future<Response> _retryRequest(RequestOptions options, String newToken) {
-    final retryDio = Dio(BaseOptions(baseUrl: dotenv.env['BASE_URL'] ?? ""));
-    return retryDio.request(
-      options.path,
-      data: options.data,
-      queryParameters: options.queryParameters,
-      options: Options(
-        method: options.method,
-        headers: {...options.headers, 'Authorization': 'Bearer $newToken'},
-      ),
-    );
+    options.headers['Authorization'] = 'Bearer $newToken';
+    return _refreshDio.fetch(options);
   }
 
   Future<void> _onRefreshFailed() async {

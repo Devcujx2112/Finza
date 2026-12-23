@@ -10,16 +10,15 @@ class BaseResponseData<T> {
     this.data,
   });
 
+  /// The parser is required by the code Retrofit generates.
   factory BaseResponseData.fromJson(
     Map<String, dynamic> json,
-    T Function(dynamic)? fromJsonT,
+    T Function(Object?) fromJsonT,
   ) {
     return BaseResponseData(
       message: json['message'] ?? '',
       statusCode: json['statusCode'] ?? 0,
-      data: json['data'] != null && fromJsonT != null
-          ? fromJsonT(json['data'])
-          : json['data'],
+      data: json['data'] != null ? fromJsonT(json['data']) : null,
     );
   }
 

@@ -37,6 +37,8 @@ class Constants {
     ApiPath.loginSocialMedia,
     ApiPath.trialAccount,
     ApiPath.sendOtp,
+    ApiPath.verifyOtp,
+    ApiPath.changePassword,
   ];
 
   static const String expenditureAnalysis = 'EXPENDITURE_ANALYSIS';

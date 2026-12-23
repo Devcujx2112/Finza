@@ -7,8 +7,7 @@ import 'package:app/models/onboarding/setup_user_budget_request_model.dart';
 import 'package:app/models/onboarding/spending_config_model.dart';
 import 'package:app/src/core/error/app_exception.dart';
 import 'package:app/src/core/error/error_handle.dart';
-import 'package:app/src/data/network/api_client.dart';
-import 'package:app/src/data/network/api_path.dart';
+import 'package:app/src/data/network/services/onboarding_service.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -41,7 +40,7 @@ class OnboardingSetupRepositoryImpl implements OnboardingSetupRepository {
 
   @override
   Future<bool> hasCompleted() async {
-    final prefs = await SharedPreferences.getInstance();  
+    final prefs = await SharedPreferences.getInstance();
     return (prefs.getString(_configKey) ?? '').isNotEmpty;
   }
 
@@ -54,11 +53,7 @@ class OnboardingSetupRepositoryImpl implements OnboardingSetupRepository {
   @override
   Future<bool> saveBudgetUser(List<SetupUserBudgetRequestModel> data) async {
     try {
-      final response = await Get.find<ApiClient>().post<String>(
-        path: ApiPath.saveBudget,
-        body: data.map((e) => e.toJson()).toList(),
-        fromJsonT: (data) => data?.toString() ?? '',
-      );
+      final response = await Get.find<OnboardingService>().saveBudget(data);
       return response.isSuccess;
     } on AppException {
       rethrow;
@@ -71,10 +66,8 @@ class OnboardingSetupRepositoryImpl implements OnboardingSetupRepository {
   Future<bool> saveSpendingConfig(SpendingConfig data) async {
     try {
       final request = SpendingConfigModel.fromEntity(data);
-      final response = await Get.find<ApiClient>().post<String>(
-        path: ApiPath.saveSpendingConfig,
-        body: request.toJson(),
-        fromJsonT: (data) => data,
+      final response = await Get.find<OnboardingService>().saveSpendingConfig(
+        request,
       );
       return response.isSuccess;
     } on AppException {
