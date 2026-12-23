@@ -41,7 +41,7 @@ class OnboardingSetupRepositoryImpl implements OnboardingSetupRepository {
 
   @override
   Future<bool> hasCompleted() async {
-    final prefs = await SharedPreferences.getInstance();
+    final prefs = await SharedPreferences.getInstance();  
     return (prefs.getString(_configKey) ?? '').isNotEmpty;
   }
 

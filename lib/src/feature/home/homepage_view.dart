@@ -3,6 +3,7 @@ import 'package:app/l10n/app_localizations.dart';
 import 'package:app/router/router_name.dart';
 import 'package:app/src/core/color/app_colors.dart';
 import 'package:app/src/core/widget/adaptive_page.dart';
+import 'package:app/src/feature/bottom_bar/bottom_bar_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -164,34 +165,208 @@ class _HomepageViewState extends State<HomepageView> with AdaptivePage {
     );
   }
 
+  void _goToBudget() {
+    if (Get.isRegistered<BottomBarController>()) {
+      Get.find<BottomBarController>().changeTap(2);
+    } else {
+      Get.toNamed(RouterName.budget);
+    }
+  }
+
+  void _goToSchedule() {
+    if (Get.isRegistered<BottomBarController>()) {
+      Get.find<BottomBarController>().changeTap(1);
+    } else {
+      Get.toNamed(RouterName.schedule);
+    }
+  }
+
+  void _goToSpendingPlan() {
+    Get.toNamed(RouterName.spendingPatternEdit);
+  }
+
+  void _showBalanceSummary(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final appLocal = AppLocalizations.of(context);
+
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        return Container(
+          decoration: BoxDecoration(
+            color: _surfaceColor(isDark),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+          ),
+          padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 32.h),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 36.w,
+                  height: 4.h,
+                  decoration: BoxDecoration(
+                    color: _secondaryText(isDark).withValues(alpha: 0.3),
+                    borderRadius: BorderRadius.circular(2.r),
+                  ),
+                ),
+              ),
+              SizedBox(height: 18.h),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Chi tiết tài chính',
+                    style: GoogleFonts.poppins(
+                      color: _primaryText(isDark),
+                      fontSize: 18.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => Navigator.pop(ctx),
+                    icon: Icon(
+                      Icons.close_rounded,
+                      color: _secondaryText(isDark),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 14.h),
+              _buildSummaryRow(
+                isDark: isDark,
+                label: appLocal?.totalBalance ?? 'Total Balance',
+                value: '\$7,783.00',
+                color: _primaryText(isDark),
+              ),
+              SizedBox(height: 10.h),
+              _buildSummaryRow(
+                isDark: isDark,
+                label: appLocal?.budget ?? 'Budget',
+                value: '\$20,000.00',
+                color: _primaryText(isDark),
+              ),
+              SizedBox(height: 10.h),
+              _buildSummaryRow(
+                isDark: isDark,
+                label: appLocal?.setupLedgerRemaining ?? 'Remaining Budget',
+                value: '\$12,217.00',
+                color: AppColors.primarySecondaryColor,
+              ),
+              SizedBox(height: 10.h),
+              _buildSummaryRow(
+                isDark: isDark,
+                label: 'Hạn mức chi tiêu / ngày',
+                value: '\$407.00/ngày',
+                color: AppColors.homeAccentBlue,
+              ),
+              SizedBox(height: 22.h),
+              SizedBox(
+                width: double.infinity,
+                height: 48.h,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(ctx);
+                    _goToBudget();
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primarySecondaryColor,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
+                  ),
+                  child: Text(
+                    'Quản lý ngân sách',
+                    style: GoogleFonts.poppins(
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildSummaryRow({
+    required bool isDark,
+    required String label,
+    required String value,
+    required Color color,
+  }) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+      decoration: BoxDecoration(
+        color: _softSurfaceColor(isDark),
+        borderRadius: BorderRadius.circular(14.r),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            label,
+            style: GoogleFonts.poppins(
+              color: _secondaryText(isDark),
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          Text(
+            value,
+            style: GoogleFonts.poppins(
+              color: color,
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildFinancialOverview(bool isDark) {
     final appLocal = AppLocalizations.of(context);
+    final isVi =
+        appLocal != null &&
+        Localizations.localeOf(context).languageCode == 'vi';
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildBalanceHero(isDark),
-        SizedBox(height: 18.h),
+        SizedBox(height: 16.h),
         Row(
           children: [
             Expanded(
               child: _buildFinanceStatCard(
                 isDark: isDark,
-                label: appLocal?.totalBalance ?? 'Total Balance',
-                value: '\$7,783.00',
-                icon: Icons.trending_up_rounded,
+                label: appLocal?.setupLedgerRemaining ?? 'Remaining Budget',
+                value: '\$12,217.00',
+                badge: isVi ? '70% khả dụng' : '70% left',
+                icon: Icons.savings_outlined,
                 iconColor: AppColors.primarySecondaryColor,
                 accentColor: AppColors.homeBalanceSoft,
+                onTap: _goToBudget,
               ),
             ),
             SizedBox(width: 12.w),
             Expanded(
               child: _buildFinanceStatCard(
                 isDark: isDark,
-                label: appLocal?.totalExpense ?? 'Total Expense',
-                value: '-\$1,187.40',
-                icon: Icons.trending_down_rounded,
+                label: isVi ? 'Hạn mức / ngày' : 'Daily Safe Spend',
+                value: '\$407.00/d',
+                badge: isVi ? 'Chu kỳ này' : '30-day pace',
+                icon: Icons.speed_rounded,
                 iconColor: AppColors.homeAccentBlue,
                 accentColor: AppColors.homeExpenseSoft,
+                onTap: _goToSpendingPlan,
               ),
             ),
           ],
@@ -202,136 +377,153 @@ class _HomepageViewState extends State<HomepageView> with AdaptivePage {
 
   Widget _buildBalanceHero(bool isDark) {
     final appLocal = AppLocalizations.of(context);
-    return Container(
-      padding: EdgeInsets.all(20.w),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppColors.homeHeroStart, AppColors.homeHeroEnd],
-        ),
-        borderRadius: BorderRadius.circular(28.r),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.homeHeroEnd.withValues(alpha: 0.22),
-            blurRadius: 24,
-            offset: const Offset(0, 14),
+    return GestureDetector(
+      onTap: _goToBudget,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        padding: EdgeInsets.all(20.w),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.homeHeroStart, AppColors.homeHeroEnd],
           ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      appLocal?.totalBalance ?? 'Total Balance',
-                      style: GoogleFonts.poppins(
-                        color: AppColors.white70,
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    SizedBox(height: 6.h),
-                    Text(
-                      '\$7,783.00',
-                      style: GoogleFonts.poppins(
-                        color: AppColors.whiteColor,
-                        fontSize: 32.sp,
-                        fontWeight: FontWeight.w700,
-                        height: 1.1,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                height: 42.r,
-                width: 42.r,
-                decoration: BoxDecoration(
-                  color: AppColors.whiteColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(14.r),
-                  border: Border.all(
-                    color: AppColors.whiteColor.withValues(alpha: 0.16),
-                    width: 1.w,
-                  ),
-                ),
-                child: Icon(
-                  Icons.account_balance_wallet_outlined,
-                  color: AppColors.whiteColor,
-                  size: 22.sp,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 22.h),
-          Row(
-            children: [
-              Expanded(child: _buildBudgetProgress()),
-              SizedBox(width: 14.w),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    appLocal?.budget ?? 'Budget',
-                    style: GoogleFonts.poppins(
-                      color: AppColors.white70,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  SizedBox(height: 2.h),
-                  Text(
-                    '\$20,000.00',
-                    style: GoogleFonts.poppins(
-                      color: AppColors.whiteColor,
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          SizedBox(height: 16.h),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 9.h),
-            decoration: BoxDecoration(
-              color: AppColors.whiteColor.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(16.r),
-              border: Border.all(
-                color: AppColors.whiteColor.withValues(alpha: 0.12),
-                width: 1.w,
-              ),
+          borderRadius: BorderRadius.circular(28.r),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.homeHeroEnd.withValues(alpha: 0.22),
+              blurRadius: 24,
+              offset: const Offset(0, 14),
             ),
-            child: Row(
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  Icons.check_circle_outline_rounded,
-                  color: AppColors.primarySecondaryColor,
-                  size: 18.sp,
-                ),
-                SizedBox(width: 8.w),
                 Expanded(
-                  child: Text(
-                    appLocal?.spendingProgressNotice(30) ??
-                        '30% of your expenses. Looks good.',
-                    style: GoogleFonts.poppins(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        appLocal?.totalBalance ?? 'Total Balance',
+                        style: GoogleFonts.poppins(
+                          color: AppColors.white70,
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      SizedBox(height: 6.h),
+                      Text(
+                        '\$7,783.00',
+                        style: GoogleFonts.poppins(
+                          color: AppColors.whiteColor,
+                          fontSize: 32.sp,
+                          fontWeight: FontWeight.w700,
+                          height: 1.1,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () => _showBalanceSummary(context),
+                  behavior: HitTestBehavior.opaque,
+                  child: Container(
+                    height: 42.r,
+                    width: 42.r,
+                    decoration: BoxDecoration(
+                      color: AppColors.whiteColor.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(14.r),
+                      border: Border.all(
+                        color: AppColors.whiteColor.withValues(alpha: 0.16),
+                        width: 1.w,
+                      ),
+                    ),
+                    child: Icon(
+                      Icons.account_balance_wallet_outlined,
                       color: AppColors.whiteColor,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
+                      size: 22.sp,
                     ),
                   ),
                 ),
               ],
             ),
-          ),
-        ],
+            SizedBox(height: 22.h),
+            Row(
+              children: [
+                Expanded(child: _buildBudgetProgress()),
+                SizedBox(width: 14.w),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      appLocal?.budget ?? 'Budget',
+                      style: GoogleFonts.poppins(
+                        color: AppColors.white70,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    SizedBox(height: 2.h),
+                    Text(
+                      '\$20,000.00',
+                      style: GoogleFonts.poppins(
+                        color: AppColors.whiteColor,
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            SizedBox(height: 16.h),
+            GestureDetector(
+              onTap: _goToBudget,
+              behavior: HitTestBehavior.opaque,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 9.h),
+                decoration: BoxDecoration(
+                  color: AppColors.whiteColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(
+                    color: AppColors.whiteColor.withValues(alpha: 0.12),
+                    width: 1.w,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.check_circle_outline_rounded,
+                      color: AppColors.primarySecondaryColor,
+                      size: 18.sp,
+                    ),
+                    SizedBox(width: 8.w),
+                    Expanded(
+                      child: Text(
+                        appLocal?.spendingProgressNotice(30) ??
+                            '30% of your expenses. Looks good.',
+                        style: GoogleFonts.poppins(
+                          color: AppColors.whiteColor,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    Icon(
+                      Icons.arrow_forward_ios_rounded,
+                      color: AppColors.white70,
+                      size: 12.sp,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -392,51 +584,96 @@ class _HomepageViewState extends State<HomepageView> with AdaptivePage {
     required IconData icon,
     required Color iconColor,
     required Color accentColor,
+    String? badge,
+    VoidCallback? onTap,
   }) {
-    return Container(
-      padding: EdgeInsets.all(14.w),
-      decoration: BoxDecoration(
-        color: _surfaceColor(isDark),
-        borderRadius: BorderRadius.circular(22.r),
-        border: Border.all(color: _borderColor(isDark), width: 1.w),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 34.r,
-            width: 34.r,
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.homeDarkSoftSurface : accentColor,
-              borderRadius: BorderRadius.circular(12.r),
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        padding: EdgeInsets.all(14.w),
+        decoration: BoxDecoration(
+          color: _surfaceColor(isDark),
+          borderRadius: BorderRadius.circular(22.r),
+          border: Border.all(color: _borderColor(isDark), width: 1.w),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.blackColor.withValues(
+                alpha: isDark ? 0.15 : 0.03,
+              ),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
             ),
-            child: Icon(icon, color: iconColor, size: 18.sp),
-          ),
-          SizedBox(height: 12.h),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.poppins(
-              color: _secondaryText(isDark),
-              fontSize: 11.sp,
-              fontWeight: FontWeight.w500,
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Container(
+                  height: 34.r,
+                  width: 34.r,
+                  decoration: BoxDecoration(
+                    color: isDark ? AppColors.homeDarkSoftSurface : accentColor,
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  child: Icon(icon, color: iconColor, size: 18.sp),
+                ),
+                if (badge != null)
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 3.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: iconColor.withValues(alpha: isDark ? 0.2 : 0.1),
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                    child: Text(
+                      badge,
+                      style: GoogleFonts.poppins(
+                        color: iconColor,
+                        fontSize: 10.sp,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  )
+                else
+                  Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 11.sp,
+                    color: _secondaryText(isDark).withValues(alpha: 0.4),
+                  ),
+              ],
             ),
-          ),
-          SizedBox(height: 4.h),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(
-              value,
+            SizedBox(height: 12.h),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: GoogleFonts.poppins(
-                color: _primaryText(isDark),
-                fontSize: 19.sp,
-                fontWeight: FontWeight.w700,
+                color: _secondaryText(isDark),
+                fontSize: 11.sp,
+                fontWeight: FontWeight.w500,
               ),
             ),
-          ),
-        ],
+            SizedBox(height: 4.h),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                value,
+                style: GoogleFonts.poppins(
+                  color: _primaryText(isDark),
+                  fontSize: 19.sp,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -483,19 +720,23 @@ class _HomepageViewState extends State<HomepageView> with AdaptivePage {
                       ],
                     ),
                   ),
-                  Container(
-                    height: 36.r,
-                    width: 36.r,
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? AppColors.homeDarkSoftSurface
-                          : AppColors.homeSoftSurface,
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
-                    child: Icon(
-                      Icons.tune_rounded,
-                      color: AppColors.primarySecondaryColor,
-                      size: 20.sp,
+                  GestureDetector(
+                    onTap: _goToSchedule,
+                    behavior: HitTestBehavior.opaque,
+                    child: Container(
+                      height: 36.r,
+                      width: 36.r,
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? AppColors.homeDarkSoftSurface
+                            : AppColors.homeSoftSurface,
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                      child: Icon(
+                        Icons.tune_rounded,
+                        color: AppColors.primarySecondaryColor,
+                        size: 20.sp,
+                      ),
                     ),
                   ),
                 ],
@@ -690,78 +931,82 @@ class _HomepageViewState extends State<HomepageView> with AdaptivePage {
           Expanded(
             child: Padding(
               padding: EdgeInsets.only(bottom: isLast ? 0 : 12.h),
-              child: Container(
-                padding: EdgeInsets.all(15.w),
-                decoration: BoxDecoration(
-                  color: itemColor,
-                  borderRadius: BorderRadius.circular(20.r),
-                  border: Border.all(
-                    color: item.isPrimary
-                        ? AppColors.transparentColor
-                        : _borderColor(isDark),
-                    width: 1.w,
+              child: GestureDetector(
+                onTap: _goToSchedule,
+                behavior: HitTestBehavior.opaque,
+                child: Container(
+                  padding: EdgeInsets.all(15.w),
+                  decoration: BoxDecoration(
+                    color: itemColor,
+                    borderRadius: BorderRadius.circular(20.r),
+                    border: Border.all(
+                      color: item.isPrimary
+                          ? AppColors.transparentColor
+                          : _borderColor(isDark),
+                      width: 1.w,
+                    ),
                   ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            item.title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.poppins(
-                              color: titleColor,
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.w700,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              item.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.poppins(
+                                color: titleColor,
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
-                        ),
-                        Icon(
-                          Icons.more_horiz_rounded,
-                          color: metaColor,
-                          size: 20.sp,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 4.h),
-                    Text(
-                      item.description,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.poppins(
-                        color: metaColor,
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w500,
-                        height: 1.35,
+                          Icon(
+                            Icons.more_horiz_rounded,
+                            color: metaColor,
+                            size: 20.sp,
+                          ),
+                        ],
                       ),
-                    ),
-                    SizedBox(height: 13.h),
-                    Wrap(
-                      spacing: 8.w,
-                      runSpacing: 8.h,
-                      children: [
-                        _buildScheduleMeta(
-                          icon: Icons.location_on_outlined,
-                          text: item.location,
-                          foregroundColor: metaColor,
-                          backgroundColor: item.isPrimary
-                              ? AppColors.whiteColor.withValues(alpha: 0.12)
-                              : _surfaceColor(isDark),
+                      SizedBox(height: 4.h),
+                      Text(
+                        item.description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.poppins(
+                          color: metaColor,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w500,
+                          height: 1.35,
                         ),
-                        _buildScheduleMeta(
-                          icon: Icons.person_outline_rounded,
-                          text: item.person,
-                          foregroundColor: metaColor,
-                          backgroundColor: item.isPrimary
-                              ? AppColors.whiteColor.withValues(alpha: 0.12)
-                              : _surfaceColor(isDark),
-                        ),
-                      ],
-                    ),
-                  ],
+                      ),
+                      SizedBox(height: 13.h),
+                      Wrap(
+                        spacing: 8.w,
+                        runSpacing: 8.h,
+                        children: [
+                          _buildScheduleMeta(
+                            icon: Icons.location_on_outlined,
+                            text: item.location,
+                            foregroundColor: metaColor,
+                            backgroundColor: item.isPrimary
+                                ? AppColors.whiteColor.withValues(alpha: 0.12)
+                                : _surfaceColor(isDark),
+                          ),
+                          _buildScheduleMeta(
+                            icon: Icons.person_outline_rounded,
+                            text: item.person,
+                            foregroundColor: metaColor,
+                            backgroundColor: item.isPrimary
+                                ? AppColors.whiteColor.withValues(alpha: 0.12)
+                                : _surfaceColor(isDark),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

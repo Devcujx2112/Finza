@@ -24,7 +24,5 @@ class OnboardingSetupGate {
   }
 
   static Future<void> enterApp({bool? hasSetupSpendingConfig}) async =>
-      Get.offAllNamed(
-        await routeAfterAuth(hasSetupSpendingConfig: hasSetupSpendingConfig),
-      );
+      Get.offAllNamed(await routeAfterAuth(hasSetupSpendingConfig: false));
 }
