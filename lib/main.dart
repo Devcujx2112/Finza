@@ -7,7 +7,10 @@ import 'package:app/src/feature/main_controller/main_controller.dart';
 import 'package:app/src/feature/widget/draggable_ai_chat_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:app/src/data/network/api_client.dart';
+import 'package:app/src/data/network/api_interceptor.dart';
+import 'package:app/src/data/network/dio_factory.dart';
+import 'package:app/src/data/network/services/auth_service.dart';
+import 'package:app/src/data/network/services/onboarding_service.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -19,7 +22,12 @@ void main() async {
   await Firebase.initializeApp();
   debugPrint("Firebase initialized successfully");
 
-  Get.put(ApiClient());
+  final dio = createDio()
+    ..interceptors.add(
+      ApiInterceptor(tokenStorage: SecureTokenStorage.instance),
+    );
+  Get.put(AuthService(dio));
+  Get.put(OnboardingService(dio));
   final mainController = Get.put(
     MainController(SecureTokenStorage.instance),
     permanent: true,

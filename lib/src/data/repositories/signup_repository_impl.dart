@@ -1,35 +1,27 @@
+import 'package:app/models/request/register_request.dart';
+import 'package:app/models/request/send_otp_request.dart';
+import 'package:app/models/request/verify_otp_request.dart';
+import 'package:app/models/request/change_password_request.dart';
 import 'package:app/domain/entities/user/user.dart';
 import 'package:app/domain/repositories/signup_repository.dart';
-import 'package:app/models/user/user_model.dart';
 import 'package:app/src/core/error/app_exception.dart';
 import 'package:app/src/core/error/error_handle.dart';
-import 'package:app/src/data/network/api_client.dart';
-import 'package:app/src/data/network/api_path.dart';
+import 'package:app/src/data/network/services/auth_service.dart';
 import 'package:get/get.dart';
 
 class SignupRepositoryImpl extends SignupRepository {
   @override
   Future<User?> register(User user) async {
     try {
-      final request = UserModel(
-        role: user.role,
-        userId: user.userId,
-        avatar: user.avatar,
-        refreshToken: user.refreshToken,
-        accessToken: user.accessToken,
+      final request = RegisterRequest(
         email: user.email,
         password: user.password,
-        phoneNumber: user.phoneNumber,
         fullName: user.fullName,
+        phoneNumber: user.phoneNumber,
         dateOfBirth: user.dateOfBirth,
-        hasSetupSpendingConfig: false,
       );
 
-      final response = await Get.find<ApiClient>().post<UserModel>(
-        path: ApiPath.register,
-        body: request.toJson(),
-        fromJsonT: (data) => UserModel.fromJson(data),
-      );
+      final response = await Get.find<AuthService>().register(request);
 
       if (response.isSuccess) {
         return response.data?.toEntity();
@@ -49,13 +41,9 @@ class SignupRepositoryImpl extends SignupRepository {
   @override
   Future<bool?> forgotPassword(String? email) async {
     try {
-      final request = {"email": email};
+      final request = SendOtpRequest(email: email);
 
-      final response = await Get.find<ApiClient>().post<String>(
-        path: ApiPath.sendOtp,
-        body: request,
-        fromJsonT: (data) => data,
-      );
+      final response = await Get.find<AuthService>().sendOtp(request);
 
       if (response.isSuccess) {
         return true;
@@ -74,13 +62,9 @@ class SignupRepositoryImpl extends SignupRepository {
   @override
   Future<bool?> verifyOtp(String? email, String? otp) async {
     try {
-      final request = {"email": email, "otp": otp};
+      final request = VerifyOtpRequest(email: email, otp: otp);
 
-      final response = await Get.find<ApiClient>().post<String>(
-        path: ApiPath.verifyOtp,
-        body: request,
-        fromJsonT: (data) => data,
-      );
+      final response = await Get.find<AuthService>().verifyOtp(request);
 
       if (response.isSuccess) {
         return true;
@@ -99,12 +83,8 @@ class SignupRepositoryImpl extends SignupRepository {
   @override
   Future<bool> changePassword(String? email, String? password) async {
     try {
-      final request = {"email": email, "password": password};
-      final response = await Get.find<ApiClient>().post<String>(
-        path: ApiPath.changePassword,
-        body: request,
-        fromJsonT: (data) => data,
-      );
+      final request = ChangePasswordRequest(email: email, password: password);
+      final response = await Get.find<AuthService>().changePassword(request);
       return response.isSuccess;
     } on AppException {
       rethrow;

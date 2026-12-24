@@ -15,6 +15,7 @@ class UserModel {
   String? avatar;
   String? accessToken;
   String? refreshToken;
+  @JsonKey(defaultValue: false)
   bool hasSetupSpendingConfig;
 
   UserModel({
