@@ -397,6 +397,55 @@ class _ChangeRow extends StatelessWidget {
   }
 }
 
+// --- One amount -----------------------------------------------------------
+
+/// Edits a single figure. Returns null when dismissed.
+Future<double?> showPlanAmountSheet(
+  BuildContext context, {
+  required SpendingPatternTokens tokens,
+  required String title,
+  required double initialAmount,
+}) {
+  var amount = initialAmount;
+  return showModalBottomSheet<double>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (sheetContext) {
+      final l10n = AppLocalizations.of(sheetContext)!;
+      return _SheetFrame(
+        tokens: tokens,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Text(title, style: tokens.text(18, weight: FontWeight.w700)),
+              SizedBox(height: 16.h),
+              PlanAmountField(
+                tokens: tokens,
+                value: initialAmount,
+                autofocus: true,
+                semanticLabel: title,
+                textInputAction: TextInputAction.done,
+                onChanged: (value) => amount = value,
+              ),
+              SizedBox(height: 22.h),
+              PlanSheetActions(
+                tokens: tokens,
+                cancelLabel: l10n.cancel,
+                confirmLabel: l10n.save,
+                onCancel: () => Navigator.of(sheetContext).pop(),
+                onConfirm: () => Navigator.of(sheetContext).pop(amount),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
 // --- Add or edit one entry -------------------------------------------------
 
 /// What the entry sheet hands back.

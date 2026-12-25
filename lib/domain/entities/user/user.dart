@@ -12,6 +12,10 @@ class User extends Equatable {
   final String accessToken;
   final String refreshToken;
   final bool hasSetupSpendingConfig;
+  final String accountTier;
+  final DateTime? trialEndsAt;
+
+  bool get isTrial => accountTier == 'TRIAL';
 
   const User({
     required this.userId,
@@ -25,6 +29,8 @@ class User extends Equatable {
     required this.accessToken,
     required this.refreshToken,
     required this.hasSetupSpendingConfig,
+    this.accountTier = '',
+    this.trialEndsAt,
   });
 
   @override
@@ -39,5 +45,7 @@ class User extends Equatable {
     accessToken,
     refreshToken,
     hasSetupSpendingConfig,
+    accountTier,
+    trialEndsAt,
   ];
 }

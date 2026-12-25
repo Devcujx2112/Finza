@@ -6,41 +6,13 @@ class LoginUsecase {
 
   final LoginRepository _loginRepository;
 
-  Future<User?> login(String email, String password) async {
-    return await _loginRepository.login(email, password);
-  }
+  Future<User?> login(String identifier, String password) =>
+      _loginRepository.login(identifier, password);
 
-  Future<User?> loginWithGoogle({
-    required String provider,
-    required String idToken,
-  }) async {
-    return await _loginRepository.loginWithGoogle(
-      provider: provider,
-      idToken: idToken,
-    );
-  }
+  Future<User?> loginWithSocial(
+    SocialCredential credential, {
+    String? trialAction,
+  }) => _loginRepository.loginWithSocial(credential, trialAction: trialAction);
 
-  Future<User?> loginWithFacebook({
-    required String provider,
-    required String accessToken,
-  }) async {
-    return await _loginRepository.loginWithFacebook(
-      provider: provider,
-      accessToken: accessToken,
-    );
-  }
-
-  Future<User?> loginWithApple({
-    required String provider,
-    required String idToken,
-  }) async {
-    return await _loginRepository.loginWithApple(
-      provider: provider,
-      idToken: idToken,
-    );
-  }
-
-  Future<User?> trialAccount() async {
-    return await _loginRepository.trialAccount();
-  }
+  Future<User?> trialAccount() => _loginRepository.trialAccount();
 }

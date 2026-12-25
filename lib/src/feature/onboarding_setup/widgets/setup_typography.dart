@@ -1,90 +1,56 @@
+import 'package:app/src/core/util/design_unit.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_palette.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class SetupText {
   const SetupText._();
 
-  static TextStyle question(SetupPalette palette) => GoogleFonts.poppins(
-    color: palette.primaryText,
-    fontSize: 25.sp,
-    fontWeight: FontWeight.w700,
-    height: 1.32,
-    letterSpacing: -0.3,
-  );
-
-  static TextStyle description(SetupPalette palette) => GoogleFonts.poppins(
-    color: palette.secondaryText,
-    fontSize: 13.5.sp,
-    fontWeight: FontWeight.w400,
-    height: 1.6,
-  );
-
-  static TextStyle optionTitle(SetupPalette palette) => GoogleFonts.poppins(
-    color: palette.primaryText,
-    fontSize: 15.sp,
-    fontWeight: FontWeight.w600,
-    height: 1.3,
-  );
-
-  static TextStyle optionBody(SetupPalette palette) => GoogleFonts.poppins(
-    color: palette.secondaryText,
-    fontSize: 12.5.sp,
-    fontWeight: FontWeight.w400,
-    height: 1.5,
-  );
-
-  static TextStyle sectionTitle(SetupPalette palette) => GoogleFonts.poppins(
-    color: palette.primaryText,
-    fontSize: 16.sp,
-    fontWeight: FontWeight.w600,
-    height: 1.35,
-  );
-
-  static TextStyle amount(SetupPalette palette) => GoogleFonts.poppins(
-    color: palette.accentStrong,
-    fontSize: 28.sp,
-    fontWeight: FontWeight.w700,
-    height: 1.2,
-    letterSpacing: -0.5,
-  );
-
-  static TextStyle fieldLabel(SetupPalette palette) => GoogleFonts.poppins(
-    color: palette.secondaryText,
-    fontSize: 12.5.sp,
-    fontWeight: FontWeight.w500,
-  );
-
-  static TextStyle ledgerLabel(SetupPalette palette) => GoogleFonts.poppins(
-    color: palette.secondaryText,
-    fontSize: 13.5.sp,
-    fontWeight: FontWeight.w400,
-  );
-
-  static TextStyle ledgerValue(SetupPalette palette) => GoogleFonts.poppins(
-    color: palette.primaryText,
-    fontSize: 13.5.sp,
-    fontWeight: FontWeight.w500,
-  );
-
-  static TextStyle stepCounter(SetupPalette palette) => GoogleFonts.poppins(
-    color: palette.secondaryText,
-    fontSize: 13.sp,
-    fontWeight: FontWeight.w500,
-  );
-
-  static TextStyle button(Color color) => GoogleFonts.poppins(
+  static TextStyle _style(
+    Color color,
+    double size,
+    FontWeight weight,
+    double height,
+  ) => TextStyle(
+    fontFamily: 'Roboto',
     color: color,
-    fontSize: 15.5.sp,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 0.1,
+    fontSize: size.dp,
+    fontWeight: weight,
+    height: height,
   );
 
-  static TextStyle validation(SetupPalette palette) => GoogleFonts.poppins(
-    color: palette.errorText,
-    fontSize: 12.5.sp,
-    fontWeight: FontWeight.w500,
-    height: 1.45,
-  );
+  static TextStyle question(SetupPalette palette) =>
+      _style(palette.primaryText, 24, FontWeight.w700, 1.25);
+
+  static TextStyle description(SetupPalette palette) =>
+      _style(palette.secondaryText, 15, FontWeight.w400, 1.4);
+
+  static TextStyle optionTitle(SetupPalette palette) =>
+      _style(palette.primaryText, 16, FontWeight.w700, 1.3);
+
+  static TextStyle optionBody(SetupPalette palette) =>
+      _style(palette.secondaryText, 14, FontWeight.w400, 1.4);
+
+  static TextStyle sectionTitle(SetupPalette palette) =>
+      _style(palette.primaryText, 16, FontWeight.w700, 1.35);
+
+  static TextStyle amount(SetupPalette palette) =>
+      _style(palette.primaryText, 30, FontWeight.w700, 1.2);
+
+  static TextStyle fieldLabel(SetupPalette palette) =>
+      _style(palette.secondaryText, 13, FontWeight.w500, 1.4);
+
+  static TextStyle ledgerLabel(SetupPalette palette) =>
+      _style(palette.secondaryText, 14, FontWeight.w400, 1.4);
+
+  static TextStyle ledgerValue(SetupPalette palette) =>
+      _style(palette.primaryText, 14, FontWeight.w500, 1.4);
+
+  static TextStyle stepCounter(SetupPalette palette) =>
+      _style(palette.secondaryText, 14, FontWeight.w500, 1.4);
+
+  static TextStyle validation(SetupPalette palette) =>
+      _style(palette.errorText, 13, FontWeight.w500, 1.4);
+
+  static TextStyle button(Color color) =>
+      _style(color, 16, FontWeight.w700, 1.4);
 }

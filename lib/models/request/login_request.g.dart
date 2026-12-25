@@ -7,4 +7,10 @@ part of 'login_request.dart';
 // **************************************************************************
 
 Map<String, dynamic> _$LoginRequestToJson(LoginRequest instance) =>
-    <String, dynamic>{'email': instance.email, 'password': instance.password};
+    <String, dynamic>{
+      'identifier': instance.identifier,
+      'password': instance.password,
+      'deviceId': instance.deviceId,
+      'platform': instance.platform,
+      'deviceName': instance.deviceName,
+    };

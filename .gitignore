@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Khóa riêng, không đưa vào git
+key/
+*.p8

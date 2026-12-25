@@ -7,7 +7,9 @@ import 'package:app/src/feature/onboarding_setup/widgets/setup_labels.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_palette.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_typography.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:app/src/core/util/design_unit.dart';
+import 'package:app/src/feature/onboarding_setup/widgets/allocation_list.dart';
+import 'package:intl/intl.dart';
 
 class CompletionStep extends StatelessWidget {
   const CompletionStep({
@@ -23,17 +25,23 @@ class CompletionStep extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final body = controller.isMidCycle
-        ? l10n.setupMidCycleBody(controller.resolvedCycleStartDay.toString())
+        ? l10n.setupMidCycleBody(
+            DateFormat('d/M/yyyy').format(controller.nextCycleStart),
+          )
         : l10n.setupReviewBody;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(l10n.setupReviewTitle, style: SetupText.question(palette)),
-        SizedBox(height: 10.h),
+        SizedBox(height: 8.dp),
         Text(body, style: SetupText.description(palette)),
-        SizedBox(height: 28.h),
+        SizedBox(height: 22.dp),
         _SummaryCard(controller: controller, palette: palette),
+        if (controller.mode.value == ExpenseManagementMode.budget) ...<Widget>[
+          SizedBox(height: 14.dp),
+          AllocationList(controller: controller, palette: palette),
+        ],
       ],
     );
   }
@@ -54,12 +62,9 @@ class _SummaryCard extends StatelessWidget {
 
     return SetupPanel(
       palette: palette,
-      padding: EdgeInsets.fromLTRB(18.w, 16.h, 18.w, 16.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Text(l10n.setupSummaryTitle, style: SetupText.sectionTitle(palette)),
-          SizedBox(height: 10.h),
           if (mode != null)
             SetupLedgerRow(
               palette: palette,

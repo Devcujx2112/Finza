@@ -1,5 +1,9 @@
 import 'package:app/src/feature/onboarding_setup/widgets/setup_palette.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_typography.dart';
+import 'package:app/src/core/util/design_unit.dart';
+import 'package:app/src/core/widget/app_button.dart';
+import 'package:app/src/core/widget/app_scaffold.dart';
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -79,54 +83,47 @@ class SetupHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final progress = stepCount <= 0 ? 0.0 : stepNumber / stepCount;
+    // A single question is not counted.
+    final counted = stepCount > 1;
+    final progress = counted ? stepNumber / stepCount : 0.0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         SizedBox(
-          height: 44.h,
+          height: 48.dp,
           child: Row(
             children: <Widget>[
               if (canGoBack)
                 Semantics(
-                  button: true,
                   label: backLabel,
-                  child: SetupPressable(
-                    onTap: onBack,
-                    scale: 0.9,
-                    child: Padding(
-                      padding: EdgeInsets.only(right: 12.w),
-                      child: Icon(
-                        Icons.arrow_back_rounded,
-                        size: 22.sp,
-                        color: palette.primaryText,
-                      ),
-                    ),
-                  ),
+                  child: AppBackButton(onPressed: onBack),
                 ),
               const Spacer(),
-              Text(
-                '$stepNumber / $stepCount',
-                style: SetupText.stepCounter(palette),
-              ),
+              if (counted)
+                Text(
+                  '$stepNumber / $stepCount',
+                  style: SetupText.stepCounter(palette),
+                ),
             ],
           ),
         ),
-        SizedBox(height: 4.h),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(999.r),
-          child: TweenAnimationBuilder<double>(
-            tween: Tween<double>(begin: 0, end: progress.clamp(0.0, 1.0)),
-            duration: SetupMotion.resolve(context, SetupMotion.stepChange),
-            curve: SetupMotion.curve,
-            builder: (context, value, child) => LinearProgressIndicator(
-              value: value,
-              minHeight: 3.h,
-              backgroundColor: palette.progressTrack,
-              valueColor: AlwaysStoppedAnimation<Color>(palette.accentStrong),
+        if (counted) ...<Widget>[
+          SizedBox(height: 10.dp),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(3),
+            child: TweenAnimationBuilder<double>(
+              tween: Tween<double>(begin: 0, end: progress.clamp(0.0, 1.0)),
+              duration: SetupMotion.resolve(context, SetupMotion.stepChange),
+              curve: SetupMotion.curve,
+              builder: (context, value, child) => LinearProgressIndicator(
+                value: value,
+                minHeight: 5.dp,
+                backgroundColor: palette.progressTrack,
+                valueColor: AlwaysStoppedAnimation<Color>(palette.actionFill),
+              ),
             ),
           ),
-        ),
+        ],
       ],
     );
   }
@@ -168,6 +165,7 @@ class SetupSelectionTile extends StatelessWidget {
     required this.palette,
     this.description,
     this.icon,
+    this.compact = false,
   });
 
   final String title;
@@ -177,8 +175,12 @@ class SetupSelectionTile extends StatelessWidget {
   final VoidCallback onTap;
   final SetupPalette palette;
 
+  /// The smaller card used for a yes/no style choice.
+  final bool compact;
+
   @override
   Widget build(BuildContext context) {
+    final box = (compact ? 44 : 48).dp;
     return Semantics(
       button: true,
       selected: isSelected,
@@ -187,24 +189,32 @@ class SetupSelectionTile extends StatelessWidget {
         child: AnimatedContainer(
           duration: SetupMotion.resolve(context, SetupMotion.selection),
           curve: SetupMotion.curve,
-          padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 16.h),
+          padding: EdgeInsets.all((compact ? 14 : 16).dp),
           decoration: BoxDecoration(
-            color: isSelected ? palette.accentSoft : palette.fieldSurface,
-            borderRadius: BorderRadius.circular(16.r),
+            color: palette.fieldSurface,
+            borderRadius: BorderRadius.circular(16.dp),
             border: Border.all(
-              color: isSelected ? palette.accent : palette.border,
-              width: isSelected ? 1.5.w : 1.w,
+              color: isSelected ? palette.actionFill : palette.border,
+              width: isSelected ? 1.8 : 1,
             ),
           ),
           child: Row(
             children: <Widget>[
               if (icon != null) ...<Widget>[
-                Icon(
-                  icon,
-                  size: 22.sp,
-                  color: isSelected ? palette.accent : palette.secondaryText,
+                Container(
+                  width: box,
+                  height: box,
+                  decoration: BoxDecoration(
+                    color: palette.accentSoft,
+                    borderRadius: BorderRadius.circular(16.dp),
+                  ),
+                  child: Icon(
+                    icon,
+                    size: (compact ? 22 : 24).dp,
+                    color: palette.accent,
+                  ),
                 ),
-                SizedBox(width: 14.w),
+                SizedBox(width: (compact ? 12 : 14).dp),
               ],
               Expanded(
                 child: Column(
@@ -212,58 +222,31 @@ class SetupSelectionTile extends StatelessWidget {
                   children: <Widget>[
                     Text(title, style: SetupText.optionTitle(palette)),
                     if (description != null) ...<Widget>[
-                      SizedBox(height: 4.h),
-                      Text(description!, style: SetupText.optionBody(palette)),
+                      SizedBox(height: 3.dp),
+                      Text(
+                        description!,
+                        style: compact
+                            ? SetupText.optionBody(
+                                palette,
+                              ).copyWith(fontSize: 13.dp)
+                            : SetupText.optionBody(palette),
+                      ),
                     ],
                   ],
                 ),
               ),
-              SizedBox(width: 14.w),
-              SetupSelectionMark(isSelected: isSelected, palette: palette),
+              SizedBox(width: 8.dp),
+              Icon(
+                isSelected
+                    ? CupertinoIcons.checkmark_circle_fill
+                    : CupertinoIcons.circle,
+                size: 24.dp,
+                color: isSelected ? palette.accent : palette.border,
+              ),
             ],
           ),
         ),
       ),
-    );
-  }
-}
-
-class SetupSelectionMark extends StatelessWidget {
-  const SetupSelectionMark({
-    super.key,
-    required this.isSelected,
-    required this.palette,
-    this.size,
-  });
-
-  final bool isSelected;
-  final SetupPalette palette;
-  final double? size;
-
-  @override
-  Widget build(BuildContext context) {
-    final diameter = size ?? 22.r;
-    return AnimatedContainer(
-      duration: SetupMotion.resolve(context, SetupMotion.selection),
-      curve: SetupMotion.curve,
-      height: diameter,
-      width: diameter,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: isSelected ? palette.accent : Colors.transparent,
-        shape: BoxShape.circle,
-        border: Border.all(
-          color: isSelected ? palette.accent : palette.controlOutline,
-          width: 1.5.w,
-        ),
-      ),
-      child: isSelected
-          ? Icon(
-              Icons.check_rounded,
-              size: diameter * 0.6,
-              color: palette.onAccent,
-            )
-          : const SizedBox.shrink(),
     );
   }
 }
@@ -275,12 +258,14 @@ class SetupChoiceChip extends StatelessWidget {
     required this.isSelected,
     required this.onTap,
     required this.palette,
+    this.width,
   });
 
   final String label;
   final bool isSelected;
   final VoidCallback onTap;
   final SetupPalette palette;
+  final double? width;
 
   @override
   Widget build(BuildContext context) {
@@ -293,30 +278,28 @@ class SetupChoiceChip extends StatelessWidget {
         child: AnimatedContainer(
           duration: SetupMotion.resolve(context, SetupMotion.selection),
           curve: SetupMotion.curve,
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+          width: width,
+          constraints: BoxConstraints(minHeight: 52.dp),
+          padding: EdgeInsets.symmetric(horizontal: 8.dp, vertical: 8.dp),
           decoration: BoxDecoration(
-            color: isSelected ? palette.accentSoft : palette.fieldSurface,
-            borderRadius: BorderRadius.circular(14.r),
+            color: isSelected ? palette.actionFill : palette.fieldSurface,
+            borderRadius: BorderRadius.circular(16.dp),
             border: Border.all(
-              color: isSelected ? palette.accent : palette.border,
-              width: isSelected ? 1.5.w : 1.w,
+              color: isSelected ? palette.actionFill : palette.border,
             ),
           ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              if (isSelected) ...<Widget>[
-                Icon(Icons.check_rounded, size: 15.sp, color: palette.accent),
-                SizedBox(width: 6.w),
-              ],
-              Text(
-                label,
-                style: SetupText.optionTitle(palette).copyWith(
-                  fontSize: 13.5.sp,
-                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                ),
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: SetupText.optionTitle(palette).copyWith(
+                fontSize: 15.dp,
+                fontWeight: FontWeight.w500,
+                color: isSelected ? palette.onAccent : palette.primaryText,
               ),
-            ],
+            ),
           ),
         ),
       ),
@@ -341,58 +324,12 @@ class SetupPrimaryButton extends StatelessWidget {
   final bool isBusy;
 
   @override
-  Widget build(BuildContext context) {
-    final isActive = isEnabled && !isBusy;
-    return Semantics(
-      button: true,
-      enabled: isActive,
-      label: label,
-      child: SetupPressable(
-        onTap: isActive ? onTap : null,
-        child: AnimatedContainer(
-          duration: SetupMotion.resolve(context, SetupMotion.selection),
-          curve: SetupMotion.curve,
-          height: 54.h,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: isActive ? palette.actionFill : palette.actionDisabledFill,
-            borderRadius: BorderRadius.circular(16.r),
-            boxShadow: isActive
-                ? <BoxShadow>[
-                    BoxShadow(
-                      color: palette.actionFill.withValues(alpha: 0.18),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ]
-                : null,
-          ),
-          child: isBusy
-              ? SizedBox(
-                  height: 20.r,
-                  width: 20.r,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.2,
-                    valueColor: AlwaysStoppedAnimation<Color>(
-                      palette.actionDisabledLabel,
-                    ),
-                  ),
-                )
-              : Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: SetupText.button(
-                    isActive
-                        ? palette.actionLabel
-                        : palette.actionDisabledLabel,
-                  ),
-                ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => AppButton(
+    label: label,
+    isEnabled: isEnabled,
+    isLoading: isBusy,
+    onPressed: onTap,
+  );
 }
 
 enum SetupMessageTone { guidance, error }
@@ -471,10 +408,12 @@ class SetupPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: padding ?? EdgeInsets.symmetric(horizontal: 18.w, vertical: 6.h),
+      padding:
+          padding ?? EdgeInsets.symmetric(horizontal: 16.dp, vertical: 8.dp),
       decoration: BoxDecoration(
         color: palette.fieldSurface,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(16.dp),
+        border: Border.all(color: palette.border),
       ),
       child: child,
     );
@@ -517,7 +456,7 @@ class SetupLedgerRow extends StatelessWidget {
             style: isTotal
                 ? SetupText.ledgerValue(palette).copyWith(
                     color: palette.accentStrong,
-                    fontSize: 16.sp,
+                    fontSize: 17.dp,
                     fontWeight: FontWeight.w700,
                   )
                 : SetupText.ledgerValue(palette),

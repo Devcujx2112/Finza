@@ -111,7 +111,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dateOfBirth => 'Date of Birth';
 
   @override
-  String get confirmPassword => 'Confirm Password';
+  String get confirmPassword => 'Confirm password';
 
   @override
   String get exampleFullName => 'Vu Tung Duong';
@@ -168,7 +168,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirmNewPassword => 'Confirm New Password';
 
   @override
-  String get changePassword => 'Change Password';
+  String get changePassword => 'Change password';
 
   @override
   String get confirm => 'Confirm';
@@ -234,7 +234,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validatorFormSignUp => 'Please fill in all the information';
 
   @override
-  String get errorLoginGoogle => 'Error logging in with Google, please try again';
+  String get errorLoginGoogle => 'Google sign-in failed, please try again';
 
   @override
   String get errorLoginFacebook => 'Error logging in with Facebook, please try again';
@@ -267,7 +267,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verifyOtpSuccess => 'OTP authentication successful.';
 
   @override
-  String get changePasswordSuccess => 'Password changed successfully';
+  String get changePasswordSuccess => 'Password changed.';
 
   @override
   String get changePasswordFail => 'Failed to change password; please try again';
@@ -307,6 +307,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logout => 'Log out';
+
+  @override
+  String get logoutConfirmMessage => 'Are you sure you want to log out?';
 
   @override
   String get deleteAccount => 'Delete account';
@@ -589,9 +592,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupCustomDay => 'Pick a day';
 
   @override
-  String get setupCustomDayHint => 'Days 29 to 31 move to the last day in shorter months.';
-
-  @override
   String get setupIncomeTitle => 'What is your total monthly income?';
 
   @override
@@ -732,6 +732,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupCustomCategoryAmountLabel => 'Monthly budget';
 
   @override
+  String get setupErrorIncome => 'Enter a monthly income greater than 0.';
+
+  @override
   String get setupErrorSavingGoal => 'Your saving goal needs to be lower than your monthly income.';
 
   @override
@@ -743,13 +746,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String setupErrorAllocationUnder(String amount) {
-    return '$amount of the remaining budget is not allocated yet.';
-  }
-
-  @override
-  String setupMidCycleBody(String day) {
-    return 'Finza records and analyses what you spend in the meantime. Your budget plan switches on from day $day, when the new cycle begins.';
+  String setupMidCycleBody(String date) {
+    return 'Finza records and analyses what you spend in the meantime. Your budget plan switches on from $date, when the new cycle begins.';
   }
 
   @override
@@ -757,14 +755,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String setupDoneAnalyticsBody(String day) {
-    return 'Your reporting cycle starts on day $day. You can adjust it later in settings.';
+    return 'Your reporting cycle starts $day. You can adjust it later in settings.';
   }
 
   @override
   String get setupDoneCta => 'Start using Finza';
-
-  @override
-  String get setupSummaryTitle => 'Your setup';
 
   @override
   String get setupSummaryMode => 'Mode';
@@ -1002,6 +997,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spendingPatternRemoveFixed => 'Remove expense';
 
   @override
+  String get spendingPatternIncomeSection => 'Income and saving';
+
+  @override
+  String get spendingPatternUsed => 'Planned';
+
+  @override
+  String get spendingPatternOver => 'Over budget';
+
+  @override
   String get spendingPatternEditTitle => 'Edit budget';
 
   @override
@@ -1069,8 +1073,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupWelcomeTitle => 'Welcome to Finza';
 
   @override
-  String setupWelcomeMidCycleBody(String day) {
-    return 'Finza tracks your spending from today. Your budget plan starts on day $day, when the new cycle begins.';
+  String setupWelcomeMidCycleBody(String date) {
+    return 'Finza tracks your spending from today. Your budget plan starts on $date, when the new cycle begins.';
   }
 
   @override
@@ -1080,38 +1084,380 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupReviewBody => 'Check everything before saving. You can go back and change any answer.';
 
   @override
-  String get trialNoticeBadge => 'Trial Account';
+  String get trialNoticeTitle => '3-day trial';
 
   @override
-  String get trialNoticeTitle => 'Finza Trial Experience';
+  String get trialNoticeAnalyticsTitle => 'Spending analysis';
 
   @override
-  String get trialNoticeSubtitle => 'You are experiencing the trial version of Finza. Here are the features available for your trial account:';
+  String get trialNoticeAnalyticsDesc => 'Record income and spending, with reports per pay cycle.';
 
   @override
-  String get trialNoticeAnalyticsTitle => 'Expense Analytics';
+  String get trialNoticeBudgetTitle => 'Budget management';
 
   @override
-  String get trialNoticeAnalyticsBadge => 'Available';
+  String get trialNoticeBudgetDesc => 'Needs a full account.';
 
   @override
-  String get trialNoticeAnalyticsDesc => 'Track income, cash flow, and analyze spending intelligently based on your payday cycle.';
+  String get trialNoticeContinue => 'Choose payday';
 
   @override
-  String get trialNoticeBudgetTitle => 'Budget Management';
+  String get trialNoticeCreateAccount => 'Create a full account';
 
   @override
-  String get trialNoticeBudgetBadge => 'Account Required';
+  String get noticeSuccess => 'Success';
 
   @override
-  String get trialNoticeBudgetDesc => 'Trial mode does not support budget management. Please create an account if you wish to use budget management.';
+  String get noticeWarning => 'Warning';
 
   @override
-  String get trialNoticeCycleHint => 'Next, you will set up your monthly payday to start your expense analytics cycle.';
+  String get noticeError => 'Error';
 
   @override
-  String get trialNoticeContinue => 'Set Up Payday';
+  String get close => 'Close';
 
   @override
-  String get trialNoticeCreateAccount => 'Register Full Account';
+  String get togglePassword => 'Show or hide password';
+
+  @override
+  String get loginTitle => 'Welcome back';
+
+  @override
+  String get loginSubtitle => 'Log in to see this cycle\'s spending.';
+
+  @override
+  String get identifierLabel => 'Email or phone number';
+
+  @override
+  String get enterPasswordHint => 'Enter your password';
+
+  @override
+  String get rememberAccount => 'Remember me';
+
+  @override
+  String get noAccountQuestion => 'No account?';
+
+  @override
+  String get haveAccountQuestion => 'Have an account?';
+
+  @override
+  String get signUpTitle => 'Create account';
+
+  @override
+  String get signUpSubtitle => 'Takes about a minute.';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get fullNameHint => 'Alex Nguyen';
+
+  @override
+  String get chooseDate => 'Select a date';
+
+  @override
+  String get passwordHelp => 'At least 6 characters';
+
+  @override
+  String get errorNameRequired => 'Enter your full name';
+
+  @override
+  String get errorNameLength => 'Use 2 to 50 characters';
+
+  @override
+  String get errorEmailRequired => 'Enter your email';
+
+  @override
+  String get errorEmailInvalid => 'Invalid email';
+
+  @override
+  String get errorPhoneRequired => 'Enter your phone number';
+
+  @override
+  String get errorPhoneInvalid => 'Invalid phone number';
+
+  @override
+  String get errorBirthDateRequired => 'Select your date of birth';
+
+  @override
+  String get errorBirthDateRange => 'Choose a date between 1900 and today';
+
+  @override
+  String get errorPasswordRequired => 'Enter a password';
+
+  @override
+  String get errorPasswordLength => 'Use 6 to 72 characters';
+
+  @override
+  String get errorLoginPasswordRequired => 'Enter your password';
+
+  @override
+  String get errorIdentifierRequired => 'Enter your email or phone number';
+
+  @override
+  String get errorIdentifierInvalid => 'Invalid email or phone number';
+
+  @override
+  String get errorConfirmRequired => 'Enter the password again';
+
+  @override
+  String get errorConfirmMismatch => 'Passwords don\'t match';
+
+  @override
+  String get errorLoginApple => 'Apple sign-in failed, please try again';
+
+  @override
+  String get loginSuccess => 'Logged in.';
+
+  @override
+  String get wrongCredentials => 'Wrong email, phone number or password.';
+
+  @override
+  String get phoneAlreadyExists => 'This phone number is already registered.';
+
+  @override
+  String get socialAccountNoPassword => 'This account signs in with Google, Facebook or Apple.';
+
+  @override
+  String get otpExpired => 'The code has expired';
+
+  @override
+  String get passwordSameAsOld => 'The new password must differ from the current one.';
+
+  @override
+  String get resetSessionExpired => 'This step has expired. Request a new code.';
+
+  @override
+  String get otpTooMany => 'Too many attempts. Try again later.';
+
+  @override
+  String otpTooManyWait(int seconds) {
+    return 'Too many attempts. Try again in $seconds seconds.';
+  }
+
+  @override
+  String get trialUsed => 'This device has already used its trial. Create an account to continue.';
+
+  @override
+  String get checkEmailTitle => 'Check your email';
+
+  @override
+  String codeSentTo(String email) {
+    return 'Enter the 6-digit code sent to $email';
+  }
+
+  @override
+  String get enterCode => '6-digit code';
+
+  @override
+  String codeValidFor(String time) {
+    return 'Code expires in $time';
+  }
+
+  @override
+  String get codeExpired => 'The code has expired';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String get useAnotherEmail => 'Use a different email';
+
+  @override
+  String get registerSuccess => 'Account created. Log in to continue.';
+
+  @override
+  String get upgradeSuccess => 'Account created. Your data has been kept.';
+
+  @override
+  String get forgotPasswordDescription => 'Enter your account email. We\'ll send a 6-digit code to reset your password.';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get newPasswordTitle => 'Set a new password';
+
+  @override
+  String get newPasswordDescription => 'Other signed-in devices will be logged out.';
+
+  @override
+  String get newPasswordLabel => 'New password';
+
+  @override
+  String get sessionReplacedTitle => 'Signed in on another device';
+
+  @override
+  String sessionReplacedBody(String device, String time) {
+    return 'Your account was just used on $device at $time. If this wasn\'t you, change your password now.';
+  }
+
+  @override
+  String get sessionReplacedBodyShort => 'Your account was used on another device.';
+
+  @override
+  String get loginAgain => 'Log in again';
+
+  @override
+  String get sessionDisputeTitle => 'Was that you?';
+
+  @override
+  String sessionDisputeBody(String device, String time, String until) {
+    return 'Your account was just used on $device at $time. If this wasn\'t you, sign that device out before $until.';
+  }
+
+  @override
+  String get sessionDisputeConfirm => 'Yes, it was me';
+
+  @override
+  String get sessionDisputeDeny => 'No, it wasn\'t me';
+
+  @override
+  String get socialReverifyTitle => 'Confirm it\'s you';
+
+  @override
+  String socialReverifyBody(String provider) {
+    return 'Sign in with $provider again to sign the other device out.';
+  }
+
+  @override
+  String trialUntil(String time, String date) {
+    return 'Until $time, $date';
+  }
+
+  @override
+  String get trialNoticeLockHint => 'After the trial, the app locks until you create an account.';
+
+  @override
+  String get trialEndingSoon => 'Ending soon';
+
+  @override
+  String get trialExpired => 'Expired';
+
+  @override
+  String get trialTimeLeft => 'Time left';
+
+  @override
+  String get hoursUnit => 'hours';
+
+  @override
+  String get minutesUnit => 'min';
+
+  @override
+  String get trialEndedTitle => 'Your trial has ended';
+
+  @override
+  String trialDeadline(String time, String date) {
+    return 'Create an account before $time on $date to keep going.';
+  }
+
+  @override
+  String get trialChooseHow => 'Choose how to continue. Your data is still here.';
+
+  @override
+  String get trialKeepTitle => 'Create account, keep data';
+
+  @override
+  String get trialKeepBody => 'Sign up and carry over your records.';
+
+  @override
+  String get trialNewTitle => 'Start a new account';
+
+  @override
+  String get trialNewBody => 'Delete trial data and go to Log in.';
+
+  @override
+  String get later => 'Later';
+
+  @override
+  String get deleteTrialTitle => 'Delete trial data?';
+
+  @override
+  String get deleteTrialBody => 'All records are deleted now and can\'t be recovered. You\'ll then return to Log in.';
+
+  @override
+  String get deleteTrialConfirm => 'Delete and go to Log in';
+
+  @override
+  String get trialKeepData => 'Keep data';
+
+  @override
+  String get trialEmailExistsTitle => 'This email has an account';
+
+  @override
+  String get trialEmailExistsBody => 'Signing in to it deletes your trial data, which can\'t be recovered.';
+
+  @override
+  String get trialEmailExistsConfirm => 'Delete trial data and log in';
+
+  @override
+  String get trialPushTitle => 'Your trial is ending';
+
+  @override
+  String get trialPushBody => 'Create an account to keep your records.';
+
+  @override
+  String get pushChannelName => 'Account alerts';
+
+  @override
+  String setupAllocationManualHeading(String amount) {
+    return 'Split the remaining $amount';
+  }
+
+  @override
+  String get setupAllocationManualHint => 'What no category takes stays in Unallocated.';
+
+  @override
+  String setupOverBy(String amount) {
+    return 'Over by $amount';
+  }
+
+  @override
+  String setupShortMonthHint(int day) {
+    return 'In months without day $day, the cycle starts on the last day.';
+  }
+
+  @override
+  String get setupAlwaysLastDay => 'The cycle always starts on the last day of the month.';
+
+  @override
+  String setupNextCycles(String dates) {
+    return 'Next three cycles: $dates';
+  }
+
+  @override
+  String get setupCountryLabel => 'Where are you paid?';
+
+  @override
+  String get setupCountryVietnam => 'Vietnam';
+
+  @override
+  String get setupCountryOther => 'Another country';
+
+  @override
+  String get setupOpeningTitle => 'How much is left until your next payday?';
+
+  @override
+  String setupOpeningDescription(String date) {
+    return 'The money you have to spend until $date.';
+  }
+
+  @override
+  String get setupOpeningFieldLabel => 'Money left';
+
+  @override
+  String setupDayPhrase(int day) {
+    return 'on day $day';
+  }
+
+  @override
+  String get setupLastDayPhrase => 'on the last day of the month';
 }

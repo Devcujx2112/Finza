@@ -93,7 +93,6 @@ class SpendingPatternEditController extends GetxController {
     SpendingPatternIssue.negativeAmount,
     SpendingPatternIssue.customCategoryNameMissing,
     SpendingPatternIssue.allocationOverBudget,
-    SpendingPatternIssue.allocationUnderBudget,
   });
 
   // --- Edits ---------------------------------------------------------------

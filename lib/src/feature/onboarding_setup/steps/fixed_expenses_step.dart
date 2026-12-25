@@ -6,10 +6,11 @@ import 'package:app/src/feature/onboarding_setup/widgets/setup_controls.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_currency.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_palette.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_typography.dart';
+import 'package:app/src/core/util/design_unit.dart';
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class FixedExpensesStep extends StatelessWidget {
   const FixedExpensesStep({
@@ -47,7 +48,8 @@ class FixedExpensesStep extends StatelessWidget {
           backgroundColor: palette.primaryText,
           content: Text(
             l10n.setupFixedRemoved(expense.name),
-            style: GoogleFonts.poppins(
+            style: TextStyle(
+              fontFamily: 'Roboto',
               color: palette.pageBackground,
               fontSize: 13.sp,
               fontWeight: FontWeight.w500,
@@ -76,7 +78,7 @@ class FixedExpensesStep extends StatelessWidget {
           description: l10n.setupFixedDescription,
           palette: palette,
         ),
-        SizedBox(height: 32.h),
+        SizedBox(height: 22.dp),
         Obx(() {
           final expenses = controller.fixedExpenses;
           if (expenses.isEmpty) {
@@ -84,16 +86,25 @@ class FixedExpensesStep extends StatelessWidget {
           }
           return Column(
             children: <Widget>[
-              for (final expense in expenses) ...<Widget>[
-                _FixedExpenseRow(
-                  palette: palette,
-                  expense: expense,
-                  onEdit: () => _edit(context, expense),
-                  onRemove: () => _remove(context, expense),
+              SetupPanel(
+                palette: palette,
+                child: Column(
+                  children: <Widget>[
+                    for (final (index, expense)
+                        in expenses.indexed) ...<Widget>[
+                      if (index > 0)
+                        Container(height: 1, color: palette.border),
+                      _FixedExpenseRow(
+                        palette: palette,
+                        expense: expense,
+                        onEdit: () => _edit(context, expense),
+                        onRemove: () => _remove(context, expense),
+                      ),
+                    ],
+                  ],
                 ),
-                SetupHairline(palette: palette),
-              ],
-              SizedBox(height: 4.h),
+              ),
+              SizedBox(height: 12.dp),
               _TotalRow(palette: palette, total: controller.totalFixedExpenses),
             ],
           );
@@ -162,6 +173,20 @@ class _FixedExpenseRow extends StatelessWidget {
   final VoidCallback onEdit;
   final VoidCallback onRemove;
 
+  /// A familiar mark for the usual bills, read from what the user typed.
+  static IconData _iconFor(String name) {
+    final text = name.toLowerCase();
+    bool has(List<String> words) => words.any(text.contains);
+    if (has(const ['internet', 'wifi', 'mạng'])) return CupertinoIcons.wifi;
+    if (has(const ['điện', 'nước', 'electric', 'water'])) {
+      return CupertinoIcons.bolt_fill;
+    }
+    if (has(const ['nhà', 'phòng', 'rent', 'house'])) {
+      return CupertinoIcons.house_fill;
+    }
+    return CupertinoIcons.doc_text_fill;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -169,6 +194,20 @@ class _FixedExpenseRow extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 4.h),
       child: Row(
         children: <Widget>[
+          Container(
+            width: 40.dp,
+            height: 40.dp,
+            decoration: BoxDecoration(
+              color: palette.accentSoft,
+              borderRadius: BorderRadius.circular(12.dp),
+            ),
+            child: Icon(
+              _iconFor(expense.name),
+              size: 20.dp,
+              color: palette.accent,
+            ),
+          ),
+          SizedBox(width: 12.dp),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -191,13 +230,13 @@ class _FixedExpenseRow extends StatelessWidget {
           ),
           _RowAction(
             palette: palette,
-            icon: Icons.edit_outlined,
+            icon: CupertinoIcons.pencil,
             label: l10n.edit,
             onTap: onEdit,
           ),
           _RowAction(
             palette: palette,
-            icon: Icons.delete_outline_rounded,
+            icon: CupertinoIcons.trash,
             label: l10n.delete,
             onTap: onRemove,
             color: palette.errorText,
@@ -256,15 +295,15 @@ class _TotalRow extends StatelessWidget {
           Expanded(
             child: Text(
               l10n.setupFixedTotal,
-              style: SetupText.ledgerLabel(palette),
+              style: SetupText.optionTitle(palette).copyWith(fontSize: 15.dp),
             ),
           ),
           Text(
             SetupCurrency.format(total),
             style: SetupText.ledgerValue(palette).copyWith(
               color: palette.accentStrong,
-              fontSize: 15.sp,
-              fontWeight: FontWeight.w600,
+              fontSize: 17.dp,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
@@ -296,7 +335,11 @@ class _AddTile extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              Icon(Icons.add_rounded, size: 20.sp, color: palette.accentStrong),
+              Icon(
+                CupertinoIcons.add,
+                size: 20.sp,
+                color: palette.accentStrong,
+              ),
               SizedBox(width: 8.w),
               Text(
                 l10n.setupFixedAdd,

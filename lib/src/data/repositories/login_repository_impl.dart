@@ -1,110 +1,86 @@
-import 'package:app/models/request/login_request.dart';
-import 'package:app/models/request/social_login_request.dart';
 import 'package:app/domain/entities/user/user.dart';
 import 'package:app/domain/repositories/login_repository.dart';
+import 'package:app/models/request/device_request.dart';
+import 'package:app/models/request/login_request.dart';
+import 'package:app/models/request/social_login_request.dart';
 import 'package:app/models/user/user_model.dart';
-import 'package:app/src/core/error/app_exception.dart';
-import 'package:app/src/core/error/error_handle.dart';
-import 'package:app/src/data/local/token_storage.dart';
 import 'package:app/src/data/base_response/base_response_data.dart';
+import 'package:app/src/data/local/device_info.dart';
+import 'package:app/src/data/local/token_storage.dart';
 import 'package:app/src/data/network/services/auth_service.dart';
+import 'package:app/src/data/network/session_manager.dart';
+import 'package:app/src/data/repositories/api_call.dart';
 import 'package:get/get.dart';
 
 class LoginRepositoryImpl extends LoginRepository {
-  @override
-  Future<User?> login(String email, String password) async {
-    try {
-      final request = LoginRequest(email: email, password: password);
+  AuthService get _service => Get.find<AuthService>();
 
-      return await _startSession(await Get.find<AuthService>().login(request));
-    } on AppException {
-      rethrow;
-    } catch (e) {
-      throw ErrorHandler.handle(e);
-    }
+  @override
+  Future<User?> login(String identifier, String password) async {
+    final device = await DeviceInfo.read();
+    return _startSession(
+      await apiCall(
+        () => _service.login(
+          LoginRequest(
+            identifier: identifier,
+            password: password,
+            deviceId: device.deviceId,
+            platform: device.platform,
+            deviceName: device.deviceName,
+          ),
+        ),
+      ),
+    );
   }
 
   @override
-  Future<User?> loginWithGoogle({
-    required String provider,
-    required String idToken,
+  Future<User?> loginWithSocial(
+    SocialCredential credential, {
+    String? trialAction,
   }) async {
-    try {
-      final request = SocialLoginRequest(provider: provider, idToken: idToken);
-
-      return await _startSession(
-        await Get.find<AuthService>().loginSocial(request),
-      );
-    } on AppException {
-      rethrow;
-    } catch (e) {
-      throw ErrorHandler.handle(e);
-    }
-  }
-
-  @override
-  Future<User?> loginWithFacebook({
-    required String provider,
-    required String accessToken,
-  }) async {
-    try {
-      final request = SocialLoginRequest(
-        provider: provider,
-        accessToken: accessToken,
-      );
-
-      return await _startSession(
-        await Get.find<AuthService>().loginSocial(request),
-      );
-    } on AppException {
-      rethrow;
-    } catch (e) {
-      throw ErrorHandler.handle(e);
-    }
-  }
-
-  @override
-  Future<User?> loginWithApple({
-    required String provider,
-    required String idToken,
-  }) async {
-    try {
-      final request = SocialLoginRequest(provider: provider, idToken: idToken);
-
-      return await _startSession(
-        await Get.find<AuthService>().loginSocial(request),
-      );
-    } on AppException {
-      rethrow;
-    } catch (e) {
-      throw ErrorHandler.handle(e);
-    }
+    final device = await DeviceInfo.read();
+    final token = trialAction == null
+        ? null
+        : await SecureTokenStorage.instance.getAccessToken();
+    return _startSession(
+      await apiCall(
+        () => _service.loginSocial(
+          SocialLoginRequest(
+            provider: credential.provider.name.toUpperCase(),
+            idToken: credential.idToken,
+            accessToken: credential.accessToken,
+            fullName: credential.fullName,
+            trialAction: trialAction,
+            deviceId: device.deviceId,
+            platform: device.platform,
+            deviceName: device.deviceName,
+          ),
+          token == null ? null : 'Bearer $token',
+        ),
+      ),
+    );
   }
 
   @override
   Future<User?> trialAccount() async {
-    try {
-      return await _startSession(await Get.find<AuthService>().trialAccount());
-    } on AppException {
-      rethrow;
-    } catch (e) {
-      throw ErrorHandler.handle(e);
-    }
+    final device = await DeviceInfo.read();
+    return _startSession(
+      await apiCall(
+        () => _service.trialAccount(
+          TrialRequest(
+            deviceId: device.deviceId,
+            platform: device.platform,
+            deviceName: device.deviceName,
+          ),
+        ),
+      ),
+    );
   }
 
   Future<User?> _startSession(BaseResponseData<UserModel> response) async {
-    if (!response.isSuccess) {
-      throw AppException(
-        statusCode: response.statusCode,
-        message: response.message,
-      );
-    }
-    await SecureTokenStorage.instance.saveAccessToken(
-      response.data?.accessToken ?? "",
-    );
-    await SecureTokenStorage.instance.saveRefreshToken(
-      response.data?.refreshToken ?? "",
-    );
-    return response.data?.toEntity();
+    final model = response.data;
+    if (model == null) return null;
+    await SessionManager.instance.start(model);
+    return model.toEntity();
   }
 }

@@ -3,9 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>726909693389-1jstgh6gg32t0sh3vt2jvm5bfmv53pi1.apps.googleusercontent.com</string>
+	<string>726909693389-2tetp9rmd8nk9thsvc1hl4rg6s2l96un.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.726909693389-1jstgh6gg32t0sh3vt2jvm5bfmv53pi1</string>
+	<string>com.googleusercontent.apps.726909693389-2tetp9rmd8nk9thsvc1hl4rg6s2l96un</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>726909693389-d270sm412qdskfkv2vtq795ort48k6up.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
 	<string>AIzaSyBlrlshgB56NY0uiWYixTdtoPH9-UxLgOo</string>
 	<key>GCM_SENDER_ID</key>
@@ -13,7 +15,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.duongvu.finza</string>
+	<string>com.devcujx.finza.app</string>
 	<key>PROJECT_ID</key>
 	<string>finza-9253c</string>
 	<key>STORAGE_BUCKET</key>
@@ -29,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:726909693389:ios:d1422f2df2040b67ed6884</string>
+	<string>1:726909693389:ios:6c5292f023a64d7ded6884</string>
 </dict>
 </plist>

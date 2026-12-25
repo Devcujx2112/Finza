@@ -36,6 +36,8 @@ dependencies:
   cloud_firestore: ^6.4.1
   google_fonts: ^6.2.1
   retrofit: ^4.10.0
+  firebase_messaging: '>=16.2.2 <16.3.0'
+  device_info_plus: ^12.4.0
 
 dev_dependencies:
   flutter_test:

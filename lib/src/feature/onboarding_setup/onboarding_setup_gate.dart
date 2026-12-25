@@ -10,19 +10,35 @@ class OnboardingSetupGate {
     const OnboardingSetupRepositoryImpl(),
   );
 
-  static Future<String> routeAfterAuth({bool? hasSetupSpendingConfig}) async {
+  /// Where a signed-in account belongs. A trial account that has not set up
+  /// yet goes through its notice screen first.
+  static Future<String> routeAfterAuth({
+    bool? hasSetupSpendingConfig,
+    bool isTrial = false,
+  }) async {
+    final setup = isTrial ? RouterName.trialNotice : RouterName.onboardingSetup;
     if (hasSetupSpendingConfig != null) {
       if (!hasSetupSpendingConfig) {
         // Clear any old local setup cache from another user on this device
         await _usecase.resetSetup();
-        return RouterName.onboardingSetup;
+        return setup;
       }
       return RouterName.home;
     }
     final hasCompleted = await _usecase.hasCompletedSetup();
-    return hasCompleted ? RouterName.home : RouterName.onboardingSetup;
+    return hasCompleted ? RouterName.home : setup;
   }
 
-  static Future<void> enterApp({bool? hasSetupSpendingConfig}) async =>
-      Get.offAllNamed(await routeAfterAuth(hasSetupSpendingConfig: false));
+  static Future<void> enterApp({
+    bool? hasSetupSpendingConfig,
+    bool isTrial = false,
+  }) async {
+    // Not awaited: it completes only when that screen is popped.
+    Get.offAllNamed(
+      await routeAfterAuth(
+        hasSetupSpendingConfig: hasSetupSpendingConfig,
+        isTrial: isTrial,
+      ),
+    );
+  }
 }

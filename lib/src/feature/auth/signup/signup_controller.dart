@@ -1,117 +1,136 @@
-import 'package:app/domain/entities/country_code/country_code.dart';
-import 'package:app/domain/entities/user/user.dart';
+import 'package:app/domain/usecases/login_usecase.dart';
 import 'package:app/domain/usecases/signup_usecase.dart';
+import 'package:app/l10n/app_localizations.dart';
+import 'package:app/models/request/register_request.dart';
+import 'package:app/router/app_navigation.dart';
 import 'package:app/router/router_name.dart';
+import 'package:app/src/core/constant/validators.dart';
 import 'package:app/src/core/error/app_exception.dart';
-import 'package:app/src/data/local/token_storage.dart';
-import 'package:flutter/material.dart';
+import 'package:app/src/core/widget/app_notice.dart';
+import 'package:app/src/data/repositories/login_repository_impl.dart';
+import 'package:app/src/data/repositories/signup_repository_impl.dart';
+import 'package:app/src/feature/auth/social/social_auth_controller.dart';
+import 'package:app/src/feature/auth/widgets/form_field_state.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
-class SignupController extends GetxController {
-  SignupController(this._signupUsecase);
-
-  final SignupUsecase _signupUsecase;
-
-  final TextEditingController fullNameController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController =
-      TextEditingController();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController phoneNumberController = TextEditingController();
-  final TextEditingController dateOfBirthController = TextEditingController();
-
-  final fullNameFocus = FocusNode();
-  final emailFocus = FocusNode();
-  final phoneFocus = FocusNode();
-  final dateOfBirthFocus = FocusNode();
-  final passwordFocus = FocusNode();
-  final confirmPasswordFocus = FocusNode();
-  final isPickingDate = false.obs;
-
-  final touchedFields = <String>{}.obs;
-
-  final List<CountryCode> countries = CountryCode.countries;
-
-  RxString selectedDialCode = '+84'.obs;
-
-  Rx<bool> hidePassword = true.obs;
-  Rx<bool> hideConfirmPassword = true.obs;
-  Rx<bool> isLoading = false.obs;
-  final RxBool isSubmitted = false.obs;
-
-  void onFieldTouched(String fieldName) {
-    touchedFields.add(fieldName);
+class SignupController {
+  SignupController({
+    this.isUpgrade = false,
+    SignupUsecase? usecase,
+    LoginUsecase? loginUsecase,
+    DateTime Function()? clock,
+  }) : _usecase = usecase ?? SignupUsecase(SignupRepositoryImpl()),
+       clock = clock ?? DateTime.now {
+    social = SocialAuthController(
+      loginUsecase ?? LoginUsecase(LoginRepositoryImpl()),
+    );
+    birthDateField = AuthField(
+      (_) => Validators.birthDate(birthDate.value, today: this.clock()),
+      validateOnBlur: false,
+    );
   }
 
-  void unHidePassword() {
-    hidePassword.value = !hidePassword.value;
+  /// The trial account becomes the new account and keeps its data.
+  final bool isUpgrade;
+  final SignupUsecase _usecase;
+  final DateTime Function() clock;
+  late final SocialAuthController social;
+
+  final AuthField name = AuthField(Validators.name);
+  final AuthField email = AuthField(Validators.email);
+  final AuthField phone = AuthField(Validators.phone);
+  late final AuthField birthDateField;
+  final AuthField password = AuthField(Validators.password);
+
+  final Rxn<DateTime> birthDate = Rxn<DateTime>();
+  final RxBool hidePassword = true.obs;
+  final RxBool isLoading = false.obs;
+
+  List<AuthField> get _fields => <AuthField>[
+    name,
+    email,
+    phone,
+    birthDateField,
+    password,
+  ];
+
+  void setBirthDate(DateTime date) {
+    birthDate.value = date;
+    birthDateField.controller.text = DateFormat('dd/MM/yyyy').format(date);
+    birthDateField.check();
   }
 
-  void unHideConfirmPassword() {
-    hideConfirmPassword.value = !hideConfirmPassword.value;
+  RegisterRequest get request => RegisterRequest(
+    fullName: Validators.normalizeName(name.text),
+    email: Validators.normalizeEmail(email.text),
+    phoneNumber: Validators.normalizePhone(phone.text),
+    dateOfBirth: DateFormat('yyyy-MM-dd', 'en_US').format(birthDate.value!),
+    password: password.text,
+  );
+
+  /// The first field that is wrong, after checking them all.
+  AuthField? validateAll() {
+    final wrong = <AuthField>[
+      for (final field in _fields)
+        if (!field.check()) field,
+    ];
+    return wrong.firstOrNull;
   }
 
-  Future<void> register({
-    required Function showSuccess,
-    required Function(String errors) showError,
-    required GlobalKey<FormState> formKey,
-  }) async {
-    isSubmitted.value = true;
-    if (!formKey.currentState!.validate()) return;
-
-    isLoading.value = true;
-    try {
-      final user = User(
-        role: '',
-        userId: '',
-        avatar: '',
-        refreshToken: '',
-        accessToken: '',
-        email: emailController.text,
-        password: passwordController.text,
-        fullName: fullNameController.text,
-        phoneNumber: selectedDialCode.value + phoneNumberController.text,
-        dateOfBirth: dateOfBirthController.text,
-        hasSetupSpendingConfig: false,
-      );
-      final result = await _signupUsecase.register(user);
-      if (result != null) {
-        showSuccess();
-        await SecureTokenStorage.instance.saveRememberPassword(true);
-        await SecureTokenStorage.instance.saveEmail(user.email);
-        await SecureTokenStorage.instance.savePassword(user.password);
-        Get.offAllNamed(
-          RouterName.login,
-          parameters: {'email': user.email, 'password': user.password},
+  Future<void> submit(AppLocalizations l10n) async {
+    if (isLoading.value) return;
+    final wrong = validateAll();
+    if (wrong != null) {
+      final target = wrong.key.currentContext;
+      if (target != null) {
+        await Scrollable.ensureVisible(
+          target,
+          alignment: 0.1,
+          duration: const Duration(milliseconds: 250),
         );
       }
+      return;
+    }
+
+    isLoading.value = true;
+    AppNotice.dismiss();
+    final data = request;
+    try {
+      await _usecase.sendRegisterOtp(data.email);
+      Get.toNamed(
+        RouterName.verifyCode,
+        arguments: <String, dynamic>{
+          'purpose': 'register',
+          'email': data.email,
+          'request': data,
+          'upgrade': isUpgrade,
+        },
+      );
     } on AppException catch (e) {
-      showError(e.message);
+      showSignupError(e, data.email, l10n);
     } finally {
       isLoading.value = false;
     }
   }
 
-  @override
-  void onInit() {
-    super.onInit();
+  void dispose() {
+    for (final field in _fields) {
+      field.dispose();
+    }
   }
+}
 
-  @override
-  void onClose() {
-    fullNameController.dispose();
-    passwordController.dispose();
-    confirmPasswordController.dispose();
-    emailController.dispose();
-    phoneNumberController.dispose();
-    dateOfBirthController.dispose();
-
-    fullNameFocus.dispose();
-    emailFocus.dispose();
-    phoneFocus.dispose();
-    dateOfBirthFocus.dispose();
-    passwordFocus.dispose();
-    confirmPasswordFocus.dispose();
-    super.onClose();
+/// An email that is already registered comes with a way to sign in with it.
+void showSignupError(AppException e, String email, AppLocalizations l10n) {
+  if (e.statusCode == ApiCode.emailExists) {
+    AppNotice.exception(
+      e,
+      actionLabel: l10n.login,
+      onAction: () => openLogin(arguments: <String, dynamic>{'email': email}),
+    );
+  } else {
+    AppNotice.exception(e);
   }
 }

@@ -3,9 +3,9 @@ import 'package:app/gen/fonts.gen.dart';
 import 'package:app/l10n/app_localizations.dart';
 import 'package:app/router/router_name.dart';
 import 'package:app/src/core/color/app_colors.dart';
+import 'package:app/src/core/color/app_palette.dart';
 import 'package:app/src/core/widget/adaptive_page.dart';
 import 'package:app/src/feature/auth/main_auth/main_auth_controller.dart';
-import 'package:app/src/feature/widget/form_notification_message.dart';
 import 'package:app/src/feature/widget/loading_overlay.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -52,7 +52,7 @@ class _MainAuthState extends State<MainAuth> with AdaptivePage {
         isLoading: _controller.isLoading,
         showIndicator: true,
         child: Scaffold(
-          backgroundColor: AppColors.whiteColor,
+          backgroundColor: AppPalette.of(context).background,
           body: SafeArea(
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 28.w),
@@ -65,10 +65,13 @@ class _MainAuthState extends State<MainAuth> with AdaptivePage {
                     padding: EdgeInsets.all(28.w),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: const LinearGradient(
+                      gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
-                        colors: [AppColors.softGreenBg, AppColors.primaryColor],
+                        colors: [
+                          AppPalette.of(context).soft,
+                          AppPalette.of(context).card,
+                        ],
                       ),
                       boxShadow: [
                         BoxShadow(
@@ -98,7 +101,7 @@ class _MainAuthState extends State<MainAuth> with AdaptivePage {
                     appLocalizations.appName,
                     style: TextStyle(
                       fontFamily: FontFamily.roboto,
-                      color: AppColors.accentGreen,
+                      color: AppPalette.of(context).accent,
                       fontSize: 52.sp,
                       fontWeight: FontWeight.w900,
                       letterSpacing: 2.0,
@@ -125,7 +128,7 @@ class _MainAuthState extends State<MainAuth> with AdaptivePage {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontFamily: FontFamily.roboto,
-                      color: AppColors.subtitleGrey,
+                      color: AppPalette.of(context).muted,
                       fontSize: 15.sp,
                       fontWeight: FontWeight.w400,
                       letterSpacing: 0.3,
@@ -142,7 +145,7 @@ class _MainAuthState extends State<MainAuth> with AdaptivePage {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16.r),
                       gradient: const LinearGradient(
-                        colors: [AppColors.accentGreen, AppColors.buttonLogin],
+                        colors: [AppColors.setupAction, AppColors.homeHeroEnd],
                       ),
                       boxShadow: [
                         BoxShadow(
@@ -195,14 +198,14 @@ class _MainAuthState extends State<MainAuth> with AdaptivePage {
                       },
                       icon: Icon(
                         Icons.person_add_alt_1_rounded,
-                        color: AppColors.accentGreen,
+                        color: AppPalette.of(context).accent,
                         size: 22.sp,
                       ),
                       label: Text(
                         appLocalizations.signUp,
                         style: TextStyle(
                           fontFamily: FontFamily.roboto,
-                          color: AppColors.accentGreen,
+                          color: AppPalette.of(context).accent,
                           fontSize: 18.sp,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.5,
@@ -210,13 +213,13 @@ class _MainAuthState extends State<MainAuth> with AdaptivePage {
                       ),
                       style: OutlinedButton.styleFrom(
                         side: BorderSide(
-                          color: AppColors.accentGreen,
+                          color: AppPalette.of(context).accent,
                           width: 2.w,
                         ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16.r),
                         ),
-                        backgroundColor: AppColors.softGreenBg,
+                        backgroundColor: AppPalette.of(context).soft,
                       ),
                     ),
                   ),
@@ -226,13 +229,7 @@ class _MainAuthState extends State<MainAuth> with AdaptivePage {
                   GestureDetector(
                     onTap: () {
                       if (_controller.isLoading) return;
-                      _controller.trialAccount(
-                        showError: (message) => showFormMessageDialog(
-                          context,
-                          type: FormMessageType.error,
-                          title: message,
-                        ),
-                      );
+                      _controller.trialAccount(appLocalizations);
                     },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -240,7 +237,7 @@ class _MainAuthState extends State<MainAuth> with AdaptivePage {
                       children: [
                         Icon(
                           Icons.explore_outlined,
-                          color: AppColors.subtitleGrey,
+                          color: AppPalette.of(context).muted,
                           size: 18.sp,
                         ),
                         SizedBox(width: 6.w),
@@ -248,11 +245,11 @@ class _MainAuthState extends State<MainAuth> with AdaptivePage {
                           appLocalizations.tryAccount,
                           style: TextStyle(
                             fontFamily: FontFamily.roboto,
-                            color: AppColors.subtitleGrey,
+                            color: AppPalette.of(context).muted,
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w500,
                             decoration: TextDecoration.underline,
-                            decorationColor: AppColors.subtitleGrey,
+                            decorationColor: AppPalette.of(context).muted,
                           ),
                         ),
                       ],

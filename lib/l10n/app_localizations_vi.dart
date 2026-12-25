@@ -111,7 +111,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dateOfBirth => 'Ngày sinh';
 
   @override
-  String get confirmPassword => 'Xác nhận mật khẩu';
+  String get confirmPassword => 'Nhập lại mật khẩu';
 
   @override
   String get exampleFullName => 'Vu Tung Duong';
@@ -168,7 +168,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get confirmNewPassword => 'Xác nhận mật khẩu mới';
 
   @override
-  String get changePassword => 'Thay đổi mật khẩu';
+  String get changePassword => 'Đổi mật khẩu';
 
   @override
   String get confirm => 'Xác nhận';
@@ -201,7 +201,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get connectionTimeoutPleaseTryAgain => 'Kết nối quá chậm, vui lòng thử lại';
 
   @override
-  String get noNetworkConnection => 'Không có kết nối mạng, vui lòng kiểm tra kết nối mạng và thử lại';
+  String get noNetworkConnection => 'Mất kết nối. Kiểm tra mạng rồi thử lại.';
 
   @override
   String get requestCancelled => 'Yêu cầu đã bị huỷ';
@@ -234,7 +234,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get validatorFormSignUp => 'Vui lòng điền đầy đủ thông tin';
 
   @override
-  String get errorLoginGoogle => 'Lỗi khi đăng nhập bằng Goolge, vui lòng thử lại';
+  String get errorLoginGoogle => 'Đăng nhập bằng Google không thành công, vui lòng thử lại';
 
   @override
   String get errorLoginFacebook => 'Lỗi khi đăng nhập bằng Facebook, vui lòng thử lại';
@@ -267,7 +267,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get verifyOtpSuccess => 'Xác thực OTP thành công';
 
   @override
-  String get changePasswordSuccess => 'Thay đổi mật khẩu thành công';
+  String get changePasswordSuccess => 'Đổi mật khẩu thành công.';
 
   @override
   String get changePasswordFail => 'Thay đổi mật khẩu không thành công, vui lòng thử lại';
@@ -307,6 +307,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get logout => 'Đăng xuất';
+
+  @override
+  String get logoutConfirmMessage => 'Bạn có chắc muốn đăng xuất?';
 
   @override
   String get deleteAccount => 'Xóa tài khoản';
@@ -589,9 +592,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get setupCustomDay => 'Tự chọn ngày';
 
   @override
-  String get setupCustomDayHint => 'Ngày 29 đến 31 sẽ lùi về ngày cuối cùng của những tháng ngắn hơn.';
-
-  @override
   String get setupIncomeTitle => 'Tổng thu nhập hàng tháng của bạn là bao nhiêu?';
 
   @override
@@ -732,6 +732,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get setupCustomCategoryAmountLabel => 'Ngân sách mỗi tháng';
 
   @override
+  String get setupErrorIncome => 'Hãy nhập thu nhập hàng tháng lớn hơn 0.';
+
+  @override
   String get setupErrorSavingGoal => 'Mục tiêu tiết kiệm cần thấp hơn thu nhập hàng tháng của bạn.';
 
   @override
@@ -743,13 +746,8 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String setupErrorAllocationUnder(String amount) {
-    return 'Còn $amount trong ngân sách chưa được phân bổ.';
-  }
-
-  @override
-  String setupMidCycleBody(String day) {
-    return 'Trong thời gian này, hệ thống sẽ hỗ trợ ghi nhận và phân tích chi tiêu. Kế hoạch Quản lý Ngân sách sẽ được kích hoạt từ ngày $day, khi chu kỳ mới bắt đầu.';
+  String setupMidCycleBody(String date) {
+    return 'Trong thời gian này, hệ thống sẽ hỗ trợ ghi nhận và phân tích chi tiêu. Kế hoạch Quản lý Ngân sách sẽ được kích hoạt từ ngày $date, khi chu kỳ mới bắt đầu.';
   }
 
   @override
@@ -757,14 +755,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String setupDoneAnalyticsBody(String day) {
-    return 'Chu kỳ thống kê của bạn bắt đầu vào ngày $day. Bạn có thể điều chỉnh lại trong phần cài đặt.';
+    return 'Chu kỳ thống kê của bạn bắt đầu $day. Bạn có thể điều chỉnh lại trong phần cài đặt.';
   }
 
   @override
   String get setupDoneCta => 'Bắt đầu dùng Finza';
-
-  @override
-  String get setupSummaryTitle => 'Thiết lập của bạn';
 
   @override
   String get setupSummaryMode => 'Phương thức';
@@ -1002,6 +997,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get spendingPatternRemoveFixed => 'Xóa khoản chi';
 
   @override
+  String get spendingPatternIncomeSection => 'Thu nhập và tiết kiệm';
+
+  @override
+  String get spendingPatternUsed => 'Đã dùng cho kế hoạch';
+
+  @override
+  String get spendingPatternOver => 'Vượt ngân sách';
+
+  @override
   String get spendingPatternEditTitle => 'Chỉnh sửa ngân sách';
 
   @override
@@ -1069,8 +1073,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get setupWelcomeTitle => 'Chào mừng đến với Finza';
 
   @override
-  String setupWelcomeMidCycleBody(String day) {
-    return 'Finza ghi nhận chi tiêu của bạn từ hôm nay. Kế hoạch ngân sách bắt đầu từ ngày $day, khi chu kỳ mới đến.';
+  String setupWelcomeMidCycleBody(String date) {
+    return 'Finza ghi nhận chi tiêu của bạn từ hôm nay. Kế hoạch ngân sách bắt đầu từ ngày $date, khi chu kỳ mới đến.';
   }
 
   @override
@@ -1080,38 +1084,380 @@ class AppLocalizationsVi extends AppLocalizations {
   String get setupReviewBody => 'Kiểm tra lại trước khi lưu. Bạn có thể quay lại để sửa bất kỳ câu trả lời nào.';
 
   @override
-  String get trialNoticeBadge => 'Tài khoản dùng thử';
-
-  @override
-  String get trialNoticeTitle => 'Trải nghiệm Finza Dùng thử';
-
-  @override
-  String get trialNoticeSubtitle => 'Bạn đang trải nghiệm phiên bản dùng thử của Finza. Dưới đây là các tính năng áp dụng cho tài khoản của bạn:';
+  String get trialNoticeTitle => 'Dùng thử 3 ngày';
 
   @override
   String get trialNoticeAnalyticsTitle => 'Phân tích chi tiêu';
 
   @override
-  String get trialNoticeAnalyticsBadge => 'Khả dụng';
-
-  @override
-  String get trialNoticeAnalyticsDesc => 'Theo dõi thu chi, dòng tiền và phân tích chi tiêu thông minh theo chu kỳ nhận lương của bạn.';
+  String get trialNoticeAnalyticsDesc => 'Ghi thu chi và xem báo cáo theo kỳ lương.';
 
   @override
   String get trialNoticeBudgetTitle => 'Quản lý ngân sách';
 
   @override
-  String get trialNoticeBudgetBadge => 'Cần tài khoản';
-
-  @override
-  String get trialNoticeBudgetDesc => 'Chế độ dùng thử không hỗ trợ kế hoạch quản lý ngân sách. Vui lòng tạo tài khoản nếu muốn sử dụng chế độ này.';
-
-  @override
-  String get trialNoticeCycleHint => 'Tiếp theo, bạn sẽ thiết lập ngày nhận lương để bắt đầu chu kỳ phân tích chi tiêu.';
+  String get trialNoticeBudgetDesc => 'Cần tài khoản đầy đủ.';
 
   @override
   String get trialNoticeContinue => 'Chọn ngày nhận lương';
 
   @override
-  String get trialNoticeCreateAccount => 'Đăng ký tài khoản đầy đủ';
+  String get trialNoticeCreateAccount => 'Tạo tài khoản đầy đủ';
+
+  @override
+  String get noticeSuccess => 'Thành công';
+
+  @override
+  String get noticeWarning => 'Cảnh báo';
+
+  @override
+  String get noticeError => 'Lỗi';
+
+  @override
+  String get close => 'Đóng';
+
+  @override
+  String get togglePassword => 'Hiện hoặc ẩn mật khẩu';
+
+  @override
+  String get loginTitle => 'Chào mừng trở lại';
+
+  @override
+  String get loginSubtitle => 'Đăng nhập để xem chi tiêu kỳ này.';
+
+  @override
+  String get identifierLabel => 'Email hoặc số điện thoại';
+
+  @override
+  String get enterPasswordHint => 'Nhập mật khẩu';
+
+  @override
+  String get rememberAccount => 'Nhớ tài khoản';
+
+  @override
+  String get noAccountQuestion => 'Chưa có tài khoản?';
+
+  @override
+  String get haveAccountQuestion => 'Đã có tài khoản?';
+
+  @override
+  String get signUpTitle => 'Tạo tài khoản';
+
+  @override
+  String get signUpSubtitle => 'Một phút là xong.';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get fullNameHint => 'Nguyễn Văn An';
+
+  @override
+  String get chooseDate => 'Chọn ngày';
+
+  @override
+  String get passwordHelp => 'Ít nhất 6 ký tự';
+
+  @override
+  String get errorNameRequired => 'Vui lòng nhập họ và tên';
+
+  @override
+  String get errorNameLength => 'Họ và tên từ 2 đến 50 ký tự';
+
+  @override
+  String get errorEmailRequired => 'Vui lòng nhập email';
+
+  @override
+  String get errorEmailInvalid => 'Email không hợp lệ';
+
+  @override
+  String get errorPhoneRequired => 'Vui lòng nhập số điện thoại';
+
+  @override
+  String get errorPhoneInvalid => 'Số điện thoại không hợp lệ';
+
+  @override
+  String get errorBirthDateRequired => 'Vui lòng chọn ngày sinh';
+
+  @override
+  String get errorBirthDateRange => 'Ngày sinh từ 01/01/1900 đến hôm nay';
+
+  @override
+  String get errorPasswordRequired => 'Vui lòng nhập mật khẩu';
+
+  @override
+  String get errorPasswordLength => 'Mật khẩu từ 6 đến 72 ký tự';
+
+  @override
+  String get errorLoginPasswordRequired => 'Vui lòng nhập mật khẩu';
+
+  @override
+  String get errorIdentifierRequired => 'Vui lòng nhập email hoặc số điện thoại';
+
+  @override
+  String get errorIdentifierInvalid => 'Email hoặc số điện thoại không hợp lệ';
+
+  @override
+  String get errorConfirmRequired => 'Vui lòng nhập lại mật khẩu';
+
+  @override
+  String get errorConfirmMismatch => 'Hai mật khẩu chưa khớp';
+
+  @override
+  String get errorLoginApple => 'Đăng nhập bằng Apple không thành công, vui lòng thử lại';
+
+  @override
+  String get loginSuccess => 'Đăng nhập thành công.';
+
+  @override
+  String get wrongCredentials => 'Email, số điện thoại hoặc mật khẩu không đúng.';
+
+  @override
+  String get phoneAlreadyExists => 'Số điện thoại đã được đăng ký.';
+
+  @override
+  String get socialAccountNoPassword => 'Tài khoản này đăng nhập bằng Google, Facebook hoặc Apple.';
+
+  @override
+  String get otpExpired => 'Mã đã hết hạn';
+
+  @override
+  String get passwordSameAsOld => 'Mật khẩu mới phải khác mật khẩu hiện tại.';
+
+  @override
+  String get resetSessionExpired => 'Phiên đặt lại đã hết hạn. Hãy lấy mã mới.';
+
+  @override
+  String get otpTooMany => 'Bạn thử quá nhiều lần. Vui lòng thử lại sau.';
+
+  @override
+  String otpTooManyWait(int seconds) {
+    return 'Bạn thử quá nhiều lần. Thử lại sau $seconds giây.';
+  }
+
+  @override
+  String get trialUsed => 'Thiết bị này đã dùng thử. Hãy đăng ký tài khoản để tiếp tục.';
+
+  @override
+  String get checkEmailTitle => 'Kiểm tra email';
+
+  @override
+  String codeSentTo(String email) {
+    return 'Nhập mã 6 số đã gửi tới $email';
+  }
+
+  @override
+  String get enterCode => 'Mã 6 số';
+
+  @override
+  String codeValidFor(String time) {
+    return 'Mã còn hiệu lực $time';
+  }
+
+  @override
+  String get codeExpired => 'Mã đã hết hạn';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Gửi lại sau ${seconds}s';
+  }
+
+  @override
+  String get resendCode => 'Gửi lại mã';
+
+  @override
+  String get verify => 'Xác nhận';
+
+  @override
+  String get useAnotherEmail => 'Dùng email khác';
+
+  @override
+  String get registerSuccess => 'Đăng ký thành công. Đăng nhập để tiếp tục.';
+
+  @override
+  String get upgradeSuccess => 'Đã tạo tài khoản. Dữ liệu của bạn được giữ nguyên.';
+
+  @override
+  String get forgotPasswordDescription => 'Nhập email đã đăng ký. Chúng tôi gửi mã 6 số để bạn đặt mật khẩu mới.';
+
+  @override
+  String get sendCode => 'Gửi mã';
+
+  @override
+  String get newPasswordTitle => 'Đặt mật khẩu mới';
+
+  @override
+  String get newPasswordDescription => 'Đổi xong, các thiết bị đang đăng nhập sẽ bị đăng xuất.';
+
+  @override
+  String get newPasswordLabel => 'Mật khẩu mới';
+
+  @override
+  String get sessionReplacedTitle => 'Đã đăng nhập ở máy khác';
+
+  @override
+  String sessionReplacedBody(String device, String time) {
+    return 'Tài khoản vừa đăng nhập trên $device lúc $time. Không phải bạn thì hãy đổi mật khẩu ngay.';
+  }
+
+  @override
+  String get sessionReplacedBodyShort => 'Tài khoản vừa đăng nhập trên thiết bị khác.';
+
+  @override
+  String get loginAgain => 'Đăng nhập lại';
+
+  @override
+  String get sessionDisputeTitle => 'Có phải bạn vừa đăng nhập?';
+
+  @override
+  String sessionDisputeBody(String device, String time, String until) {
+    return 'Tài khoản vừa đăng nhập trên $device lúc $time. Nếu không phải bạn, hãy đăng xuất máy đó trước $until.';
+  }
+
+  @override
+  String get sessionDisputeConfirm => 'Đúng là tôi';
+
+  @override
+  String get sessionDisputeDeny => 'Không phải tôi';
+
+  @override
+  String get socialReverifyTitle => 'Xác minh đó là bạn';
+
+  @override
+  String socialReverifyBody(String provider) {
+    return 'Đăng nhập lại bằng $provider để đăng xuất máy kia.';
+  }
+
+  @override
+  String trialUntil(String time, String date) {
+    return 'Đến $time, $date';
+  }
+
+  @override
+  String get trialNoticeLockHint => 'Hết hạn, ứng dụng khoá cho đến khi bạn tạo tài khoản.';
+
+  @override
+  String get trialEndingSoon => 'Sắp hết hạn';
+
+  @override
+  String get trialExpired => 'Đã hết hạn';
+
+  @override
+  String get trialTimeLeft => 'Thời gian còn lại';
+
+  @override
+  String get hoursUnit => 'giờ';
+
+  @override
+  String get minutesUnit => 'phút';
+
+  @override
+  String get trialEndedTitle => 'Bản dùng thử đã kết thúc';
+
+  @override
+  String trialDeadline(String time, String date) {
+    return 'Tạo tài khoản trước $time ngày $date để không bị gián đoạn.';
+  }
+
+  @override
+  String get trialChooseHow => 'Chọn cách tiếp tục. Dữ liệu của bạn vẫn còn nguyên.';
+
+  @override
+  String get trialKeepTitle => 'Tạo tài khoản, giữ dữ liệu';
+
+  @override
+  String get trialKeepBody => 'Đăng ký, mọi ghi chép được chuyển sang.';
+
+  @override
+  String get trialNewTitle => 'Tạo tài khoản mới';
+
+  @override
+  String get trialNewBody => 'Xoá hết dữ liệu dùng thử, về màn Đăng nhập.';
+
+  @override
+  String get later => 'Để sau';
+
+  @override
+  String get deleteTrialTitle => 'Xoá dữ liệu dùng thử?';
+
+  @override
+  String get deleteTrialBody => 'Toàn bộ ghi chép sẽ bị xoá ngay và không khôi phục được. Sau đó bạn về màn Đăng nhập.';
+
+  @override
+  String get deleteTrialConfirm => 'Xoá và về Đăng nhập';
+
+  @override
+  String get trialKeepData => 'Giữ dữ liệu';
+
+  @override
+  String get trialEmailExistsTitle => 'Email đã có tài khoản';
+
+  @override
+  String get trialEmailExistsBody => 'Đăng nhập tài khoản đó sẽ xoá dữ liệu dùng thử và không khôi phục được.';
+
+  @override
+  String get trialEmailExistsConfirm => 'Xoá dữ liệu và đăng nhập';
+
+  @override
+  String get trialPushTitle => 'Bản dùng thử sắp hết hạn';
+
+  @override
+  String get trialPushBody => 'Tạo tài khoản để giữ lại ghi chép của bạn.';
+
+  @override
+  String get pushChannelName => 'Thông báo tài khoản';
+
+  @override
+  String setupAllocationManualHeading(String amount) {
+    return 'Tự chia ngân sách còn lại $amount';
+  }
+
+  @override
+  String get setupAllocationManualHint => 'Phần không chia cho nhóm nào nằm ở Chưa phân bổ.';
+
+  @override
+  String setupOverBy(String amount) {
+    return 'Vượt $amount';
+  }
+
+  @override
+  String setupShortMonthHint(int day) {
+    return 'Tháng không có ngày $day thì kỳ bắt đầu vào ngày cuối tháng.';
+  }
+
+  @override
+  String get setupAlwaysLastDay => 'Kỳ luôn bắt đầu vào ngày cuối của mỗi tháng.';
+
+  @override
+  String setupNextCycles(String dates) {
+    return 'Ba kỳ tới: $dates';
+  }
+
+  @override
+  String get setupCountryLabel => 'Bạn đang nhận lương ở đâu?';
+
+  @override
+  String get setupCountryVietnam => 'Việt Nam';
+
+  @override
+  String get setupCountryOther => 'Quốc gia khác';
+
+  @override
+  String get setupOpeningTitle => 'Còn bao nhiêu tiền đến kỳ lương tới?';
+
+  @override
+  String setupOpeningDescription(String date) {
+    return 'Số tiền bạn đang có để chi đến ngày $date.';
+  }
+
+  @override
+  String get setupOpeningFieldLabel => 'Số tiền còn lại';
+
+  @override
+  String setupDayPhrase(int day) {
+    return 'vào ngày $day';
+  }
+
+  @override
+  String get setupLastDayPhrase => 'vào ngày cuối tháng';
 }

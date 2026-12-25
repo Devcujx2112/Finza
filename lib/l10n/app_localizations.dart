@@ -302,7 +302,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirmPassword.
   ///
   /// In en, this message translates to:
-  /// **'Confirm Password'**
+  /// **'Confirm password'**
   String get confirmPassword;
 
   /// No description provided for @exampleFullName.
@@ -416,7 +416,7 @@ abstract class AppLocalizations {
   /// No description provided for @changePassword.
   ///
   /// In en, this message translates to:
-  /// **'Change Password'**
+  /// **'Change password'**
   String get changePassword;
 
   /// No description provided for @confirm.
@@ -548,7 +548,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorLoginGoogle.
   ///
   /// In en, this message translates to:
-  /// **'Error logging in with Google, please try again'**
+  /// **'Google sign-in failed, please try again'**
   String get errorLoginGoogle;
 
   /// No description provided for @errorLoginFacebook.
@@ -614,7 +614,7 @@ abstract class AppLocalizations {
   /// No description provided for @changePasswordSuccess.
   ///
   /// In en, this message translates to:
-  /// **'Password changed successfully'**
+  /// **'Password changed.'**
   String get changePasswordSuccess;
 
   /// No description provided for @changePasswordFail.
@@ -694,6 +694,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log out'**
   String get logout;
+
+  /// No description provided for @logoutConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to log out?'**
+  String get logoutConfirmMessage;
 
   /// No description provided for @deleteAccount.
   ///
@@ -1223,12 +1229,6 @@ abstract class AppLocalizations {
   /// **'Pick a day'**
   String get setupCustomDay;
 
-  /// No description provided for @setupCustomDayHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Days 29 to 31 move to the last day in shorter months.'**
-  String get setupCustomDayHint;
-
   /// No description provided for @setupIncomeTitle.
   ///
   /// In en, this message translates to:
@@ -1505,6 +1505,12 @@ abstract class AppLocalizations {
   /// **'Monthly budget'**
   String get setupCustomCategoryAmountLabel;
 
+  /// No description provided for @setupErrorIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a monthly income greater than 0.'**
+  String get setupErrorIncome;
+
   /// No description provided for @setupErrorSavingGoal.
   ///
   /// In en, this message translates to:
@@ -1523,17 +1529,11 @@ abstract class AppLocalizations {
   /// **'You have allocated {amount} more than the remaining budget.'**
   String setupErrorAllocationOver(String amount);
 
-  /// No description provided for @setupErrorAllocationUnder.
-  ///
-  /// In en, this message translates to:
-  /// **'{amount} of the remaining budget is not allocated yet.'**
-  String setupErrorAllocationUnder(String amount);
-
   /// No description provided for @setupMidCycleBody.
   ///
   /// In en, this message translates to:
-  /// **'Finza records and analyses what you spend in the meantime. Your budget plan switches on from day {day}, when the new cycle begins.'**
-  String setupMidCycleBody(String day);
+  /// **'Finza records and analyses what you spend in the meantime. Your budget plan switches on from {date}, when the new cycle begins.'**
+  String setupMidCycleBody(String date);
 
   /// No description provided for @setupDoneBudgetBody.
   ///
@@ -1544,7 +1544,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupDoneAnalyticsBody.
   ///
   /// In en, this message translates to:
-  /// **'Your reporting cycle starts on day {day}. You can adjust it later in settings.'**
+  /// **'Your reporting cycle starts {day}. You can adjust it later in settings.'**
   String setupDoneAnalyticsBody(String day);
 
   /// No description provided for @setupDoneCta.
@@ -1552,12 +1552,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start using Finza'**
   String get setupDoneCta;
-
-  /// No description provided for @setupSummaryTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your setup'**
-  String get setupSummaryTitle;
 
   /// No description provided for @setupSummaryMode.
   ///
@@ -1997,6 +1991,24 @@ abstract class AppLocalizations {
   /// **'Remove expense'**
   String get spendingPatternRemoveFixed;
 
+  /// No description provided for @spendingPatternIncomeSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Income and saving'**
+  String get spendingPatternIncomeSection;
+
+  /// No description provided for @spendingPatternUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get spendingPatternUsed;
+
+  /// No description provided for @spendingPatternOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget'**
+  String get spendingPatternOver;
+
   /// No description provided for @spendingPatternEditTitle.
   ///
   /// In en, this message translates to:
@@ -2126,8 +2138,8 @@ abstract class AppLocalizations {
   /// No description provided for @setupWelcomeMidCycleBody.
   ///
   /// In en, this message translates to:
-  /// **'Finza tracks your spending from today. Your budget plan starts on day {day}, when the new cycle begins.'**
-  String setupWelcomeMidCycleBody(String day);
+  /// **'Finza tracks your spending from today. Your budget plan starts on {date}, when the new cycle begins.'**
+  String setupWelcomeMidCycleBody(String date);
 
   /// No description provided for @setupReviewTitle.
   ///
@@ -2141,77 +2153,701 @@ abstract class AppLocalizations {
   /// **'Check everything before saving. You can go back and change any answer.'**
   String get setupReviewBody;
 
-  /// No description provided for @trialNoticeBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Trial Account'**
-  String get trialNoticeBadge;
-
   /// No description provided for @trialNoticeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Finza Trial Experience'**
+  /// **'3-day trial'**
   String get trialNoticeTitle;
-
-  /// No description provided for @trialNoticeSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'You are experiencing the trial version of Finza. Here are the features available for your trial account:'**
-  String get trialNoticeSubtitle;
 
   /// No description provided for @trialNoticeAnalyticsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Expense Analytics'**
+  /// **'Spending analysis'**
   String get trialNoticeAnalyticsTitle;
-
-  /// No description provided for @trialNoticeAnalyticsBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Available'**
-  String get trialNoticeAnalyticsBadge;
 
   /// No description provided for @trialNoticeAnalyticsDesc.
   ///
   /// In en, this message translates to:
-  /// **'Track income, cash flow, and analyze spending intelligently based on your payday cycle.'**
+  /// **'Record income and spending, with reports per pay cycle.'**
   String get trialNoticeAnalyticsDesc;
 
   /// No description provided for @trialNoticeBudgetTitle.
   ///
   /// In en, this message translates to:
-  /// **'Budget Management'**
+  /// **'Budget management'**
   String get trialNoticeBudgetTitle;
-
-  /// No description provided for @trialNoticeBudgetBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'Account Required'**
-  String get trialNoticeBudgetBadge;
 
   /// No description provided for @trialNoticeBudgetDesc.
   ///
   /// In en, this message translates to:
-  /// **'Trial mode does not support budget management. Please create an account if you wish to use budget management.'**
+  /// **'Needs a full account.'**
   String get trialNoticeBudgetDesc;
-
-  /// No description provided for @trialNoticeCycleHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Next, you will set up your monthly payday to start your expense analytics cycle.'**
-  String get trialNoticeCycleHint;
 
   /// No description provided for @trialNoticeContinue.
   ///
   /// In en, this message translates to:
-  /// **'Set Up Payday'**
+  /// **'Choose payday'**
   String get trialNoticeContinue;
 
   /// No description provided for @trialNoticeCreateAccount.
   ///
   /// In en, this message translates to:
-  /// **'Register Full Account'**
+  /// **'Create a full account'**
   String get trialNoticeCreateAccount;
+
+  /// No description provided for @noticeSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get noticeSuccess;
+
+  /// No description provided for @noticeWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get noticeWarning;
+
+  /// No description provided for @noticeError.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get noticeError;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @togglePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide password'**
+  String get togglePassword;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get loginTitle;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to see this cycle\'s spending.'**
+  String get loginSubtitle;
+
+  /// No description provided for @identifierLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or phone number'**
+  String get identifierLabel;
+
+  /// No description provided for @enterPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get enterPasswordHint;
+
+  /// No description provided for @rememberAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember me'**
+  String get rememberAccount;
+
+  /// No description provided for @noAccountQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'No account?'**
+  String get noAccountQuestion;
+
+  /// No description provided for @haveAccountQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Have an account?'**
+  String get haveAccountQuestion;
+
+  /// No description provided for @signUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get signUpTitle;
+
+  /// No description provided for @signUpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes about a minute.'**
+  String get signUpSubtitle;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @fullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Alex Nguyen'**
+  String get fullNameHint;
+
+  /// No description provided for @chooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a date'**
+  String get chooseDate;
+
+  /// No description provided for @passwordHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 6 characters'**
+  String get passwordHelp;
+
+  /// No description provided for @errorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name'**
+  String get errorNameRequired;
+
+  /// No description provided for @errorNameLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 2 to 50 characters'**
+  String get errorNameLength;
+
+  /// No description provided for @errorEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get errorEmailRequired;
+
+  /// No description provided for @errorEmailInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email'**
+  String get errorEmailInvalid;
+
+  /// No description provided for @errorPhoneRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number'**
+  String get errorPhoneRequired;
+
+  /// No description provided for @errorPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid phone number'**
+  String get errorPhoneInvalid;
+
+  /// No description provided for @errorBirthDateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your date of birth'**
+  String get errorBirthDateRequired;
+
+  /// No description provided for @errorBirthDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date between 1900 and today'**
+  String get errorBirthDateRange;
+
+  /// No description provided for @errorPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a password'**
+  String get errorPasswordRequired;
+
+  /// No description provided for @errorPasswordLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 6 to 72 characters'**
+  String get errorPasswordLength;
+
+  /// No description provided for @errorLoginPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get errorLoginPasswordRequired;
+
+  /// No description provided for @errorIdentifierRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email or phone number'**
+  String get errorIdentifierRequired;
+
+  /// No description provided for @errorIdentifierInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email or phone number'**
+  String get errorIdentifierInvalid;
+
+  /// No description provided for @errorConfirmRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the password again'**
+  String get errorConfirmRequired;
+
+  /// No description provided for @errorConfirmMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords don\'t match'**
+  String get errorConfirmMismatch;
+
+  /// No description provided for @errorLoginApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple sign-in failed, please try again'**
+  String get errorLoginApple;
+
+  /// No description provided for @loginSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged in.'**
+  String get loginSuccess;
+
+  /// No description provided for @wrongCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email, phone number or password.'**
+  String get wrongCredentials;
+
+  /// No description provided for @phoneAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone number is already registered.'**
+  String get phoneAlreadyExists;
+
+  /// No description provided for @socialAccountNoPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'This account signs in with Google, Facebook or Apple.'**
+  String get socialAccountNoPassword;
+
+  /// No description provided for @otpExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has expired'**
+  String get otpExpired;
+
+  /// No description provided for @passwordSameAsOld.
+  ///
+  /// In en, this message translates to:
+  /// **'The new password must differ from the current one.'**
+  String get passwordSameAsOld;
+
+  /// No description provided for @resetSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This step has expired. Request a new code.'**
+  String get resetSessionExpired;
+
+  /// No description provided for @otpTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again later.'**
+  String get otpTooMany;
+
+  /// No description provided for @otpTooManyWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in {seconds} seconds.'**
+  String otpTooManyWait(int seconds);
+
+  /// No description provided for @trialUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has already used its trial. Create an account to continue.'**
+  String get trialUsed;
+
+  /// No description provided for @checkEmailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get checkEmailTitle;
+
+  /// No description provided for @codeSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to {email}'**
+  String codeSentTo(String email);
+
+  /// No description provided for @enterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get enterCode;
+
+  /// No description provided for @codeValidFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Code expires in {time}'**
+  String codeValidFor(String time);
+
+  /// No description provided for @codeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The code has expired'**
+  String get codeExpired;
+
+  /// No description provided for @resendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in {seconds}s'**
+  String resendIn(int seconds);
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get resendCode;
+
+  /// No description provided for @verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verify;
+
+  /// No description provided for @useAnotherEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different email'**
+  String get useAnotherEmail;
+
+  /// No description provided for @registerSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created. Log in to continue.'**
+  String get registerSuccess;
+
+  /// No description provided for @upgradeSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created. Your data has been kept.'**
+  String get upgradeSuccess;
+
+  /// No description provided for @forgotPasswordDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account email. We\'ll send a 6-digit code to reset your password.'**
+  String get forgotPasswordDescription;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @newPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password'**
+  String get newPasswordTitle;
+
+  /// No description provided for @newPasswordDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Other signed-in devices will be logged out.'**
+  String get newPasswordDescription;
+
+  /// No description provided for @newPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPasswordLabel;
+
+  /// No description provided for @sessionReplacedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in on another device'**
+  String get sessionReplacedTitle;
+
+  /// No description provided for @sessionReplacedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was just used on {device} at {time}. If this wasn\'t you, change your password now.'**
+  String sessionReplacedBody(String device, String time);
+
+  /// No description provided for @sessionReplacedBodyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was used on another device.'**
+  String get sessionReplacedBodyShort;
+
+  /// No description provided for @loginAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in again'**
+  String get loginAgain;
+
+  /// No description provided for @sessionDisputeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Was that you?'**
+  String get sessionDisputeTitle;
+
+  /// No description provided for @sessionDisputeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was just used on {device} at {time}. If this wasn\'t you, sign that device out before {until}.'**
+  String sessionDisputeBody(String device, String time, String until);
+
+  /// No description provided for @sessionDisputeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it was me'**
+  String get sessionDisputeConfirm;
+
+  /// No description provided for @sessionDisputeDeny.
+  ///
+  /// In en, this message translates to:
+  /// **'No, it wasn\'t me'**
+  String get sessionDisputeDeny;
+
+  /// No description provided for @socialReverifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you'**
+  String get socialReverifyTitle;
+
+  /// No description provided for @socialReverifyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with {provider} again to sign the other device out.'**
+  String socialReverifyBody(String provider);
+
+  /// No description provided for @trialUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {time}, {date}'**
+  String trialUntil(String time, String date);
+
+  /// No description provided for @trialNoticeLockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'After the trial, the app locks until you create an account.'**
+  String get trialNoticeLockHint;
+
+  /// No description provided for @trialEndingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending soon'**
+  String get trialEndingSoon;
+
+  /// No description provided for @trialExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get trialExpired;
+
+  /// No description provided for @trialTimeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Time left'**
+  String get trialTimeLeft;
+
+  /// No description provided for @hoursUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get hoursUnit;
+
+  /// No description provided for @minutesUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get minutesUnit;
+
+  /// No description provided for @trialEndedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trial has ended'**
+  String get trialEndedTitle;
+
+  /// No description provided for @trialDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account before {time} on {date} to keep going.'**
+  String trialDeadline(String time, String date);
+
+  /// No description provided for @trialChooseHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to continue. Your data is still here.'**
+  String get trialChooseHow;
+
+  /// No description provided for @trialKeepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account, keep data'**
+  String get trialKeepTitle;
+
+  /// No description provided for @trialKeepBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up and carry over your records.'**
+  String get trialKeepBody;
+
+  /// No description provided for @trialNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new account'**
+  String get trialNewTitle;
+
+  /// No description provided for @trialNewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete trial data and go to Log in.'**
+  String get trialNewBody;
+
+  /// No description provided for @later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get later;
+
+  /// No description provided for @deleteTrialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete trial data?'**
+  String get deleteTrialTitle;
+
+  /// No description provided for @deleteTrialBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All records are deleted now and can\'t be recovered. You\'ll then return to Log in.'**
+  String get deleteTrialBody;
+
+  /// No description provided for @deleteTrialConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete and go to Log in'**
+  String get deleteTrialConfirm;
+
+  /// No description provided for @trialKeepData.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep data'**
+  String get trialKeepData;
+
+  /// No description provided for @trialEmailExistsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This email has an account'**
+  String get trialEmailExistsTitle;
+
+  /// No description provided for @trialEmailExistsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in to it deletes your trial data, which can\'t be recovered.'**
+  String get trialEmailExistsBody;
+
+  /// No description provided for @trialEmailExistsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete trial data and log in'**
+  String get trialEmailExistsConfirm;
+
+  /// No description provided for @trialPushTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trial is ending'**
+  String get trialPushTitle;
+
+  /// No description provided for @trialPushBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account to keep your records.'**
+  String get trialPushBody;
+
+  /// No description provided for @pushChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Account alerts'**
+  String get pushChannelName;
+
+  /// No description provided for @setupAllocationManualHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the remaining {amount}'**
+  String setupAllocationManualHeading(String amount);
+
+  /// No description provided for @setupAllocationManualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What no category takes stays in Unallocated.'**
+  String get setupAllocationManualHint;
+
+  /// No description provided for @setupOverBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Over by {amount}'**
+  String setupOverBy(String amount);
+
+  /// No description provided for @setupShortMonthHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In months without day {day}, the cycle starts on the last day.'**
+  String setupShortMonthHint(int day);
+
+  /// No description provided for @setupAlwaysLastDay.
+  ///
+  /// In en, this message translates to:
+  /// **'The cycle always starts on the last day of the month.'**
+  String get setupAlwaysLastDay;
+
+  /// No description provided for @setupNextCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Next three cycles: {dates}'**
+  String setupNextCycles(String dates);
+
+  /// No description provided for @setupCountryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you paid?'**
+  String get setupCountryLabel;
+
+  /// No description provided for @setupCountryVietnam.
+  ///
+  /// In en, this message translates to:
+  /// **'Vietnam'**
+  String get setupCountryVietnam;
+
+  /// No description provided for @setupCountryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Another country'**
+  String get setupCountryOther;
+
+  /// No description provided for @setupOpeningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How much is left until your next payday?'**
+  String get setupOpeningTitle;
+
+  /// No description provided for @setupOpeningDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The money you have to spend until {date}.'**
+  String setupOpeningDescription(String date);
+
+  /// No description provided for @setupOpeningFieldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Money left'**
+  String get setupOpeningFieldLabel;
+
+  /// No description provided for @setupDayPhrase.
+  ///
+  /// In en, this message translates to:
+  /// **'on day {day}'**
+  String setupDayPhrase(int day);
+
+  /// No description provided for @setupLastDayPhrase.
+  ///
+  /// In en, this message translates to:
+  /// **'on the last day of the month'**
+  String get setupLastDayPhrase;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

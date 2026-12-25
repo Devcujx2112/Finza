@@ -6,6 +6,8 @@ import 'package:app/src/feature/onboarding_setup/widgets/setup_currency.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_fields.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_palette.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_typography.dart';
+import 'package:app/src/core/util/design_unit.dart';
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -57,14 +59,15 @@ class _SavingGoalStepState extends State<SavingGoalStep> {
           description: l10n.setupSavingDescription,
           palette: palette,
         ),
-        SizedBox(height: 32.h),
+        SizedBox(height: 22.dp),
         Obx(() {
           final choice = controller.savingGoalChoice.value;
           return Column(
             children: <Widget>[
               SetupSelectionTile(
                 palette: palette,
-                icon: Icons.schedule_rounded,
+                compact: true,
+                icon: CupertinoIcons.clock,
                 title: l10n.setupSavingSkip,
                 isSelected: choice == SavingGoalChoice.skipped,
                 onTap: () {
@@ -75,7 +78,8 @@ class _SavingGoalStepState extends State<SavingGoalStep> {
               SizedBox(height: 12.h),
               SetupSelectionTile(
                 palette: palette,
-                icon: Icons.savings_outlined,
+                compact: true,
+                icon: CupertinoIcons.money_dollar_circle,
                 title: l10n.setupSavingEnable,
                 isSelected: choice == SavingGoalChoice.enabled,
                 onTap: () =>
@@ -136,28 +140,36 @@ class _SavingAmountSection extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Wrap(
-                spacing: 10.w,
-                runSpacing: 10.h,
-                children: <Widget>[
-                  for (final preset
-                      in OnboardingSetupController.savingGoalPresets)
-                    SetupChoiceChip(
-                      palette: palette,
-                      label: SetupCurrency.format(preset),
-                      isSelected: !isCustom && amount == preset,
-                      onTap: () {
-                        amountController.clear();
-                        controller.selectSavingGoalPreset(preset);
-                      },
-                    ),
-                  SetupChoiceChip(
-                    palette: palette,
-                    label: l10n.setupSavingCustom,
-                    isSelected: isCustom,
-                    onTap: controller.openSavingGoalCustom,
-                  ),
-                ],
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final half = ((constraints.maxWidth - 10.dp) / 2)
+                      .floorToDouble();
+                  return Wrap(
+                    spacing: 10.dp,
+                    runSpacing: 10.dp,
+                    children: <Widget>[
+                      for (final preset
+                          in OnboardingSetupController.savingGoalPresets)
+                        SetupChoiceChip(
+                          palette: palette,
+                          width: half,
+                          label: SetupCurrency.format(preset),
+                          isSelected: !isCustom && amount == preset,
+                          onTap: () {
+                            amountController.clear();
+                            controller.selectSavingGoalPreset(preset);
+                          },
+                        ),
+                      SetupChoiceChip(
+                        palette: palette,
+                        width: half,
+                        label: l10n.setupSavingCustom,
+                        isSelected: isCustom,
+                        onTap: controller.openSavingGoalCustom,
+                      ),
+                    ],
+                  );
+                },
               ),
               AnimatedSize(
                 duration: SetupMotion.resolve(context, SetupMotion.reveal),

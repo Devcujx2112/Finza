@@ -21,87 +21,88 @@
   "password": "Mật khẩu",
   "eitherLogin": "Hoặc tiếp tục với",
   "dontHaveAccount": "Không có tài khoản?",
-  "exampleEmail":"example@example.com",
-  "validatorUserName":"Vui lòng nhập số điện thoại hoặc email",
-  "validatorPassword":"Vui lòng nhập mật khẩu",
-  "validatorSpecialCharacters":"Không được chứa ký tự đặc biệt",
-  "validatorEmailOrPhone":"Email hoặc số điện thoại không hợp lệ",
-  "validatorPasswordLength":"Mật khẩu phải từ 6 ký tự trở lên",
-  "rememberPassword":"Nhớ mật khẩu",
-  "orContinueWith":"Hoặc tiếp tục với",
-  "createAccount":"Tạo tài khoản",
-  "fullName":"Họ và tên",
-  "emailName":"Email",
-  "phoneNumber":"Số điện thoại",
-  "dateOfBirth":"Ngày sinh",
-  "confirmPassword":"Xác nhận mật khẩu",
-  "exampleFullName":"Vu Tung Duong",
-  "exampleDateOfBirth":"DD/MM/YYYY",
-  "confirmAccount":"Bằng cách tiếp tục, bạn đồng ý với",
-  "and":"và",
-  "termsOfUse":"Điều khoản sử dụng",
-  "privacyPolicy":"Chính sách bảo mật",
-  "alreadyHaveAccount":"Đã có tài khoản?",
-  "enterYourEmailOrPhoneToReset":"Nhập địa chỉ email hoặc số điện thoại của bạn để đặt lại mật khẩu",
-  "resetPassword":"Đặt lại mật khẩu",
-  "nextStep":"Bước tiếp theo",
-  "securityPin":"Mã PIN bảo mật",
-  "enterTheCode":"Nhập mã PIN",
-  "enterTheCodeSentTo":"Nhập mã PIN đã gửi đến Email hoặc Số điện thoại của bạn",
-  "acceptPin":"Xác nhận mã PIN",
-  "didNotReceivePin":"Không nhận được mã PIN?",
-  "resendPin":"Gửi lại mã PIN",
-  "newPassword":"Mật khẩu mới",
-  "confirmNewPassword":"Xác nhận mật khẩu mới",
-  "changePassword":"Thay đổi mật khẩu",
-  "confirm":"Xác nhận",
-  "selectCountryCode":"Chọn mã quốc gia",
-  "validatorFullName":"Vui lòng nhập họ và tên",
-  "validatorDateOfBirth":"Vui lòng chọn ngày sinh",
-  "validatorPasswordConfirm":"Mật khẩu xác nhận không khớp",
-  "createAccountIntroduction":"Tham gia Finza ngay hôm nay và bắt đầu quản lý tài chính hiệu quả hơn.",
-  "signupSuccess":"Đăng ký thành công",
-  "signupError":"Đăng ký thất bại",
-  "errorOccurredPleaseTryAgain":"Đã có lỗi xảy ra, vui lòng thử lại",
-  "connectionTimeoutPleaseTryAgain":"Kết nối quá chậm, vui lòng thử lại",
-  "noNetworkConnection":"Không có kết nối mạng, vui lòng kiểm tra kết nối mạng và thử lại",
-  "requestCancelled":"Yêu cầu đã bị huỷ",
-  "invalidData":"Dữ liệu không hợp lệ",
-  "sessionExpired":"Phiên đăng nhập hết hạn",
-  "unauthorizedAction":"Bạn không có quyền thực hiện thao tác này",
-  "dataNotFound":"Không tìm thấy dữ liệu",
-  "emailAlreadyExists":"Email đã tồn tại, vui lòng thử lại email khác",
-  "invalidDataFormat":"Dữ liệu không đúng định dạng",
-  "serverErrorPleaseTryAgainLater":"Lỗi máy chủ, vui lòng thử lại sau",
-  "anErrorOccurred":"Đã có lỗi xảy ra",
-  "validatorFormSignUp":"Vui lòng điền đầy đủ thông tin",
-  "errorLoginGoogle":"Lỗi khi đăng nhập bằng Goolge, vui lòng thử lại",
-  "errorLoginFacebook":"Lỗi khi đăng nhập bằng Facebook, vui lòng thử lại",
-  "phoneNotNull":"Số điện thoại không được để trống",
-  "phoneIsNotCorrect":"Số điện thoại không hợp lệ",
-  "emailIsNotCorrect":"Email không hợp lệ",
-  "sendOtpFailed":"Gửi OTP không thành công, vui lòng thử lại",
-  "inputYourEmail":"Nhập email tài khoản cần khôi phục",
-  "resendOtpSuccess":"Gửi lại OTP thành công, vui lòng kiểm tra email",
-  "resendOtpLimit":"Bạn đã gửi quá số lần quy định, vui lòng thử lại sau",
-  "invalidOtp":"Mã OTP không chính xác, vui lòng thử lại",
-  "verifyOtpSuccess":"Xác thực OTP thành công",
-  "changePasswordSuccess":"Thay đổi mật khẩu thành công",
-  "changePasswordFail":"Thay đổi mật khẩu không thành công, vui lòng thử lại",
-  "setting":"Cài đặt",
-  "loginFaceId":"Sinh trắc học",
-  "darkMode":"Chế độ tối",
-  "chatWithAI":"Chat với AI",
-  "language":"Ngôn ngữ",
-  "currency":"Tiền tệ",
-  "autoTimezone":"Tự động múi giờ",
-  "timezone":"Múi giờ",
-  "format12h24h":"Định dạng 12h/24h",
-  "contactUs":"Liên hệ chúng tôi",
-  "termsOfService":"Điều khoản sử dụng",
-  "logout":"Đăng xuất",
-  "deleteAccount":"Xóa tài khoản",
-  "edit":"Chỉnh sửa",
+  "exampleEmail": "example@example.com",
+  "validatorUserName": "Vui lòng nhập số điện thoại hoặc email",
+  "validatorPassword": "Vui lòng nhập mật khẩu",
+  "validatorSpecialCharacters": "Không được chứa ký tự đặc biệt",
+  "validatorEmailOrPhone": "Email hoặc số điện thoại không hợp lệ",
+  "validatorPasswordLength": "Mật khẩu phải từ 6 ký tự trở lên",
+  "rememberPassword": "Nhớ mật khẩu",
+  "orContinueWith": "Hoặc tiếp tục với",
+  "createAccount": "Tạo tài khoản",
+  "fullName": "Họ và tên",
+  "emailName": "Email",
+  "phoneNumber": "Số điện thoại",
+  "dateOfBirth": "Ngày sinh",
+  "confirmPassword": "Nhập lại mật khẩu",
+  "exampleFullName": "Vu Tung Duong",
+  "exampleDateOfBirth": "DD/MM/YYYY",
+  "confirmAccount": "Bằng cách tiếp tục, bạn đồng ý với",
+  "and": "và",
+  "termsOfUse": "Điều khoản sử dụng",
+  "privacyPolicy": "Chính sách bảo mật",
+  "alreadyHaveAccount": "Đã có tài khoản?",
+  "enterYourEmailOrPhoneToReset": "Nhập địa chỉ email hoặc số điện thoại của bạn để đặt lại mật khẩu",
+  "resetPassword": "Đặt lại mật khẩu",
+  "nextStep": "Bước tiếp theo",
+  "securityPin": "Mã PIN bảo mật",
+  "enterTheCode": "Nhập mã PIN",
+  "enterTheCodeSentTo": "Nhập mã PIN đã gửi đến Email hoặc Số điện thoại của bạn",
+  "acceptPin": "Xác nhận mã PIN",
+  "didNotReceivePin": "Không nhận được mã PIN?",
+  "resendPin": "Gửi lại mã PIN",
+  "newPassword": "Mật khẩu mới",
+  "confirmNewPassword": "Xác nhận mật khẩu mới",
+  "changePassword": "Đổi mật khẩu",
+  "confirm": "Xác nhận",
+  "selectCountryCode": "Chọn mã quốc gia",
+  "validatorFullName": "Vui lòng nhập họ và tên",
+  "validatorDateOfBirth": "Vui lòng chọn ngày sinh",
+  "validatorPasswordConfirm": "Mật khẩu xác nhận không khớp",
+  "createAccountIntroduction": "Tham gia Finza ngay hôm nay và bắt đầu quản lý tài chính hiệu quả hơn.",
+  "signupSuccess": "Đăng ký thành công",
+  "signupError": "Đăng ký thất bại",
+  "errorOccurredPleaseTryAgain": "Đã có lỗi xảy ra, vui lòng thử lại",
+  "connectionTimeoutPleaseTryAgain": "Kết nối quá chậm, vui lòng thử lại",
+  "noNetworkConnection": "Mất kết nối. Kiểm tra mạng rồi thử lại.",
+  "requestCancelled": "Yêu cầu đã bị huỷ",
+  "invalidData": "Dữ liệu không hợp lệ",
+  "sessionExpired": "Phiên đăng nhập hết hạn",
+  "unauthorizedAction": "Bạn không có quyền thực hiện thao tác này",
+  "dataNotFound": "Không tìm thấy dữ liệu",
+  "emailAlreadyExists": "Email đã tồn tại, vui lòng thử lại email khác",
+  "invalidDataFormat": "Dữ liệu không đúng định dạng",
+  "serverErrorPleaseTryAgainLater": "Lỗi máy chủ, vui lòng thử lại sau",
+  "anErrorOccurred": "Đã có lỗi xảy ra",
+  "validatorFormSignUp": "Vui lòng điền đầy đủ thông tin",
+  "errorLoginGoogle": "Đăng nhập bằng Google không thành công, vui lòng thử lại",
+  "errorLoginFacebook": "Lỗi khi đăng nhập bằng Facebook, vui lòng thử lại",
+  "phoneNotNull": "Số điện thoại không được để trống",
+  "phoneIsNotCorrect": "Số điện thoại không hợp lệ",
+  "emailIsNotCorrect": "Email không hợp lệ",
+  "sendOtpFailed": "Gửi OTP không thành công, vui lòng thử lại",
+  "inputYourEmail": "Nhập email tài khoản cần khôi phục",
+  "resendOtpSuccess": "Gửi lại OTP thành công, vui lòng kiểm tra email",
+  "resendOtpLimit": "Bạn đã gửi quá số lần quy định, vui lòng thử lại sau",
+  "invalidOtp": "Mã OTP không chính xác, vui lòng thử lại",
+  "verifyOtpSuccess": "Xác thực OTP thành công",
+  "changePasswordSuccess": "Đổi mật khẩu thành công.",
+  "changePasswordFail": "Thay đổi mật khẩu không thành công, vui lòng thử lại",
+  "setting": "Cài đặt",
+  "loginFaceId": "Sinh trắc học",
+  "darkMode": "Chế độ tối",
+  "chatWithAI": "Chat với AI",
+  "language": "Ngôn ngữ",
+  "currency": "Tiền tệ",
+  "autoTimezone": "Tự động múi giờ",
+  "timezone": "Múi giờ",
+  "format12h24h": "Định dạng 12h/24h",
+  "contactUs": "Liên hệ chúng tôi",
+  "termsOfService": "Điều khoản sử dụng",
+  "logout": "Đăng xuất",
+  "logoutConfirmMessage": "Bạn có chắc muốn đăng xuất?",
+  "deleteAccount": "Xóa tài khoản",
+  "edit": "Chỉnh sửa",
   "skip": "Bỏ qua",
   "finzaAppTagline": "Ứng dụng Finza",
   "smartManagementTagline": "Quản lý thông minh",
@@ -170,7 +171,6 @@
   "done": "Đã xong",
   "notDone": "Chưa xong",
   "sendNotification": "Gửi thông báo",
-  "addExpense": "Thêm chi tiêu",
   "selectMonth": "Chọn tháng xem chi tiêu",
   "today": "Hôm nay",
   "setupBack": "Quay lại",
@@ -196,7 +196,6 @@
   },
   "setupLastDayOfMonth": "Ngày cuối tháng",
   "setupCustomDay": "Tự chọn ngày",
-  "setupCustomDayHint": "Ngày 29 đến 31 sẽ lùi về ngày cuối cùng của những tháng ngắn hơn.",
   "setupIncomeTitle": "Tổng thu nhập hàng tháng của bạn là bao nhiêu?",
   "setupIncomeDescription": "Bao gồm lương và các nguồn thu nhập thường xuyên khác.",
   "setupIncomeFieldLabel": "Thu nhập hàng tháng",
@@ -250,6 +249,7 @@
   "setupCustomCategoryNameLabel": "Tên danh mục",
   "setupCustomCategoryNameHint": "Thú cưng",
   "setupCustomCategoryAmountLabel": "Ngân sách mỗi tháng",
+  "setupErrorIncome": "Hãy nhập thu nhập hàng tháng lớn hơn 0.",
   "setupErrorSavingGoal": "Mục tiêu tiết kiệm cần thấp hơn thu nhập hàng tháng của bạn.",
   "setupErrorCommitments": "Tiết kiệm và chi phí cố định đang vượt quá thu nhập. Hãy giảm bớt một khoản để tiếp tục.",
   "setupErrorAllocationOver": "Bạn đã phân bổ vượt {amount} so với ngân sách còn lại.",
@@ -260,24 +260,16 @@
       }
     }
   },
-  "setupErrorAllocationUnder": "Còn {amount} trong ngân sách chưa được phân bổ.",
-  "@setupErrorAllocationUnder": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "setupMidCycleBody": "Trong thời gian này, hệ thống sẽ hỗ trợ ghi nhận và phân tích chi tiêu. Kế hoạch Quản lý Ngân sách sẽ được kích hoạt từ ngày {day}, khi chu kỳ mới bắt đầu.",
+  "setupMidCycleBody": "Trong thời gian này, hệ thống sẽ hỗ trợ ghi nhận và phân tích chi tiêu. Kế hoạch Quản lý Ngân sách sẽ được kích hoạt từ ngày {date}, khi chu kỳ mới bắt đầu.",
   "@setupMidCycleBody": {
     "placeholders": {
-      "day": {
+      "date": {
         "type": "String"
       }
     }
   },
   "setupDoneBudgetBody": "Chu kỳ ngân sách của bạn bắt đầu từ hôm nay. Bạn có thể điều chỉnh lại trong phần cài đặt.",
-  "setupDoneAnalyticsBody": "Chu kỳ thống kê của bạn bắt đầu vào ngày {day}. Bạn có thể điều chỉnh lại trong phần cài đặt.",
+  "setupDoneAnalyticsBody": "Chu kỳ thống kê của bạn bắt đầu {day}. Bạn có thể điều chỉnh lại trong phần cài đặt.",
   "@setupDoneAnalyticsBody": {
     "placeholders": {
       "day": {
@@ -286,7 +278,6 @@
     }
   },
   "setupDoneCta": "Bắt đầu dùng Finza",
-  "setupSummaryTitle": "Thiết lập của bạn",
   "setupSummaryMode": "Phương thức",
   "setupSummaryCycleStart": "Bắt đầu chu kỳ",
   "scheduleWeekdayShort": "T2,T3,T4,T5,T6,T7,CN",
@@ -360,6 +351,9 @@
   "spendingPatternAdded": "Mới",
   "spendingPatternRemoveCategory": "Xóa danh mục",
   "spendingPatternRemoveFixed": "Xóa khoản chi",
+  "spendingPatternIncomeSection": "Thu nhập và tiết kiệm",
+  "spendingPatternUsed": "Đã dùng cho kế hoạch",
+  "spendingPatternOver": "Vượt ngân sách",
   "spendingPatternEditTitle": "Chỉnh sửa ngân sách",
   "spendingPatternApplyNote": "Áp dụng từ tháng {next}. Ngân sách tháng {current} được giữ nguyên.",
   "spendingPatternSaveChanges": "Lưu thay đổi",
@@ -381,19 +375,250 @@
   "setupEmojiGroupOther": "Khác",
   "setupSyncFailed": "Chưa lưu được thiết lập. Vui lòng kiểm tra kết nối và thử lại.",
   "setupWelcomeTitle": "Chào mừng đến với Finza",
-  "setupWelcomeMidCycleBody": "Finza ghi nhận chi tiêu của bạn từ hôm nay. Kế hoạch ngân sách bắt đầu từ ngày {day}, khi chu kỳ mới đến.",
+  "setupWelcomeMidCycleBody": "Finza ghi nhận chi tiêu của bạn từ hôm nay. Kế hoạch ngân sách bắt đầu từ ngày {date}, khi chu kỳ mới đến.",
   "setupReviewTitle": "Xem lại thiết lập của bạn",
   "setupReviewBody": "Kiểm tra lại trước khi lưu. Bạn có thể quay lại để sửa bất kỳ câu trả lời nào.",
-  "trialNoticeBadge": "Tài khoản dùng thử",
-  "trialNoticeTitle": "Trải nghiệm Finza Dùng thử",
-  "trialNoticeSubtitle": "Bạn đang trải nghiệm phiên bản dùng thử của Finza. Dưới đây là các tính năng áp dụng cho tài khoản của bạn:",
+  "trialNoticeTitle": "Dùng thử 3 ngày",
   "trialNoticeAnalyticsTitle": "Phân tích chi tiêu",
-  "trialNoticeAnalyticsBadge": "Khả dụng",
-  "trialNoticeAnalyticsDesc": "Theo dõi thu chi, dòng tiền và phân tích chi tiêu thông minh theo chu kỳ nhận lương của bạn.",
+  "trialNoticeAnalyticsDesc": "Ghi thu chi và xem báo cáo theo kỳ lương.",
   "trialNoticeBudgetTitle": "Quản lý ngân sách",
-  "trialNoticeBudgetBadge": "Cần tài khoản",
-  "trialNoticeBudgetDesc": "Chế độ dùng thử không hỗ trợ kế hoạch quản lý ngân sách. Vui lòng tạo tài khoản nếu muốn sử dụng chế độ này.",
-  "trialNoticeCycleHint": "Tiếp theo, bạn sẽ thiết lập ngày nhận lương để bắt đầu chu kỳ phân tích chi tiêu.",
+  "trialNoticeBudgetDesc": "Cần tài khoản đầy đủ.",
   "trialNoticeContinue": "Chọn ngày nhận lương",
-  "trialNoticeCreateAccount": "Đăng ký tài khoản đầy đủ"
+  "trialNoticeCreateAccount": "Tạo tài khoản đầy đủ",
+  "noticeSuccess": "Thành công",
+  "noticeWarning": "Cảnh báo",
+  "noticeError": "Lỗi",
+  "close": "Đóng",
+  "togglePassword": "Hiện hoặc ẩn mật khẩu",
+  "loginTitle": "Chào mừng trở lại",
+  "loginSubtitle": "Đăng nhập để xem chi tiêu kỳ này.",
+  "identifierLabel": "Email hoặc số điện thoại",
+  "enterPasswordHint": "Nhập mật khẩu",
+  "rememberAccount": "Nhớ tài khoản",
+  "noAccountQuestion": "Chưa có tài khoản?",
+  "haveAccountQuestion": "Đã có tài khoản?",
+  "signUpTitle": "Tạo tài khoản",
+  "signUpSubtitle": "Một phút là xong.",
+  "email": "Email",
+  "fullNameHint": "Nguyễn Văn An",
+  "chooseDate": "Chọn ngày",
+  "passwordHelp": "Ít nhất 6 ký tự",
+  "errorNameRequired": "Vui lòng nhập họ và tên",
+  "errorNameLength": "Họ và tên từ 2 đến 50 ký tự",
+  "errorEmailRequired": "Vui lòng nhập email",
+  "errorEmailInvalid": "Email không hợp lệ",
+  "errorPhoneRequired": "Vui lòng nhập số điện thoại",
+  "errorPhoneInvalid": "Số điện thoại không hợp lệ",
+  "errorBirthDateRequired": "Vui lòng chọn ngày sinh",
+  "errorBirthDateRange": "Ngày sinh từ 01/01/1900 đến hôm nay",
+  "errorPasswordRequired": "Vui lòng nhập mật khẩu",
+  "errorPasswordLength": "Mật khẩu từ 6 đến 72 ký tự",
+  "errorLoginPasswordRequired": "Vui lòng nhập mật khẩu",
+  "errorIdentifierRequired": "Vui lòng nhập email hoặc số điện thoại",
+  "errorIdentifierInvalid": "Email hoặc số điện thoại không hợp lệ",
+  "errorConfirmRequired": "Vui lòng nhập lại mật khẩu",
+  "errorConfirmMismatch": "Hai mật khẩu chưa khớp",
+  "errorLoginApple": "Đăng nhập bằng Apple không thành công, vui lòng thử lại",
+  "loginSuccess": "Đăng nhập thành công.",
+  "wrongCredentials": "Email, số điện thoại hoặc mật khẩu không đúng.",
+  "phoneAlreadyExists": "Số điện thoại đã được đăng ký.",
+  "socialAccountNoPassword": "Tài khoản này đăng nhập bằng Google, Facebook hoặc Apple.",
+  "otpExpired": "Mã đã hết hạn",
+  "passwordSameAsOld": "Mật khẩu mới phải khác mật khẩu hiện tại.",
+  "resetSessionExpired": "Phiên đặt lại đã hết hạn. Hãy lấy mã mới.",
+  "otpTooMany": "Bạn thử quá nhiều lần. Vui lòng thử lại sau.",
+  "otpTooManyWait": "Bạn thử quá nhiều lần. Thử lại sau {seconds} giây.",
+  "@otpTooManyWait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "trialUsed": "Thiết bị này đã dùng thử. Hãy đăng ký tài khoản để tiếp tục.",
+  "checkEmailTitle": "Kiểm tra email",
+  "codeSentTo": "Nhập mã 6 số đã gửi tới {email}",
+  "@codeSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "enterCode": "Mã 6 số",
+  "codeValidFor": "Mã còn hiệu lực {time}",
+  "@codeValidFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "codeExpired": "Mã đã hết hạn",
+  "resendIn": "Gửi lại sau {seconds}s",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "resendCode": "Gửi lại mã",
+  "verify": "Xác nhận",
+  "useAnotherEmail": "Dùng email khác",
+  "registerSuccess": "Đăng ký thành công. Đăng nhập để tiếp tục.",
+  "upgradeSuccess": "Đã tạo tài khoản. Dữ liệu của bạn được giữ nguyên.",
+  "forgotPasswordDescription": "Nhập email đã đăng ký. Chúng tôi gửi mã 6 số để bạn đặt mật khẩu mới.",
+  "sendCode": "Gửi mã",
+  "newPasswordTitle": "Đặt mật khẩu mới",
+  "newPasswordDescription": "Đổi xong, các thiết bị đang đăng nhập sẽ bị đăng xuất.",
+  "newPasswordLabel": "Mật khẩu mới",
+  "sessionReplacedTitle": "Đã đăng nhập ở máy khác",
+  "sessionReplacedBody": "Tài khoản vừa đăng nhập trên {device} lúc {time}. Không phải bạn thì hãy đổi mật khẩu ngay.",
+  "@sessionReplacedBody": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionReplacedBodyShort": "Tài khoản vừa đăng nhập trên thiết bị khác.",
+  "loginAgain": "Đăng nhập lại",
+  "sessionDisputeTitle": "Có phải bạn vừa đăng nhập?",
+  "sessionDisputeBody": "Tài khoản vừa đăng nhập trên {device} lúc {time}. Nếu không phải bạn, hãy đăng xuất máy đó trước {until}.",
+  "@sessionDisputeBody": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDisputeConfirm": "Đúng là tôi",
+  "sessionDisputeDeny": "Không phải tôi",
+  "socialReverifyTitle": "Xác minh đó là bạn",
+  "socialReverifyBody": "Đăng nhập lại bằng {provider} để đăng xuất máy kia.",
+  "@socialReverifyBody": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "trialUntil": "Đến {time}, {date}",
+  "@trialUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trialNoticeLockHint": "Hết hạn, ứng dụng khoá cho đến khi bạn tạo tài khoản.",
+  "trialEndingSoon": "Sắp hết hạn",
+  "trialExpired": "Đã hết hạn",
+  "trialTimeLeft": "Thời gian còn lại",
+  "hoursUnit": "giờ",
+  "minutesUnit": "phút",
+  "trialEndedTitle": "Bản dùng thử đã kết thúc",
+  "trialDeadline": "Tạo tài khoản trước {time} ngày {date} để không bị gián đoạn.",
+  "@trialDeadline": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trialChooseHow": "Chọn cách tiếp tục. Dữ liệu của bạn vẫn còn nguyên.",
+  "trialKeepTitle": "Tạo tài khoản, giữ dữ liệu",
+  "trialKeepBody": "Đăng ký, mọi ghi chép được chuyển sang.",
+  "trialNewTitle": "Tạo tài khoản mới",
+  "trialNewBody": "Xoá hết dữ liệu dùng thử, về màn Đăng nhập.",
+  "later": "Để sau",
+  "deleteTrialTitle": "Xoá dữ liệu dùng thử?",
+  "deleteTrialBody": "Toàn bộ ghi chép sẽ bị xoá ngay và không khôi phục được. Sau đó bạn về màn Đăng nhập.",
+  "deleteTrialConfirm": "Xoá và về Đăng nhập",
+  "trialKeepData": "Giữ dữ liệu",
+  "trialEmailExistsTitle": "Email đã có tài khoản",
+  "trialEmailExistsBody": "Đăng nhập tài khoản đó sẽ xoá dữ liệu dùng thử và không khôi phục được.",
+  "trialEmailExistsConfirm": "Xoá dữ liệu và đăng nhập",
+  "trialPushTitle": "Bản dùng thử sắp hết hạn",
+  "trialPushBody": "Tạo tài khoản để giữ lại ghi chép của bạn.",
+  "pushChannelName": "Thông báo tài khoản",
+  "setupAllocationManualHeading": "Tự chia ngân sách còn lại {amount}",
+  "@setupAllocationManualHeading": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "setupAllocationManualHint": "Phần không chia cho nhóm nào nằm ở Chưa phân bổ.",
+  "setupOverBy": "Vượt {amount}",
+  "@setupOverBy": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "setupShortMonthHint": "Tháng không có ngày {day} thì kỳ bắt đầu vào ngày cuối tháng.",
+  "@setupShortMonthHint": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "setupAlwaysLastDay": "Kỳ luôn bắt đầu vào ngày cuối của mỗi tháng.",
+  "setupNextCycles": "Ba kỳ tới: {dates}",
+  "@setupNextCycles": {
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCountryLabel": "Bạn đang nhận lương ở đâu?",
+  "setupCountryVietnam": "Việt Nam",
+  "setupCountryOther": "Quốc gia khác",
+  "setupOpeningTitle": "Còn bao nhiêu tiền đến kỳ lương tới?",
+  "setupOpeningDescription": "Số tiền bạn đang có để chi đến ngày {date}.",
+  "@setupOpeningDescription": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setupOpeningFieldLabel": "Số tiền còn lại",
+  "setupDayPhrase": "vào ngày {day}",
+  "@setupDayPhrase": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "setupLastDayPhrase": "vào ngày cuối tháng",
+  "@setupWelcomeMidCycleBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

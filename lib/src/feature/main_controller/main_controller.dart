@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:app/router/router_name.dart';
@@ -59,15 +60,19 @@ class MainController extends GetxController {
     final savedLanguage = await _tokenStorage.getLanguage();
     final chatWithAIEnabled = await _tokenStorage.getChatWithAIEnabled();
     final isFirstLaunch = savedLanguage == null;
+    final deviceLanguage = savedLanguage == null ? _deviceLanguageCode : null;
     final languageCode = _normalizeLanguageCode(
-      savedLanguage ?? _deviceLanguageCode,
+      savedLanguage ?? deviceLanguage ?? _defaultLanguageCode,
     );
-    _isDarkMode.value = savedDarkMode ?? false;
+    _isDarkMode.value =
+        savedDarkMode ??
+        ui.PlatformDispatcher.instance.platformBrightness == Brightness.dark;
     _locale.value = Locale(languageCode);
     // The device language decides the language once, on the first launch.
     // Saving it here means a later change to the phone's language does not
-    // move the app off what the user has been reading.
-    if (isFirstLaunch) {
+    // move the app off what the user has been reading. Nothing is saved while
+    // the phone has not reported a language yet.
+    if (isFirstLaunch && deviceLanguage != null) {
       await _tokenStorage.saveLanguage(languageCode);
     }
     _isChatWithAIEnabled.value = chatWithAIEnabled ?? false;
@@ -112,20 +117,17 @@ class MainController extends GetxController {
     _aiChatButtonOffset.value = offset;
   }
 
-  /// The language the phone is set to. Read only on the first launch, to
-  /// pick the starting language of the app.
-  String get _deviceLanguageCode {
+  /// The language the phone is set to, or null when it is not known. Read only
+  /// until a language has been saved.
+  String? get _deviceLanguageCode {
     final dispatcher = ui.PlatformDispatcher.instance;
-    final primary = dispatcher.locale.languageCode;
-    // `locale` is still undefined this early on some platforms, in which
-    // case the preference list is the reliable source.
-    if (primary.isNotEmpty && primary != 'und') return primary;
-    for (final locale in dispatcher.locales) {
-      if (locale.languageCode.isNotEmpty && locale.languageCode != 'und') {
-        return locale.languageCode;
-      }
+    for (final locale in <Locale>[dispatcher.locale, ...dispatcher.locales]) {
+      final code = locale.languageCode;
+      if (code.isNotEmpty && code != 'und') return code;
     }
-    return _defaultLanguageCode;
+    // `locale` can still be undefined this early; the process locale is not.
+    final name = Platform.localeName.split(RegExp('[_.-]')).first;
+    return name.isEmpty || name == 'und' || name == 'C' ? null : name;
   }
 
   /// Vietnamese phones start in Vietnamese. Every other language, including

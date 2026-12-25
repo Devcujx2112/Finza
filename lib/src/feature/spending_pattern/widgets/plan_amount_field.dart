@@ -17,6 +17,7 @@ class PlanAmountField extends StatefulWidget {
     required this.onChanged,
     this.compact = false,
     this.hasError = false,
+    this.autofocus = false,
     this.semanticLabel,
     this.textInputAction = TextInputAction.next,
   });
@@ -28,6 +29,7 @@ class PlanAmountField extends StatefulWidget {
   /// Right aligned and narrower, for an amount beside a category name.
   final bool compact;
   final bool hasError;
+  final bool autofocus;
   final String? semanticLabel;
   final TextInputAction textInputAction;
 
@@ -103,6 +105,7 @@ class _PlanAmountFieldState extends State<PlanAmountField> {
               child: TextField(
                 controller: _controller,
                 focusNode: _focusNode,
+                autofocus: widget.autofocus,
                 keyboardType: const TextInputType.numberWithOptions(),
                 textInputAction: widget.textInputAction,
                 inputFormatters: <TextInputFormatter>[

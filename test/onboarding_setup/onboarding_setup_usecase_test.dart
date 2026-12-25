@@ -2,59 +2,27 @@ import 'package:app/domain/entities/onboarding_setup/cycle_day.dart';
 import 'package:app/domain/entities/onboarding_setup/custom_category.dart';
 import 'package:app/domain/entities/onboarding_setup/fixed_expense.dart';
 import 'package:app/domain/entities/onboarding_setup/onboarding_setup_config.dart';
-import 'package:app/domain/entities/onboarding_setup/spending_config.dart';
-import 'package:app/domain/repositories/onboarding_setup_repository.dart';
 import 'package:app/domain/usecases/onboarding_setup_usecase.dart';
 import 'package:app/models/onboarding/setup_user_budget_request_model.dart';
 import 'package:app/src/core/constant/constant.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class _RecordingRepository implements OnboardingSetupRepository {
-  _RecordingRepository({this.budgetAccepted = true});
+import '../support/recording_setup_repository.dart';
 
-  final bool budgetAccepted;
-  final List<SpendingConfig> configs = <SpendingConfig>[];
-  final List<SetupUserBudgetRequestModel> budgets =
-      <SetupUserBudgetRequestModel>[];
-  OnboardingSetupConfig? saved;
-
-  @override
-  Future<bool> saveSpendingConfig(SpendingConfig data) async {
-    configs.add(data);
-    return true;
-  }
-
-  @override
-  Future<bool> saveBudgetUser(List<SetupUserBudgetRequestModel> data) async {
-    budgets.addAll(data);
-    return budgetAccepted;
-  }
-
-  @override
-  Future<void> save(OnboardingSetupConfig config) async => saved = config;
-
-  @override
-  Future<OnboardingSetupConfig?> read() async => saved;
-
-  @override
-  Future<bool> hasCompleted() async => saved != null;
-
-  @override
-  Future<void> clear() async => saved = null;
-}
-
-OnboardingSetupConfig _config(ExpenseManagementMode mode) =>
-    OnboardingSetupConfig(
-      mode: mode,
-      cycleStartDay: const CycleDay.onDay(5),
-      monthlyIncome: mode == ExpenseManagementMode.budget ? 25000000 : 0,
-      monthlySavingGoal: mode == ExpenseManagementMode.budget ? 5000000 : 0,
-      fixedExpenses: const <FixedExpense>[],
-      allocationMode: null,
-      customCategories: const <CustomCategory>[],
-      budgetAllocations: const <String, double>{},
-      completedAt: DateTime(2026, 10, 6),
-    );
+OnboardingSetupConfig _config(
+  ExpenseManagementMode mode, {
+  CycleDay day = const CycleDay.onDay(5),
+}) => OnboardingSetupConfig(
+  mode: mode,
+  cycleStartDay: day,
+  monthlyIncome: mode == ExpenseManagementMode.budget ? 25000000 : 0,
+  monthlySavingGoal: mode == ExpenseManagementMode.budget ? 5000000 : 0,
+  fixedExpenses: const <FixedExpense>[],
+  allocationMode: null,
+  customCategories: const <CustomCategory>[],
+  budgetAllocations: const <String, double>{},
+  completedAt: DateTime(2026, 10, 6),
+);
 
 const _budgetLine = SetupUserBudgetRequestModel(
   typeCost: Constants.flexibleCosts,
@@ -65,46 +33,63 @@ const _budgetLine = SetupUserBudgetRequestModel(
 );
 
 void main() {
-  test('spending analysis sends only the spending configuration', () async {
-    final repository = _RecordingRepository();
+  test('spending analysis sends only the cycle day', () async {
+    final repository = RecordingSetupRepository();
     final saved = await OnboardingSetupUsecase(repository).completeSetup(
       _config(ExpenseManagementMode.analytics),
       budgets: const [_budgetLine],
+      countryCode: 'VN',
+      openingBalance: 1,
     );
 
     expect(saved, isTrue);
-    expect(
-      repository.configs.single.spendingMethod,
-      Constants.expenditureAnalysis,
-    );
-    expect(repository.configs.single.dayStarted, '5');
-    expect(repository.configs.single.totalInCome, isNull);
-    expect(repository.budgets, isEmpty);
+    final request = repository.requests.single;
+    expect(request.spendingMethod, Constants.expenditureAnalysis);
+    expect(request.dayStarted, 5);
+    expect(request.isLastDayOfMonth, isFalse);
+    expect(request.totalInCome, isNull);
+    expect(request.countryCode, isNull);
+    expect(request.openingBalance, isNull);
+    expect(request.budgets, isEmpty);
     expect(repository.saved, isNotNull);
+    expect(repository.setupDone, isTrue);
   });
 
-  test(
-    'budget management sends the configuration and every budget line',
-    () async {
-      final repository = _RecordingRepository();
-      final saved = await OnboardingSetupUsecase(repository).completeSetup(
-        _config(ExpenseManagementMode.budget),
-        budgets: const [_budgetLine, _budgetLine],
-      );
+  test('budget management sends everything in one request', () async {
+    final repository = RecordingSetupRepository();
+    final saved = await OnboardingSetupUsecase(repository).completeSetup(
+      _config(ExpenseManagementMode.budget),
+      budgets: const [_budgetLine, _budgetLine],
+      countryCode: 'VN',
+      openingBalance: 0,
+    );
 
-      expect(saved, isTrue);
-      expect(
-        repository.configs.single.spendingMethod,
-        Constants.budgetManagement,
-      );
-      expect(repository.configs.single.totalInCome, 25000000);
-      expect(repository.configs.single.monthlySaving, 5000000);
-      expect(repository.budgets, hasLength(2));
-    },
-  );
+    expect(saved, isTrue);
+    final request = repository.requests.single;
+    expect(request.spendingMethod, Constants.budgetManagement);
+    expect(request.totalInCome, 25000000);
+    expect(request.monthlySaving, 5000000);
+    expect(request.countryCode, 'VN');
+    expect(request.openingBalance, 0);
+    expect(request.budgets, hasLength(2));
+    expect(request.toJson()['budgets'], isA<List<dynamic>>());
+  });
 
-  test('a declined budget line leaves setup open on this device', () async {
-    final repository = _RecordingRepository(budgetAccepted: false);
+  test('the last day of the month is sent as a flag, without a day', () {
+    final request = OnboardingSetupUsecase.requestOf(
+      _config(
+        ExpenseManagementMode.analytics,
+        day: const CycleDay.lastDayOfMonth(),
+      ),
+    );
+
+    expect(request.dayStarted, isNull);
+    expect(request.isLastDayOfMonth, isTrue);
+  });
+
+  test('a declined request leaves setup open and keeps the draft', () async {
+    final repository = RecordingSetupRepository(accepted: false)
+      ..draft = <String, dynamic>{'step': 'income'};
     final saved = await OnboardingSetupUsecase(repository).completeSetup(
       _config(ExpenseManagementMode.budget),
       budgets: const [_budgetLine],
@@ -112,5 +97,7 @@ void main() {
 
     expect(saved, isFalse);
     expect(repository.saved, isNull);
+    expect(repository.draft, isNotNull);
+    expect(repository.setupDone, isFalse);
   });
 }

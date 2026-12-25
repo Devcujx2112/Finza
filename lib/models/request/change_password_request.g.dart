@@ -8,4 +8,7 @@ part of 'change_password_request.dart';
 
 Map<String, dynamic> _$ChangePasswordRequestToJson(
   ChangePasswordRequest instance,
-) => <String, dynamic>{'email': instance.email, 'password': instance.password};
+) => <String, dynamic>{
+  'resetToken': instance.resetToken,
+  'password': instance.password,
+};

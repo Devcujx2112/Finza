@@ -2,27 +2,30 @@ import 'package:app/domain/entities/onboarding_setup/onboarding_setup_config.dar
 import 'package:app/gen/assets.gen.dart';
 import 'package:app/l10n/app_localizations.dart';
 import 'package:app/router/router_name.dart';
-import 'package:app/src/core/color/app_colors.dart';
-import 'package:app/src/feature/main_controller/main_controller.dart';
+import 'package:app/domain/entities/onboarding_setup/cycle_day.dart';
+import 'package:app/src/core/color/app_palette.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_controls.dart';
+import 'package:app/src/feature/onboarding_setup/widgets/setup_labels.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 
 @immutable
 class SetupWelcomeArgs {
   const SetupWelcomeArgs({
     required this.mode,
     required this.isMidCycle,
-    required this.cycleStartDay,
+    required this.cycleDay,
+    required this.nextStart,
   });
 
   final ExpenseManagementMode mode;
 
   final bool isMidCycle;
-  final int cycleStartDay;
+  final CycleDay cycleDay;
+  final DateTime nextStart;
 }
 
 class SetupWelcomeView extends StatefulWidget {
@@ -72,22 +75,18 @@ class _SetupWelcomeViewState extends State<SetupWelcomeView>
     super.dispose();
   }
 
-  bool get _isDark {
-    final appIsDark =
-        Get.isRegistered<MainController>() &&
-        Get.find<MainController>().isDarkMode;
-    return appIsDark || Theme.of(context).brightness == Brightness.dark;
-  }
-
   String _supportingLine(AppLocalizations l10n) {
     final args = Get.arguments;
     if (args is! SetupWelcomeArgs) return l10n.setupDoneBudgetBody;
-    final day = args.cycleStartDay.toString();
     if (args.mode == ExpenseManagementMode.analytics) {
-      return l10n.setupDoneAnalyticsBody(day);
+      return l10n.setupDoneAnalyticsBody(
+        SetupLabels.cycleDayPhrase(l10n, args.cycleDay),
+      );
     }
     return args.isMidCycle
-        ? l10n.setupWelcomeMidCycleBody(day)
+        ? l10n.setupWelcomeMidCycleBody(
+            DateFormat('d/M/yyyy').format(args.nextStart),
+          )
         : l10n.setupDoneBudgetBody;
   }
 
@@ -96,16 +95,10 @@ class _SetupWelcomeViewState extends State<SetupWelcomeView>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final isDark = _isDark;
-    final background = isDark
-        ? AppColors.homeDarkBackground
-        : AppColors.homeLightBackground;
-    final primaryText = isDark
-        ? AppColors.primaryColor
-        : AppColors.colorMenuBar;
-    final secondaryText = isDark
-        ? AppColors.homeDarkMutedText
-        : AppColors.homeMutedText;
+    final app = AppPalette.of(context);
+    final background = app.background;
+    final primaryText = app.ink;
+    final secondaryText = app.muted;
 
     return PopScope(
       canPop: false,
@@ -141,7 +134,8 @@ class _SetupWelcomeViewState extends State<SetupWelcomeView>
                             children: <Widget>[
                               Text(
                                 l10n.setupWelcomeTitle,
-                                style: GoogleFonts.poppins(
+                                style: TextStyle(
+                                  fontFamily: 'Roboto',
                                   color: primaryText,
                                   fontSize: 30.sp,
                                   fontWeight: FontWeight.w700,
@@ -152,7 +146,8 @@ class _SetupWelcomeViewState extends State<SetupWelcomeView>
                               SizedBox(height: 12.h),
                               Text(
                                 _supportingLine(l10n),
-                                style: GoogleFonts.poppins(
+                                style: TextStyle(
+                                  fontFamily: 'Roboto',
                                   color: secondaryText,
                                   fontSize: 15.sp,
                                   fontWeight: FontWeight.w500,

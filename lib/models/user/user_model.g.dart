@@ -7,7 +7,7 @@ part of 'user_model.dart';
 // **************************************************************************
 
 UserModel _$UserModelFromJson(Map<String, dynamic> json) => UserModel(
-  userId: json['userId'] as String?,
+  userId: _idFromJson(json['user_id']),
   email: json['email'] as String?,
   password: json['password'] as String?,
   phoneNumber: json['phoneNumber'] as String?,
@@ -18,10 +18,12 @@ UserModel _$UserModelFromJson(Map<String, dynamic> json) => UserModel(
   accessToken: json['accessToken'] as String?,
   refreshToken: json['refreshToken'] as String?,
   hasSetupSpendingConfig: json['hasSetupSpendingConfig'] as bool? ?? false,
+  accountTier: json['accountTier'] as String?,
+  trialEndsAt: json['trialEndsAt'] as String?,
 );
 
 Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
-  'userId': instance.userId,
+  'user_id': instance.userId,
   'email': instance.email,
   'password': instance.password,
   'phoneNumber': instance.phoneNumber,
@@ -32,4 +34,6 @@ Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
   'accessToken': instance.accessToken,
   'refreshToken': instance.refreshToken,
   'hasSetupSpendingConfig': instance.hasSetupSpendingConfig,
+  'accountTier': instance.accountTier,
+  'trialEndsAt': instance.trialEndsAt,
 };

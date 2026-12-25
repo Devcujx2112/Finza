@@ -4,4 +4,6 @@
     <string name="facebook_app_id">1617766262623679</string>
     <string name="fb_login_protocol_scheme">fb1617766262623679</string>
     <string name="facebook_client_token">5bb6785818405f1941998a067d5528e1</string>
+    <string name="session_push_title">Signed in on another device</string>
+    <string name="session_push_body">Your account was just used on another device. Tap to check.</string>
 </resources>

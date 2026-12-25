@@ -1,7 +1,7 @@
 import 'package:app/domain/entities/onboarding_setup/onboarding_setup_config.dart';
-import 'package:app/domain/entities/onboarding_setup/spending_config.dart';
 import 'package:app/domain/repositories/onboarding_setup_repository.dart';
 import 'package:app/models/onboarding/setup_user_budget_request_model.dart';
+import 'package:app/models/request/complete_setup_request.dart';
 import 'package:app/src/core/constant/constant.dart';
 
 class OnboardingSetupUsecase {
@@ -9,56 +9,59 @@ class OnboardingSetupUsecase {
 
   final OnboardingSetupRepository _repository;
 
+  /// One request; nothing is kept as finished on this device unless the
+  /// server accepted all of it.
   Future<bool> completeSetup(
     OnboardingSetupConfig config, {
     List<SetupUserBudgetRequestModel> budgets = const [],
+    String? countryCode,
+    int? openingBalance,
   }) async {
-    final isBudget = config.mode == ExpenseManagementMode.budget;
-    final configSaved = await _repository.saveSpendingConfig(
-      spendingConfigOf(config),
+    final accepted = await _repository.submit(
+      requestOf(
+        config,
+        budgets: budgets,
+        countryCode: countryCode,
+        openingBalance: openingBalance,
+      ),
     );
-    if (!configSaved) return false;
-    if (isBudget && budgets.isNotEmpty) {
-      final budgetSaved = await _repository.saveBudgetUser(budgets);
-      if (!budgetSaved) return false;
-    }
+    if (!accepted) return false;
     await _repository.save(config);
+    await _repository.markSetupDone();
+    await _repository.clearDraft();
     return true;
   }
- 
-  static SpendingConfig spendingConfigOf(OnboardingSetupConfig config) {
+
+  static CompleteSetupRequest requestOf(
+    OnboardingSetupConfig config, {
+    List<SetupUserBudgetRequestModel> budgets = const [],
+    String? countryCode,
+    int? openingBalance,
+  }) {
     final isBudget = config.mode == ExpenseManagementMode.budget;
     final cycle = config.cycleStartDay;
-    return SpendingConfig(
-      spendingConfigId: null,
-      userId: null,
+    return CompleteSetupRequest(
       spendingMethod: isBudget
           ? Constants.budgetManagement
           : Constants.expenditureAnalysis,
-      dayStarted: cycle.isLastDayOfMonth ? null : cycle.day.toString(),
+      dayStarted: cycle.isLastDayOfMonth ? null : cycle.day,
       isLastDayOfMonth: cycle.isLastDayOfMonth,
       totalInCome: isBudget ? config.monthlyIncome.round() : null,
       monthlySaving: isBudget ? config.monthlySavingGoal.round() : null,
+      countryCode: isBudget ? countryCode : null,
+      openingBalance: isBudget ? openingBalance : null,
+      budgets: isBudget ? budgets : const [],
     );
   }
 
-  Future<OnboardingSetupConfig?> readSetup() async {
-    return await _repository.read();
-  }
+  Future<OnboardingSetupConfig?> readSetup() => _repository.read();
 
-  Future<bool> hasCompletedSetup() async {
-    return await _repository.hasCompleted();
-  }
+  Future<bool> hasCompletedSetup() => _repository.hasCompleted();
 
-  Future<void> resetSetup() async {
-    return await _repository.clear();
-  }
+  Future<void> resetSetup() => _repository.clear();
 
-  Future<bool> saveSpendingConfig(SpendingConfig data) async {
-    return await _repository.saveSpendingConfig(data);
-  }
+  Future<void> saveDraft(Map<String, dynamic> draft) =>
+      _repository.saveDraft(draft);
 
-  Future<bool> saveBudgetUser(List<SetupUserBudgetRequestModel> data) async {
-    return await _repository.saveBudgetUser(data);
-  }
+  Future<Map<String, dynamic>?> readDraft() => _repository.readDraft();
 }

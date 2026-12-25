@@ -1,6 +1,8 @@
 import 'package:app/domain/entities/onboarding_setup/onboarding_setup_config.dart';
 import 'package:app/src/feature/onboarding_setup/setup_welcome_view.dart';
-import 'package:app/src/feature/widget/form_notification_message.dart';
+import 'package:app/src/core/util/design_unit.dart';
+import 'package:app/src/core/widget/app_notice.dart';
+import 'package:app/src/feature/onboarding_setup/steps/opening_balance_step.dart';
 import 'package:app/l10n/app_localizations.dart';
 import 'package:app/router/router_name.dart';
 import 'package:app/src/core/widget/adaptive_page.dart';
@@ -16,8 +18,8 @@ import 'package:app/src/feature/onboarding_setup/steps/saving_goal_step.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_controls.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_labels.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_palette.dart';
+import 'package:app/src/feature/onboarding_setup/widgets/setup_typography.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class OnboardingSetupView extends StatefulWidget {
@@ -48,17 +50,16 @@ class _OnboardingSetupViewState extends State<OnboardingSetupView>
   @override
   void initState() {
     super.initState();
-    // For trial accounts, pre-select analytics and skip the method step.
-    if (_isTrial) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _controller.selectMode(ExpenseManagementMode.analytics);
-        _controller.goNext(); // jump past method step
-      });
-    }
+    final trial = _isTrial;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _controller.prepare(trial: trial),
+    );
   }
 
   void _goNext() {
-    if (_controller.isOnCompletion) {
+    if (_controller.isLastStep) {
+      if (!_controller.canContinue) return;
+      _dismissKeyboard();
       _finish();
       return;
     }
@@ -82,11 +83,7 @@ class _OnboardingSetupViewState extends State<OnboardingSetupView>
       categoryName: (category) => SetupLabels.category(l10n, category),
       fixedCostCategoryName: l10n.setupLedgerFixed,
       fallbackError: l10n.setupSyncFailed,
-      showError: (message) => showFormMessageDialog(
-        context,
-        type: FormMessageType.error,
-        title: message,
-      ),
+      showError: AppNotice.error,
     );
     if (!saved || !mounted) return;
     final mode = _controller.mode.value ?? ExpenseManagementMode.analytics;
@@ -95,7 +92,8 @@ class _OnboardingSetupViewState extends State<OnboardingSetupView>
       arguments: SetupWelcomeArgs(
         mode: mode,
         isMidCycle: _controller.isMidCycle,
-        cycleStartDay: _controller.resolvedCycleStartDay,
+        cycleDay: _controller.cycleStartDay!,
+        nextStart: _controller.nextCycleStart,
       ),
     );
   }
@@ -118,6 +116,9 @@ class _OnboardingSetupViewState extends State<OnboardingSetupView>
   Widget _buildScreen() {
     final palette = SetupPalette.of(context);
     return Obx(() {
+      if (!_controller.isReady.value) {
+        return Scaffold(backgroundColor: palette.pageBackground);
+      }
       final canGoBack = _controller.canGoBack;
       return PopScope(
         canPop: !canGoBack,
@@ -147,18 +148,17 @@ class _OnboardingSetupViewState extends State<OnboardingSetupView>
 
   Widget _buildHeader(SetupPalette palette) {
     final l10n = AppLocalizations.of(context)!;
-    final stepCount = _controller.questionCount < 2
-        ? 2
-        : _controller.questionCount;
-    final stepNumber = (_controller.stepIndex.value + 1).clamp(1, stepCount);
+    // On the first question a trial can still return to its notice screen.
+    final canLeave =
+        !_controller.canGoBack && Navigator.of(context).canPop() && _isTrial;
     return Padding(
-      padding: EdgeInsets.fromLTRB(24.w, 8.h, 24.w, 0),
+      padding: EdgeInsets.fromLTRB(24.dp, 0, 24.dp, 0),
       child: SetupHeader(
         palette: palette,
-        stepNumber: stepNumber,
-        stepCount: stepCount,
-        canGoBack: _isTrial ? false : _controller.canGoBack,
-        onBack: _goBack,
+        stepNumber: _controller.stepNumber,
+        stepCount: _controller.questionCount,
+        canGoBack: _controller.canGoBack || canLeave,
+        onBack: canLeave ? () => Navigator.of(context).pop() : _goBack,
         backLabel: l10n.setupBack,
       ),
     );
@@ -203,7 +203,8 @@ class _OnboardingSetupViewState extends State<OnboardingSetupView>
             color: palette.pageBackground,
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
-              padding: EdgeInsets.fromLTRB(24.w, 32.h, 24.w, 28.h),
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: EdgeInsets.fromLTRB(24.dp, 24.dp, 24.dp, 16.dp),
               child: _buildStepContent(palette, step),
             ),
           ),
@@ -221,6 +222,7 @@ class _OnboardingSetupViewState extends State<OnboardingSetupView>
         return Obx(
           () => CycleDayStep(
             palette: palette,
+            today: _controller.now,
             title: l10n.setupAnalyticsCycleTitle,
             description: l10n.setupAnalyticsCycleDescription,
             presetDays: _analyticsPresetDays,
@@ -233,7 +235,7 @@ class _OnboardingSetupViewState extends State<OnboardingSetupView>
             ),
             onOpenCustom: _controller.openAnalyticsCustomDay,
             onSelectCustomDay: (day) => _controller.selectAnalyticsCycleDay(
-              CycleDay.onDay(day),
+              CycleDay.fromDay(day),
               custom: true,
             ),
           ),
@@ -242,6 +244,8 @@ class _OnboardingSetupViewState extends State<OnboardingSetupView>
         return Obx(
           () => CycleDayStep(
             palette: palette,
+            today: _controller.now,
+            footer: _CountryChoice(controller: _controller, palette: palette),
             title: l10n.setupIncomeDayTitle,
             description: l10n.setupIncomeDayDescription,
             presetDays: _incomePresetDays,
@@ -252,10 +256,14 @@ class _OnboardingSetupViewState extends State<OnboardingSetupView>
             onSelectLastDay: () =>
                 _controller.selectIncomeDay(const CycleDay.lastDayOfMonth()),
             onOpenCustom: _controller.openIncomeCustomDay,
-            onSelectCustomDay: (day) =>
-                _controller.selectIncomeDay(CycleDay.onDay(day), custom: true),
+            onSelectCustomDay: (day) => _controller.selectIncomeDay(
+              CycleDay.fromDay(day),
+              custom: true,
+            ),
           ),
         );
+      case SetupStep.openingBalance:
+        return OpeningBalanceStep(controller: _controller, palette: palette);
       case SetupStep.income:
         return IncomeStep(controller: _controller, palette: palette);
       case SetupStep.savingGoal:
@@ -273,13 +281,13 @@ class _OnboardingSetupViewState extends State<OnboardingSetupView>
     final l10n = AppLocalizations.of(context)!;
     final issue = _controller.validationIssue;
     return Padding(
-      padding: EdgeInsets.fromLTRB(24.w, 10.h, 24.w, 18.h),
+      padding: EdgeInsets.fromLTRB(24.dp, 8.dp, 24.dp, 14.dp),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           SetupValidationMessage(
             palette: palette,
-            tone: SetupLabels.validationTone(issue),
+            tone: SetupMessageTone.error,
             message: SetupLabels.validation(
               l10n,
               issue,
@@ -300,5 +308,49 @@ class _OnboardingSetupViewState extends State<OnboardingSetupView>
 
   String _primaryLabel(AppLocalizations l10n, SetupStep step) {
     return step == SetupStep.completion ? l10n.setupFinish : l10n.setupContinue;
+  }
+}
+
+/// Where the user is paid. The advice about salaries only covers Vietnam.
+class _CountryChoice extends StatelessWidget {
+  const _CountryChoice({required this.controller, required this.palette});
+
+  final OnboardingSetupController controller;
+  final SetupPalette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(l10n.setupCountryLabel, style: SetupText.optionTitle(palette)),
+        SizedBox(height: 12.dp),
+        Obx(() {
+          final vietnam = controller.isInVietnam.value;
+          return Row(
+            children: <Widget>[
+              Expanded(
+                child: SetupChoiceChip(
+                  palette: palette,
+                  label: l10n.setupCountryVietnam,
+                  isSelected: vietnam,
+                  onTap: () => controller.isInVietnam.value = true,
+                ),
+              ),
+              SizedBox(width: 10.dp),
+              Expanded(
+                child: SetupChoiceChip(
+                  palette: palette,
+                  label: l10n.setupCountryOther,
+                  isSelected: !vietnam,
+                  onTap: () => controller.isInVietnam.value = false,
+                ),
+              ),
+            ],
+          );
+        }),
+      ],
+    );
   }
 }

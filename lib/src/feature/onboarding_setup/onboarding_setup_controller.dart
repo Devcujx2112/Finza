@@ -6,14 +6,20 @@ import 'package:app/domain/usecases/onboarding_setup_usecase.dart';
 import 'package:app/models/onboarding/setup_user_budget_request_model.dart';
 import 'package:app/src/core/constant/constant.dart';
 import 'package:app/src/core/error/app_exception.dart';
+import 'package:app/src/data/local/token_storage.dart';
 import 'package:app/src/feature/budget/models/expense_model.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/category_icons.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:get/get.dart';
 
 enum SetupStep {
   method,
   analyticsCycleDay,
   incomeDay,
+
+  /// Only when today is not payday.
+  openingBalance,
   income,
   savingGoal,
   fixedExpenses,
@@ -22,18 +28,42 @@ enum SetupStep {
 }
 
 enum SetupValidationIssue {
+  incomeMustBePositive,
   savingGoalNotBelowIncome,
   commitmentsExceedIncome,
   allocationOverBudget,
-  allocationUnderBudget,
 }
 
 class OnboardingSetupController extends GetxController {
-  OnboardingSetupController(this._usecase, {DateTime Function()? clock})
-    : _clock = clock ?? DateTime.now;
+  OnboardingSetupController(
+    this._usecase, {
+    DateTime Function()? clock,
+    Locale? deviceLocale,
+    Future<String?> Function()? userId,
+  }) : _clock = clock ?? DateTime.now,
+       _userId = userId ?? SecureTokenStorage.instance.getUserId {
+    final locale = deviceLocale ?? PlatformDispatcher.instance.locale;
+    isInVietnam.value =
+        locale.countryCode == 'VN' || locale.languageCode == 'vi';
+  }
 
   final OnboardingSetupUsecase _usecase;
   final DateTime Function() _clock;
+  final Future<String?> Function() _userId;
+
+  DateTime get now => _clock();
+
+  /// The salary advice only covers Vietnam so far.
+  final RxBool isInVietnam = false.obs;
+
+  /// What is left to spend until the next payday, when setup starts mid-cycle.
+  final RxnDouble openingBalance = RxnDouble();
+
+  /// A trial account only chooses its cycle day.
+  final RxBool isTrial = false.obs;
+
+  /// False until a saved half-finished setup has been read.
+  final RxBool isReady = false.obs;
 
   static const double _amountTolerance = 0.5;
 
@@ -65,16 +95,19 @@ class OnboardingSetupController extends GetxController {
   final RxBool isSaving = false.obs;
 
   List<SetupStep> get steps {
+    if (isTrial.value) {
+      return const <SetupStep>[SetupStep.analyticsCycleDay];
+    }
     return switch (mode.value) {
       null => const <SetupStep>[SetupStep.method],
       ExpenseManagementMode.analytics => const <SetupStep>[
         SetupStep.method,
         SetupStep.analyticsCycleDay,
-        SetupStep.completion,
       ],
-      ExpenseManagementMode.budget => const <SetupStep>[
+      ExpenseManagementMode.budget => <SetupStep>[
         SetupStep.method,
         SetupStep.incomeDay,
+        if (isMidCycle) SetupStep.openingBalance,
         SetupStep.income,
         SetupStep.savingGoal,
         SetupStep.fixedExpenses,
@@ -89,25 +122,125 @@ class OnboardingSetupController extends GetxController {
     return all[stepIndex.value.clamp(0, all.length - 1)];
   }
 
-  int get questionCount => steps.length - 1;
+  /// Questions the counter counts; the review screen repeats the last one.
+  int get questionCount {
+    if (isTrial.value) return 1;
+    return mode.value == ExpenseManagementMode.budget ? steps.length - 1 : 2;
+  }
+
+  int get stepNumber => (stepIndex.value + 1).clamp(1, questionCount);
 
   bool get isOnCompletion => currentStep == SetupStep.completion;
+
+  /// The button saves here instead of moving on.
+  bool get isLastStep =>
+      isOnCompletion || currentStep == SetupStep.analyticsCycleDay;
 
   bool get canGoBack => stepIndex.value > 0;
 
   void goNext() {
     if (!canContinue) return;
-    if (isOnCompletion) return;
-    if (currentStep == SetupStep.allocation ||
-        currentStep == SetupStep.analyticsCycleDay) {
+    if (isLastStep) return;
+    if (currentStep == SetupStep.allocation) {
       _freezeAllocations();
     }
     stepIndex.value = (stepIndex.value + 1).clamp(0, steps.length - 1);
+    saveDraft();
   }
 
   void goBack() {
     if (!canGoBack) return;
     stepIndex.value = stepIndex.value - 1;
+    saveDraft();
+  }
+
+  /// Restores a half-finished setup of this account, if there is one.
+  Future<void> prepare({bool trial = false}) async {
+    isTrial.value = trial;
+    if (trial) mode.value = ExpenseManagementMode.analytics;
+    try {
+      final draft = await _usecase.readDraft();
+      if (draft != null && draft['userId'] == await _userId()) {
+        _restore(draft);
+      }
+    } catch (e) {
+      debugPrint('Setup: draft not restored ($e)');
+    }
+    isReady.value = true;
+  }
+
+  Future<void> saveDraft() async {
+    if (isSaving.value) return;
+    try {
+      await _usecase.saveDraft(<String, dynamic>{
+        'userId': await _userId(),
+        'mode': mode.value?.name,
+        'analyticsCycleDay': analyticsCycleDay.value?.toJson(),
+        'analyticsCustom': isAnalyticsCustomDayOpen.value,
+        'incomeDay': incomeDay.value?.toJson(),
+        'incomeCustom': isIncomeCustomDayOpen.value,
+        'isInVietnam': isInVietnam.value,
+        'openingBalance': openingBalance.value,
+        'monthlyIncome': monthlyIncome.value,
+        'savingGoalChoice': savingGoalChoice.value?.name,
+        'monthlySavingGoal': monthlySavingGoal.value,
+        'savingCustom': isSavingGoalCustom.value,
+        'fixedExpenses': fixedExpenses.map((e) => e.toJson()).toList(),
+        'allocationMode': allocationMode.value?.name,
+        'manualAllocations': Map<String, double>.from(manualAllocations),
+        'customCategories': customCategories.map((e) => e.toJson()).toList(),
+        'step': currentStep.name,
+      });
+    } catch (e) {
+      debugPrint('Setup: draft not saved ($e)');
+    }
+  }
+
+  void _restore(Map<String, dynamic> draft) {
+    T? named<T extends Enum>(List<T> values, Object? name) =>
+        values.where((value) => value.name == name).firstOrNull;
+    CycleDay? day(Object? json) =>
+        json is Map ? CycleDay.fromJson(json.cast<String, dynamic>()) : null;
+    List<Map<String, dynamic>> items(Object? json) => <Map<String, dynamic>>[
+      for (final item in json as List? ?? const <Object?>[])
+        (item as Map).cast<String, dynamic>(),
+    ];
+    double number(Object? json) => (json as num?)?.toDouble() ?? 0;
+
+    if (!isTrial.value) {
+      mode.value = named(ExpenseManagementMode.values, draft['mode']);
+    }
+    analyticsCycleDay.value = day(draft['analyticsCycleDay']);
+    isAnalyticsCustomDayOpen.value = draft['analyticsCustom'] == true;
+    incomeDay.value = day(draft['incomeDay']);
+    isIncomeCustomDayOpen.value = draft['incomeCustom'] == true;
+    isInVietnam.value = draft['isInVietnam'] == true;
+    openingBalance.value = (draft['openingBalance'] as num?)?.toDouble();
+    monthlyIncome.value = number(draft['monthlyIncome']);
+    savingGoalChoice.value = named(
+      SavingGoalChoice.values,
+      draft['savingGoalChoice'],
+    );
+    monthlySavingGoal.value = number(draft['monthlySavingGoal']);
+    isSavingGoalCustom.value = draft['savingCustom'] == true;
+    fixedExpenses.assignAll(
+      items(draft['fixedExpenses']).map(FixedExpense.fromJson),
+    );
+    allocationMode.value = named(
+      BudgetAllocationMode.values,
+      draft['allocationMode'],
+    );
+    manualAllocations.assignAll(<String, double>{
+      for (final entry
+          in (draft['manualAllocations'] as Map? ?? const {}).entries)
+        entry.key as String: number(entry.value),
+    });
+    customCategories.assignAll(
+      items(draft['customCategories']).map(CustomCategory.fromJson),
+    );
+    final step = named(SetupStep.values, draft['step']);
+    final index = step == null ? -1 : steps.indexOf(step);
+    stepIndex.value = index < 0 ? 0 : index;
   }
 
   void selectMode(ExpenseManagementMode value) => mode.value = value;
@@ -169,6 +302,7 @@ class OnboardingSetupController extends GetxController {
         amount: amount,
       ),
     );
+    saveDraft();
   }
 
   void updateFixedExpense(String id, String name, double amount) {
@@ -178,10 +312,13 @@ class OnboardingSetupController extends GetxController {
       name: name.trim(),
       amount: amount,
     );
+    saveDraft();
   }
 
-  void removeFixedExpense(String id) =>
-      fixedExpenses.removeWhere((item) => item.id == id);
+  void removeFixedExpense(String id) {
+    fixedExpenses.removeWhere((item) => item.id == id);
+    saveDraft();
+  }
 
   void selectAllocationMode(BudgetAllocationMode value) {
     allocationMode.value = value;
@@ -204,6 +341,7 @@ class OnboardingSetupController extends GetxController {
         amount: amount,
       ),
     );
+    saveDraft();
   }
 
   void updateCustomCategory(
@@ -219,10 +357,13 @@ class OnboardingSetupController extends GetxController {
       iconKey: iconKey,
       amount: amount,
     );
+    saveDraft();
   }
 
-  void removeCustomCategory(String id) =>
-      customCategories.removeWhere((item) => item.id == id);
+  void removeCustomCategory(String id) {
+    customCategories.removeWhere((item) => item.id == id);
+    saveDraft();
+  }
 
   double get totalFixedExpenses =>
       fixedExpenses.fold(0, (sum, item) => sum + item.amount);
@@ -295,13 +436,16 @@ class OnboardingSetupController extends GetxController {
     return now.day != day.resolveFor(now);
   }
 
-  int get resolvedCycleStartDay {
-    final now = _clock();
-    return cycleStartDay?.resolveFor(now) ?? now.day;
-  }
+  /// The first day after today on which a new cycle begins.
+  DateTime get nextCycleStart =>
+      (cycleStartDay ?? CycleDay.fromDay(now.day)).upcomingStarts(now).first;
 
   SetupValidationIssue? get validationIssue {
     switch (currentStep) {
+      case SetupStep.income:
+        return monthlyIncome.value > 0
+            ? null
+            : SetupValidationIssue.incomeMustBePositive;
       case SetupStep.savingGoal:
         if (savingGoalChoice.value != SavingGoalChoice.enabled) return null;
         if (monthlySavingGoal.value <= 0) return null;
@@ -315,19 +459,15 @@ class OnboardingSetupController extends GetxController {
         }
         return null;
       case SetupStep.allocation:
+        // Money may be left unallocated; it can never be overspent.
         if (unallocatedAmount < -_amountTolerance) {
           return SetupValidationIssue.allocationOverBudget;
-        }
-        if (hasNothingToAllocate) return null;
-        if (allocationMode.value != BudgetAllocationMode.manual) return null;
-        if (unallocatedAmount > _amountTolerance) {
-          return SetupValidationIssue.allocationUnderBudget;
         }
         return null;
       case SetupStep.method:
       case SetupStep.analyticsCycleDay:
       case SetupStep.incomeDay:
-      case SetupStep.income:
+      case SetupStep.openingBalance:
       case SetupStep.completion:
         return null;
     }
@@ -341,8 +481,10 @@ class OnboardingSetupController extends GetxController {
         return analyticsCycleDay.value != null;
       case SetupStep.incomeDay:
         return incomeDay.value != null;
+      case SetupStep.openingBalance:
+        return openingBalance.value != null;
       case SetupStep.income:
-        return monthlyIncome.value > 0;
+        return validationIssue == null;
       case SetupStep.savingGoal:
         if (savingGoalChoice.value == SavingGoalChoice.skipped) return true;
         if (savingGoalChoice.value != SavingGoalChoice.enabled) return false;
@@ -440,6 +582,8 @@ class OnboardingSetupController extends GetxController {
     try {
       final saved = await _usecase.completeSetup(
         config,
+        countryCode: isInVietnam.value ? 'VN' : null,
+        openingBalance: isMidCycle ? openingBalance.value?.round() : null,
         budgets: budgetRequests(
           categoryName: categoryName,
           fixedCostCategoryName: fixedCostCategoryName,

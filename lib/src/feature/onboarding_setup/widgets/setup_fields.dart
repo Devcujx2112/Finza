@@ -2,10 +2,12 @@ import 'package:app/src/feature/onboarding_setup/widgets/setup_controls.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_currency.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_palette.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_typography.dart';
+import 'package:app/src/core/util/design_unit.dart';
+import 'package:app/src/core/widget/app_text_field.dart';
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class SetupAmountField extends StatefulWidget {
   const SetupAmountField({
@@ -19,11 +21,15 @@ class SetupAmountField extends StatefulWidget {
     this.autofocus = false,
     this.alignEnd = false,
     this.textInputAction = TextInputAction.done,
+    this.onText,
   });
 
   final TextEditingController controller;
   final SetupPalette palette;
   final ValueChanged<double> onChanged;
+
+  /// The typed text, to tell an empty field from a typed zero.
+  final ValueChanged<String>? onText;
   final String? label;
   final String hintText;
   final bool isLarge;
@@ -58,25 +64,21 @@ class _SetupAmountFieldState extends State<SetupAmountField> {
     final palette = widget.palette;
     final valueStyle = widget.isLarge
         ? SetupText.amount(palette)
-        : GoogleFonts.poppins(
-            color: palette.primaryText,
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w700,
-          );
+        : SetupText.ledgerValue(palette).copyWith(fontSize: 16.dp);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         if (widget.label != null) ...<Widget>[
           Text(widget.label!, style: SetupText.fieldLabel(palette)),
-          SizedBox(height: 8.h),
+          SizedBox(height: 6.dp),
         ],
         AnimatedContainer(
           duration: SetupMotion.resolve(context, SetupMotion.selection),
           curve: SetupMotion.curve,
+          constraints: BoxConstraints(minHeight: (widget.isLarge ? 68 : 48).dp),
           padding: EdgeInsets.symmetric(
-            horizontal: 16.w,
-            vertical: widget.isLarge ? 14.h : 4.h,
+            horizontal: (widget.isLarge ? 18 : 14).dp,
           ),
           decoration: BoxDecoration(
             color: palette.fieldSurface,
@@ -111,21 +113,27 @@ class _SetupAmountFieldState extends State<SetupAmountField> {
                     border: InputBorder.none,
                     enabledBorder: InputBorder.none,
                     focusedBorder: InputBorder.none,
-                    contentPadding: EdgeInsets.symmetric(vertical: 10.h),
+                    contentPadding: EdgeInsets.symmetric(vertical: 8.dp),
                     hintText: widget.hintText,
                     hintStyle: valueStyle.copyWith(
                       color: palette.secondaryText,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  onChanged: (value) =>
-                      widget.onChanged(SetupCurrency.parse(value)),
+                  onChanged: (value) {
+                    widget.onChanged(SetupCurrency.parse(value));
+                    widget.onText?.call(value);
+                  },
                 ),
               ),
               SizedBox(width: 8.w),
               Text(
                 SetupCurrency.symbol,
-                style: valueStyle.copyWith(color: palette.secondaryText),
+                style: valueStyle.copyWith(
+                  color: palette.secondaryText,
+                  fontSize: (widget.isLarge ? 18 : 16).dp,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ],
           ),
@@ -135,7 +143,7 @@ class _SetupAmountFieldState extends State<SetupAmountField> {
   }
 }
 
-class SetupTextField extends StatefulWidget {
+class SetupTextField extends StatelessWidget {
   const SetupTextField({
     super.key,
     required this.controller,
@@ -156,78 +164,15 @@ class SetupTextField extends StatefulWidget {
   final TextInputAction textInputAction;
 
   @override
-  State<SetupTextField> createState() => _SetupTextFieldState();
-}
-
-class _SetupTextFieldState extends State<SetupTextField> {
-  late final FocusNode _focusNode = FocusNode()..addListener(_onFocusChanged);
-  bool _hasFocus = false;
-
-  void _onFocusChanged() {
-    if (!mounted) return;
-    setState(() => _hasFocus = _focusNode.hasFocus);
-  }
-
-  @override
-  void dispose() {
-    _focusNode
-      ..removeListener(_onFocusChanged)
-      ..dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = widget.palette;
-    final valueStyle = GoogleFonts.poppins(
-      color: palette.primaryText,
-      fontSize: 14.5.sp,
-      fontWeight: FontWeight.w600,
-    );
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Text(widget.label, style: SetupText.fieldLabel(palette)),
-        SizedBox(height: 8.h),
-        AnimatedContainer(
-          duration: SetupMotion.resolve(context, SetupMotion.selection),
-          curve: SetupMotion.curve,
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 2.h),
-          decoration: BoxDecoration(
-            color: palette.fieldSurface,
-            borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(
-              color: _hasFocus ? palette.accent : palette.border,
-              width: _hasFocus ? 1.6.w : 1.w,
-            ),
-          ),
-          child: TextField(
-            controller: widget.controller,
-            focusNode: _focusNode,
-            autofocus: widget.autofocus,
-            textInputAction: widget.textInputAction,
-            textCapitalization: TextCapitalization.sentences,
-            maxLength: 40,
-            style: valueStyle,
-            cursorColor: palette.accentStrong,
-            onChanged: widget.onChanged,
-            decoration: InputDecoration(
-              isDense: true,
-              counterText: '',
-              border: InputBorder.none,
-              enabledBorder: InputBorder.none,
-              focusedBorder: InputBorder.none,
-              contentPadding: EdgeInsets.symmetric(vertical: 14.h),
-              hintText: widget.hintText,
-              hintStyle: valueStyle.copyWith(
-                color: palette.secondaryText,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => AppTextField(
+    label: label,
+    icon: CupertinoIcons.tag,
+    controller: controller,
+    hintText: hintText,
+    autofocus: autofocus,
+    textInputAction: textInputAction,
+    textCapitalization: TextCapitalization.sentences,
+    inputFormatters: <TextInputFormatter>[LengthLimitingTextInputFormatter(40)],
+    onChanged: onChanged,
+  );
 }

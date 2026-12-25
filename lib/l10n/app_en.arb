@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "appName": "Finza",
-  "addExpense": "Add expense",
+  "addExpense": "Add Expense",
   "totalBalance": "Total balance",
   "introduction": "Welcome to Expense Manager Finza",
   "next": "Next",
@@ -21,87 +21,88 @@
   "password": "Password",
   "eitherLogin": "Or continue with",
   "dontHaveAccount": "Don't have an account?",
-  "exampleEmail":"example@example.com",
-  "validatorUserName":"Please enter your phone number or email",
-  "validatorPassword":"Please enter your password",
-  "validatorSpecialCharacters":"Cannot contain special characters",
-  "validatorEmailOrPhone":"Invalid email or phone number",
-  "validatorPasswordLength":"Password must be at least 6 characters long",
-  "rememberPassword":"Remember password",
-  "orContinueWith":"Or continue with",
-  "createAccount":"Create Account",
-  "fullName":"Full Name",
-  "emailName":"Email",
-  "phoneNumber":"Phone Number",
-  "dateOfBirth":"Date of Birth",
-  "confirmPassword":"Confirm Password",
-  "exampleFullName":"Vu Tung Duong",
-  "exampleDateOfBirth":"DD/MM/YYYY",
-  "confirmAccount":"By continuing, you agree to",
-  "and":"and",
-  "termsOfUse":"Terms of Use",
-  "privacyPolicy":"Privacy Policy",
-  "alreadyHaveAccount":"Already have an account?",
-  "enterYourEmailOrPhoneToReset":"Enter your email address to reset your password",
-  "resetPassword":"Reset Password",
-  "nextStep":"Next Step",
-  "securityPin":"Security Pin",
-  "enterTheCode":"Enter Security PIN",
-  "enterTheCodeSentTo":"Enter the Security PIN sent to your Email or Phone Number",
-  "acceptPin":"Accept Pin",
-  "didNotReceivePin":"Didn't receive pin?",
-  "resendPin":"Resend Pin",
-  "newPassword":"New Password",
-  "confirmNewPassword":"Confirm New Password",
-  "changePassword":"Change Password",
-  "confirm":"Confirm",
-  "selectCountryCode":"Select Country Code",
-  "validatorFullName":"Please enter your full name",
-  "validatorDateOfBirth":"Please select your date of birth",
-  "validatorPasswordConfirm":"Passwords do not match",
-  "createAccountIntroduction":"Join Finza today and start managing your finances better.",
-  "signupSuccess":"Sign up successfully",
-  "signupError":"Sign up failed",
-  "errorOccurredPleaseTryAgain":"An error occurred, please try again",
-  "connectionTimeoutPleaseTryAgain":"Connection timeout, please try again",
-  "noNetworkConnection":"No internet connection. Please try again.",
-  "requestCancelled":"Request cancelled",
-  "invalidData":"Invalid data",
-  "sessionExpired":"Session expired",
-  "unauthorizedAction":"You do not have permission to perform this action",
-  "dataNotFound":"Data not found",
-  "emailAlreadyExists":"Email already exists, please try another email",
-  "invalidDataFormat":"Invalid data format",
-  "serverErrorPleaseTryAgainLater":"Server error, please try again later",
-  "anErrorOccurred":"An error occurred",
-  "validatorFormSignUp":"Please fill in all the information",
-  "errorLoginGoogle":"Error logging in with Google, please try again",
+  "exampleEmail": "example@example.com",
+  "validatorUserName": "Please enter your phone number or email",
+  "validatorPassword": "Please enter your password",
+  "validatorSpecialCharacters": "Cannot contain special characters",
+  "validatorEmailOrPhone": "Invalid email or phone number",
+  "validatorPasswordLength": "Password must be at least 6 characters long",
+  "rememberPassword": "Remember password",
+  "orContinueWith": "Or continue with",
+  "createAccount": "Create Account",
+  "fullName": "Full Name",
+  "emailName": "Email",
+  "phoneNumber": "Phone Number",
+  "dateOfBirth": "Date of Birth",
+  "confirmPassword": "Confirm password",
+  "exampleFullName": "Vu Tung Duong",
+  "exampleDateOfBirth": "DD/MM/YYYY",
+  "confirmAccount": "By continuing, you agree to",
+  "and": "and",
+  "termsOfUse": "Terms of Use",
+  "privacyPolicy": "Privacy Policy",
+  "alreadyHaveAccount": "Already have an account?",
+  "enterYourEmailOrPhoneToReset": "Enter your email address to reset your password",
+  "resetPassword": "Reset Password",
+  "nextStep": "Next Step",
+  "securityPin": "Security Pin",
+  "enterTheCode": "Enter Security PIN",
+  "enterTheCodeSentTo": "Enter the Security PIN sent to your Email or Phone Number",
+  "acceptPin": "Accept Pin",
+  "didNotReceivePin": "Didn't receive pin?",
+  "resendPin": "Resend Pin",
+  "newPassword": "New Password",
+  "confirmNewPassword": "Confirm New Password",
+  "changePassword": "Change password",
+  "confirm": "Confirm",
+  "selectCountryCode": "Select Country Code",
+  "validatorFullName": "Please enter your full name",
+  "validatorDateOfBirth": "Please select your date of birth",
+  "validatorPasswordConfirm": "Passwords do not match",
+  "createAccountIntroduction": "Join Finza today and start managing your finances better.",
+  "signupSuccess": "Sign up successfully",
+  "signupError": "Sign up failed",
+  "errorOccurredPleaseTryAgain": "An error occurred, please try again",
+  "connectionTimeoutPleaseTryAgain": "Connection timeout, please try again",
+  "noNetworkConnection": "No internet connection. Please try again.",
+  "requestCancelled": "Request cancelled",
+  "invalidData": "Invalid data",
+  "sessionExpired": "Session expired",
+  "unauthorizedAction": "You do not have permission to perform this action",
+  "dataNotFound": "Data not found",
+  "emailAlreadyExists": "Email already exists, please try another email",
+  "invalidDataFormat": "Invalid data format",
+  "serverErrorPleaseTryAgainLater": "Server error, please try again later",
+  "anErrorOccurred": "An error occurred",
+  "validatorFormSignUp": "Please fill in all the information",
+  "errorLoginGoogle": "Google sign-in failed, please try again",
   "errorLoginFacebook": "Error logging in with Facebook, please try again",
-  "phoneNotNull":"Phone number cannot be empty",
-  "phoneIsNotCorrect":"Phone number is not correct",
-  "emailIsNotCorrect":"Email is not correct",
-  "sendOtpFailed":"Send OTP failed, please try again",
-  "inputYourEmail":"Enter the email address of the account to be recovered",
-  "resendOtpSuccess":"OTP successfully resent, please check your email",
-  "resendOtpLimit":"You have exceeded the allowed number of attempts; please try again later",
-  "invalidOtp":"Incorrect OTP, please try again.",
-  "verifyOtpSuccess":"OTP authentication successful.",
-  "changePasswordSuccess":"Password changed successfully",
-  "changePasswordFail":"Failed to change password; please try again",
-  "setting":"Settings",
-  "loginFaceId":"Login with Face ID",
-  "darkMode":"Dark Mode",
-  "chatWithAI":"Chat with AI",
-  "language":"Language",
-  "currency":"Currency",
-  "autoTimezone":"Automatic timezone",
-  "timezone":"Timezone",
-  "format12h24h":"12h/24h format",
-  "contactUs":"Contact us",
-  "termsOfService":"Terms of Service",
-  "logout":"Log out",
-  "deleteAccount":"Delete account",
-  "edit":"Edit",
+  "phoneNotNull": "Phone number cannot be empty",
+  "phoneIsNotCorrect": "Phone number is not correct",
+  "emailIsNotCorrect": "Email is not correct",
+  "sendOtpFailed": "Send OTP failed, please try again",
+  "inputYourEmail": "Enter the email address of the account to be recovered",
+  "resendOtpSuccess": "OTP successfully resent, please check your email",
+  "resendOtpLimit": "You have exceeded the allowed number of attempts; please try again later",
+  "invalidOtp": "Incorrect OTP, please try again.",
+  "verifyOtpSuccess": "OTP authentication successful.",
+  "changePasswordSuccess": "Password changed.",
+  "changePasswordFail": "Failed to change password; please try again",
+  "setting": "Settings",
+  "loginFaceId": "Login with Face ID",
+  "darkMode": "Dark Mode",
+  "chatWithAI": "Chat with AI",
+  "language": "Language",
+  "currency": "Currency",
+  "autoTimezone": "Automatic timezone",
+  "timezone": "Timezone",
+  "format12h24h": "12h/24h format",
+  "contactUs": "Contact us",
+  "termsOfService": "Terms of Service",
+  "logout": "Log out",
+  "logoutConfirmMessage": "Are you sure you want to log out?",
+  "deleteAccount": "Delete account",
+  "edit": "Edit",
   "skip": "Skip",
   "finzaAppTagline": "Finza App",
   "smartManagementTagline": "Smart Management",
@@ -170,7 +171,6 @@
   "done": "Done",
   "notDone": "Not done",
   "sendNotification": "Send Notification",
-  "addExpense": "Add Expense",
   "selectMonth": "Select Month",
   "today": "Today",
   "setupBack": "Back",
@@ -196,7 +196,6 @@
   },
   "setupLastDayOfMonth": "Last day of the month",
   "setupCustomDay": "Pick a day",
-  "setupCustomDayHint": "Days 29 to 31 move to the last day in shorter months.",
   "setupIncomeTitle": "What is your total monthly income?",
   "setupIncomeDescription": "Include your salary and any other regular income.",
   "setupIncomeFieldLabel": "Monthly income",
@@ -250,6 +249,7 @@
   "setupCustomCategoryNameLabel": "Category name",
   "setupCustomCategoryNameHint": "Pets",
   "setupCustomCategoryAmountLabel": "Monthly budget",
+  "setupErrorIncome": "Enter a monthly income greater than 0.",
   "setupErrorSavingGoal": "Your saving goal needs to be lower than your monthly income.",
   "setupErrorCommitments": "Saving and fixed costs add up to more than your income. Lower one of them to continue.",
   "setupErrorAllocationOver": "You have allocated {amount} more than the remaining budget.",
@@ -260,24 +260,16 @@
       }
     }
   },
-  "setupErrorAllocationUnder": "{amount} of the remaining budget is not allocated yet.",
-  "@setupErrorAllocationUnder": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "setupMidCycleBody": "Finza records and analyses what you spend in the meantime. Your budget plan switches on from day {day}, when the new cycle begins.",
+  "setupMidCycleBody": "Finza records and analyses what you spend in the meantime. Your budget plan switches on from {date}, when the new cycle begins.",
   "@setupMidCycleBody": {
     "placeholders": {
-      "day": {
+      "date": {
         "type": "String"
       }
     }
   },
   "setupDoneBudgetBody": "Your budget cycle starts today. You can adjust any of this later in settings.",
-  "setupDoneAnalyticsBody": "Your reporting cycle starts on day {day}. You can adjust it later in settings.",
+  "setupDoneAnalyticsBody": "Your reporting cycle starts {day}. You can adjust it later in settings.",
   "@setupDoneAnalyticsBody": {
     "placeholders": {
       "day": {
@@ -286,7 +278,6 @@
     }
   },
   "setupDoneCta": "Start using Finza",
-  "setupSummaryTitle": "Your setup",
   "setupSummaryMode": "Mode",
   "setupSummaryCycleStart": "Cycle starts",
   "scheduleWeekdayShort": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
@@ -422,6 +413,9 @@
   "spendingPatternAdded": "New",
   "spendingPatternRemoveCategory": "Remove category",
   "spendingPatternRemoveFixed": "Remove expense",
+  "spendingPatternIncomeSection": "Income and saving",
+  "spendingPatternUsed": "Planned",
+  "spendingPatternOver": "Over budget",
   "spendingPatternEditTitle": "Edit budget",
   "spendingPatternApplyNote": "Applies from {next}. Your {current} budget stays the same.",
   "@spendingPatternApplyNote": {
@@ -463,26 +457,250 @@
   "setupEmojiGroupOther": "Other",
   "setupSyncFailed": "Couldn't save your setup. Check your connection and try again.",
   "setupWelcomeTitle": "Welcome to Finza",
-  "setupWelcomeMidCycleBody": "Finza tracks your spending from today. Your budget plan starts on day {day}, when the new cycle begins.",
+  "setupWelcomeMidCycleBody": "Finza tracks your spending from today. Your budget plan starts on {date}, when the new cycle begins.",
   "@setupWelcomeMidCycleBody": {
     "placeholders": {
-      "day": {
+      "date": {
         "type": "String"
       }
     }
   },
   "setupReviewTitle": "Review your setup",
   "setupReviewBody": "Check everything before saving. You can go back and change any answer.",
-  "trialNoticeBadge": "Trial Account",
-  "trialNoticeTitle": "Finza Trial Experience",
-  "trialNoticeSubtitle": "You are experiencing the trial version of Finza. Here are the features available for your trial account:",
-  "trialNoticeAnalyticsTitle": "Expense Analytics",
-  "trialNoticeAnalyticsBadge": "Available",
-  "trialNoticeAnalyticsDesc": "Track income, cash flow, and analyze spending intelligently based on your payday cycle.",
-  "trialNoticeBudgetTitle": "Budget Management",
-  "trialNoticeBudgetBadge": "Account Required",
-  "trialNoticeBudgetDesc": "Trial mode does not support budget management. Please create an account if you wish to use budget management.",
-  "trialNoticeCycleHint": "Next, you will set up your monthly payday to start your expense analytics cycle.",
-  "trialNoticeContinue": "Set Up Payday",
-  "trialNoticeCreateAccount": "Register Full Account"
+  "trialNoticeTitle": "3-day trial",
+  "trialNoticeAnalyticsTitle": "Spending analysis",
+  "trialNoticeAnalyticsDesc": "Record income and spending, with reports per pay cycle.",
+  "trialNoticeBudgetTitle": "Budget management",
+  "trialNoticeBudgetDesc": "Needs a full account.",
+  "trialNoticeContinue": "Choose payday",
+  "trialNoticeCreateAccount": "Create a full account",
+  "noticeSuccess": "Success",
+  "noticeWarning": "Warning",
+  "noticeError": "Error",
+  "close": "Close",
+  "togglePassword": "Show or hide password",
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Log in to see this cycle's spending.",
+  "identifierLabel": "Email or phone number",
+  "enterPasswordHint": "Enter your password",
+  "rememberAccount": "Remember me",
+  "noAccountQuestion": "No account?",
+  "haveAccountQuestion": "Have an account?",
+  "signUpTitle": "Create account",
+  "signUpSubtitle": "Takes about a minute.",
+  "email": "Email",
+  "fullNameHint": "Alex Nguyen",
+  "chooseDate": "Select a date",
+  "passwordHelp": "At least 6 characters",
+  "errorNameRequired": "Enter your full name",
+  "errorNameLength": "Use 2 to 50 characters",
+  "errorEmailRequired": "Enter your email",
+  "errorEmailInvalid": "Invalid email",
+  "errorPhoneRequired": "Enter your phone number",
+  "errorPhoneInvalid": "Invalid phone number",
+  "errorBirthDateRequired": "Select your date of birth",
+  "errorBirthDateRange": "Choose a date between 1900 and today",
+  "errorPasswordRequired": "Enter a password",
+  "errorPasswordLength": "Use 6 to 72 characters",
+  "errorLoginPasswordRequired": "Enter your password",
+  "errorIdentifierRequired": "Enter your email or phone number",
+  "errorIdentifierInvalid": "Invalid email or phone number",
+  "errorConfirmRequired": "Enter the password again",
+  "errorConfirmMismatch": "Passwords don't match",
+  "errorLoginApple": "Apple sign-in failed, please try again",
+  "loginSuccess": "Logged in.",
+  "wrongCredentials": "Wrong email, phone number or password.",
+  "phoneAlreadyExists": "This phone number is already registered.",
+  "socialAccountNoPassword": "This account signs in with Google, Facebook or Apple.",
+  "otpExpired": "The code has expired",
+  "passwordSameAsOld": "The new password must differ from the current one.",
+  "resetSessionExpired": "This step has expired. Request a new code.",
+  "otpTooMany": "Too many attempts. Try again later.",
+  "otpTooManyWait": "Too many attempts. Try again in {seconds} seconds.",
+  "@otpTooManyWait": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "trialUsed": "This device has already used its trial. Create an account to continue.",
+  "checkEmailTitle": "Check your email",
+  "codeSentTo": "Enter the 6-digit code sent to {email}",
+  "@codeSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "enterCode": "6-digit code",
+  "codeValidFor": "Code expires in {time}",
+  "@codeValidFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "codeExpired": "The code has expired",
+  "resendIn": "Resend in {seconds}s",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "resendCode": "Resend code",
+  "verify": "Verify",
+  "useAnotherEmail": "Use a different email",
+  "registerSuccess": "Account created. Log in to continue.",
+  "upgradeSuccess": "Account created. Your data has been kept.",
+  "forgotPasswordDescription": "Enter your account email. We'll send a 6-digit code to reset your password.",
+  "sendCode": "Send code",
+  "newPasswordTitle": "Set a new password",
+  "newPasswordDescription": "Other signed-in devices will be logged out.",
+  "newPasswordLabel": "New password",
+  "sessionReplacedTitle": "Signed in on another device",
+  "sessionReplacedBody": "Your account was just used on {device} at {time}. If this wasn't you, change your password now.",
+  "@sessionReplacedBody": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionReplacedBodyShort": "Your account was used on another device.",
+  "loginAgain": "Log in again",
+  "sessionDisputeTitle": "Was that you?",
+  "sessionDisputeBody": "Your account was just used on {device} at {time}. If this wasn't you, sign that device out before {until}.",
+  "@sessionDisputeBody": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "until": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDisputeConfirm": "Yes, it was me",
+  "sessionDisputeDeny": "No, it wasn't me",
+  "socialReverifyTitle": "Confirm it's you",
+  "socialReverifyBody": "Sign in with {provider} again to sign the other device out.",
+  "@socialReverifyBody": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "trialUntil": "Until {time}, {date}",
+  "@trialUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trialNoticeLockHint": "After the trial, the app locks until you create an account.",
+  "trialEndingSoon": "Ending soon",
+  "trialExpired": "Expired",
+  "trialTimeLeft": "Time left",
+  "hoursUnit": "hours",
+  "minutesUnit": "min",
+  "trialEndedTitle": "Your trial has ended",
+  "trialDeadline": "Create an account before {time} on {date} to keep going.",
+  "@trialDeadline": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trialChooseHow": "Choose how to continue. Your data is still here.",
+  "trialKeepTitle": "Create account, keep data",
+  "trialKeepBody": "Sign up and carry over your records.",
+  "trialNewTitle": "Start a new account",
+  "trialNewBody": "Delete trial data and go to Log in.",
+  "later": "Later",
+  "deleteTrialTitle": "Delete trial data?",
+  "deleteTrialBody": "All records are deleted now and can't be recovered. You'll then return to Log in.",
+  "deleteTrialConfirm": "Delete and go to Log in",
+  "trialKeepData": "Keep data",
+  "trialEmailExistsTitle": "This email has an account",
+  "trialEmailExistsBody": "Signing in to it deletes your trial data, which can't be recovered.",
+  "trialEmailExistsConfirm": "Delete trial data and log in",
+  "trialPushTitle": "Your trial is ending",
+  "trialPushBody": "Create an account to keep your records.",
+  "pushChannelName": "Account alerts",
+  "setupAllocationManualHeading": "Split the remaining {amount}",
+  "@setupAllocationManualHeading": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "setupAllocationManualHint": "What no category takes stays in Unallocated.",
+  "setupOverBy": "Over by {amount}",
+  "@setupOverBy": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "setupShortMonthHint": "In months without day {day}, the cycle starts on the last day.",
+  "@setupShortMonthHint": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "setupAlwaysLastDay": "The cycle always starts on the last day of the month.",
+  "setupNextCycles": "Next three cycles: {dates}",
+  "@setupNextCycles": {
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "setupCountryLabel": "Where are you paid?",
+  "setupCountryVietnam": "Vietnam",
+  "setupCountryOther": "Another country",
+  "setupOpeningTitle": "How much is left until your next payday?",
+  "setupOpeningDescription": "The money you have to spend until {date}.",
+  "@setupOpeningDescription": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "setupOpeningFieldLabel": "Money left",
+  "setupDayPhrase": "on day {day}",
+  "@setupDayPhrase": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "setupLastDayPhrase": "on the last day of the month"
 }

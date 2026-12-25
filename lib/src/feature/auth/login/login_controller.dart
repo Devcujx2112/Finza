@@ -1,213 +1,106 @@
+import 'package:app/domain/repositories/login_repository.dart';
 import 'package:app/domain/usecases/login_usecase.dart';
+import 'package:app/domain/entities/user/user.dart';
 import 'package:app/l10n/app_localizations.dart';
-import 'package:app/src/feature/onboarding_setup/onboarding_setup_gate.dart';
+import 'package:app/src/core/constant/validators.dart';
 import 'package:app/src/core/error/app_exception.dart';
+import 'package:app/src/core/widget/app_notice.dart';
 import 'package:app/src/data/local/token_storage.dart';
-import 'package:app/src/feature/main_controller/main_controller.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
+import 'package:app/src/data/repositories/login_repository_impl.dart';
+import 'package:app/src/feature/auth/auth_flow.dart';
+import 'package:app/src/feature/auth/social/social_auth_controller.dart';
+import 'package:app/src/feature/auth/widgets/form_field_state.dart';
 import 'package:get/get.dart';
-import 'package:google_sign_in/google_sign_in.dart';
-import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
-class LoginController extends GetxController {
-  LoginController(this.loginUsecase);
-
-  final LoginUsecase loginUsecase;
-
-  TextEditingController userName = TextEditingController();
-  TextEditingController password = TextEditingController();
-
-  final isSubmitted = false.obs;
-
-  Rx<bool> hintPassword = true.obs;
-  Rx<bool> rememberPassword = false.obs;
-  Rx<bool> isLoading = false.obs;
-
-  final userNameFocus = FocusNode();
-  final passwordFocus = FocusNode();
-
-  @override
-  void onInit() {
-    super.onInit();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      init();
-    });
+class LoginController {
+  LoginController({
+    LoginUsecase? usecase,
+    TokenStorage? storage,
+    Future<void> Function(User user)? onSignedIn,
+  }) : _usecase = usecase ?? LoginUsecase(LoginRepositoryImpl()),
+       _storage = storage ?? SecureTokenStorage.instance,
+       _onSignedIn = onSignedIn ?? AuthFlow.completeSignIn {
+    social = SocialAuthController(_usecase, onSignedIn: _onSignedIn);
   }
 
-  @override
-  void onClose() {
-    userNameFocus.dispose();
-    passwordFocus.dispose();
-    userName.dispose();
-    password.dispose();
-    super.onClose();
-  }
+  final LoginUsecase _usecase;
+  final TokenStorage _storage;
+  final Future<void> Function(User user) _onSignedIn;
+  late final SocialAuthController social;
 
-  void init() async {
-    rememberPassword.value =
-        await SecureTokenStorage.instance.getRememberPassword() ?? false;
-    if (rememberPassword.value) {
-      userName.text = await SecureTokenStorage.instance.getEmail() ?? "";
-      password.text = await SecureTokenStorage.instance.getPassword() ?? "";
+  // Checked when the button is pressed, not while moving between fields.
+  final AuthField identifier = AuthField(
+    Validators.identifier,
+    validateOnBlur: false,
+  );
+  final AuthField password = AuthField(
+    Validators.loginPassword,
+    validateOnBlur: false,
+  );
+
+  final RxBool hidePassword = true.obs;
+  final RxBool remember = false.obs;
+  final RxBool isLoading = false.obs;
+
+  bool get isBusy => isLoading.value || social.busy.value != null;
+
+  Future<void> load({String? prefill}) async {
+    final remembered = await _storage.getRememberPassword() ?? false;
+    final saved = remembered ? await _storage.getEmail() : null;
+    remember.value = remembered;
+    final value = prefill ?? saved;
+    if (value != null && identifier.text.isEmpty) {
+      identifier.controller.text = value;
     }
   }
 
-  void setHintPassword() {
-    hintPassword.value = !hintPassword.value;
-  }
+  Future<void> submit(AppLocalizations l10n) async {
+    if (isBusy) return;
+    final identifierOk = identifier.check();
+    final passwordOk = password.check();
+    if (!identifierOk || !passwordOk) return;
 
-  void setRememberPassword() {
-    rememberPassword.value = !rememberPassword.value;
-  }
-
-  Future<void> login({
-    required Function(String) showError,
-    required GlobalKey<FormState> formKey,
-  }) async {
+    isLoading.value = true;
+    AppNotice.dismiss();
     try {
-      isLoading.value = true;
-      final user = await loginUsecase.login(
-        userName.text.trim(),
-        password.text.trim(),
+      final user = await _usecase.login(
+        Validators.normalizeIdentifier(identifier.text),
+        password.text,
       );
-      if (user != null) {
-        if (rememberPassword.value) {
-          await SecureTokenStorage.instance.saveEmail(userName.text.trim());
-          await SecureTokenStorage.instance.savePassword(password.text.trim());
-
-          await SecureTokenStorage.instance.saveRememberPassword(true);
-        }
-        await Get.find<MainController>().refreshLoginState();
-        await OnboardingSetupGate.enterApp(
-          hasSetupSpendingConfig: user.hasSetupSpendingConfig,
-        );
+      if (user == null) {
+        AppNotice.error(l10n.errorOccurredPleaseTryAgain);
+        return;
       }
+      await _remember();
+      await _onSignedIn(user);
     } on AppException catch (e) {
-      showError(e.message);
-    } finally {
-      isLoading.value = false;
-    }
-  }
-
-  Future<void> loginWithGoogle({required Function(String) showError}) async {
-    try {
-      isLoading.value = true;
-
-      final GoogleSignIn googleSignIn = GoogleSignIn.instance;
-
-      await googleSignIn.initialize();
-
-      final account = await googleSignIn.authenticate();
-
-      final auth = account.authentication;
-
-      final idToken = auth.idToken;
-
-      if (idToken == null) {
-        showError(AppLocalizations.of(Get.context!)!.errorLoginGoogle);
-        return;
-      }
-
-      final user = await loginUsecase.loginWithGoogle(
-        provider: 'google'.toUpperCase(),
-        idToken: idToken,
-      );
-
-      await Get.find<MainController>().refreshLoginState();
-      await OnboardingSetupGate.enterApp(
-        hasSetupSpendingConfig: user?.hasSetupSpendingConfig,
-      );
-    } catch (e) {
-      debugPrint("Bug loginWithGoogle:  $e");
-      showError(e.toString());
-    } finally {
-      isLoading.value = false;
-    }
-  }
-
-  Future<void> loginWithFacebook({required Function(String) showError}) async {
-    try {
-      isLoading.value = true;
-
-      final LoginResult result = await FacebookAuth.instance.login(
-        permissions: ['email', 'public_profile'],
-        loginTracking: LoginTracking.enabled,
-      );
-
-      if (result.status == LoginStatus.success) {
-        final accessToken = result.accessToken;
-        debugPrint(result.accessToken.toString());
-        debugPrint(result.accessToken.runtimeType.toString());
-        debugPrint(result.accessToken?.tokenString.substring(0, 20));
-        if (accessToken == null) {
-          showError(AppLocalizations.of(Get.context!)!.errorLoginFacebook);
-          return;
-        }
-
-        final user = await loginUsecase.loginWithFacebook(
-          provider: 'facebook'.toUpperCase(),
-          accessToken: accessToken.tokenString,
-        );
-
-        await Get.find<MainController>().refreshLoginState();
-        await OnboardingSetupGate.enterApp(
-          hasSetupSpendingConfig: user?.hasSetupSpendingConfig,
-        );
-      } else if (result.status == LoginStatus.cancelled) {
-        return;
+      // Which of the two was wrong is not said.
+      final wrong = const <int>{
+        ApiCode.unauthorized,
+        ApiCode.emailNotExists,
+        ApiCode.wrongPassword,
+      }.contains(e.statusCode);
+      if (wrong) {
+        AppNotice.error(l10n.wrongCredentials);
       } else {
-        showError(
-          result.message ??
-              AppLocalizations.of(Get.context!)!.errorLoginFacebook,
-        );
+        AppNotice.exception(e);
       }
-    } catch (e) {
-      showError(e.toString());
     } finally {
       isLoading.value = false;
     }
   }
 
-  Future<void> loginWithApple({required Function(String) showError}) async {
-    try {
-      isLoading.value = true;
+  Future<void> socialSignIn(SocialProvider provider, AppLocalizations l10n) =>
+      social.signIn(provider, l10n);
 
-      final credential = await SignInWithApple.getAppleIDCredential(
-        scopes: [
-          AppleIDAuthorizationScopes.email,
-          AppleIDAuthorizationScopes.fullName,
-        ],
-      );
+  /// Only the identifier is ever kept, never the password.
+  Future<void> _remember() async {
+    await _storage.saveRememberPassword(remember.value);
+    await _storage.saveEmail(remember.value ? identifier.text.trim() : '');
+  }
 
-      final identityToken = credential.identityToken;
-
-      if (identityToken == null || identityToken.isEmpty) {
-        showError('Cannot get Apple identity token');
-        return;
-      }
-
-      final user = await loginUsecase.loginWithApple(
-        provider: 'apple'.toUpperCase(),
-        idToken: identityToken,
-      );
-
-      await Get.find<MainController>().refreshLoginState();
-      await OnboardingSetupGate.enterApp(
-        hasSetupSpendingConfig: user?.hasSetupSpendingConfig,
-      );
-    } on SignInWithAppleAuthorizationException catch (e) {
-      if (e.code == AuthorizationErrorCode.canceled) {
-        showError('User cancelled Apple Sign In');
-      } else {
-        showError(e.message);
-        debugPrint("Bug loginWithApple:  ${e.message}");
-      }
-    } catch (e) {
-      showError(e.toString());
-      debugPrint("Bug loginWithApple:  $e");
-    } finally {
-      isLoading.value = false;
-    }
+  void dispose() {
+    identifier.dispose();
+    password.dispose();
   }
 }

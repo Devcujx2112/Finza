@@ -76,18 +76,17 @@ class AppColors {
   // Schedule colors. The holiday tone is reserved for system events, so it
   // is never offered in the user event palette.
   static const Color scheduleHoliday = Color(0xFFD64545); // 5.7:1 on white
-  static const Color scheduleHolidayDark = Color(0xFFFF8A80); // 6.6:1 on dark surface
+  static const Color scheduleHolidayDark = Color(
+    0xFFFF8A80,
+  ); // 6.6:1 on dark surface
   static const Color scheduleHolidaySoft = Color(0xFFFDECEC);
   static const Color scheduleHolidayDarkSoft = Color(0xFF3A2424);
   // Fill behind white text (selected day, primary buttons): the brand green
   // only reaches 2.3:1 with white, this one reaches 5.1:1.
   static const Color scheduleAction = Color(0xFF0E8038);
 
-  // Onboarding setup colors.
-  // The questionnaire runs before the user can reach the theme switch in
-  // Settings, so it is designed light only. These tones are lighter and
-  // fresher than the home palette while still clearing WCAG AA: the
-  // contrast ratio against the surface each one sits on is noted.
+  // Onboarding setup colors, kept for screens outside the shared palette.
+  // The contrast ratio against the surface each one sits on is noted.
   static const Color setupPrimaryText = Color(0xFF0B2B26); // 15.2:1 on white
   static const Color setupSecondaryText = Color(0xFF63756E); // 4.9:1 on white
   static const Color setupFieldSurface = Color(0xFFF4F8F6);
@@ -101,4 +100,30 @@ class AppColors {
   // Spending plan. Amber text for budget still waiting to be split: the
   // notification amber only reaches 2.1:1 on white, this one 5.3:1.
   static const Color planGuidanceText = Color(0xFF9A6200);
+  static const Color planViolet = Color(0xFF8B5CF6);
+  static const Color planTeal = Color(0xFF14B8A6);
+  static const Color planPink = Color(0xFFEC4899);
+
+  // Shared role tokens used by AppPalette (light / dark).
+  static const Color mutedText = Color(0xFF5A6D65); // 5.3:1 on white
+  static const Color darkLine = Color(0xFF1E4642);
+  static const Color darkInk = Color(0xFFEAF6EF);
+  static const Color softAction = Color(0xFFE4F4EA);
+  static const Color darkError = Color(0xFFFF8A80);
+  static const Color errorSoft = Color(0xFFFDECEC);
+  static const Color darkErrorSoft = Color(0xFF3A1E1E);
+  static const Color amber = Color(0xFF9A6200);
+  static const Color amberSoft = Color(0xFFFFF1D6);
+  static const Color darkAmber = Color(0xFFFBBF24);
+  static const Color darkAmberSoft = Color(0xFF362A0C);
+  static const Color amberBadge = Color(0xFFFFF4DB);
+  static const Color amberBadgeText = Color(0xFF7A4800);
+  static const Color noticeSuccess = Color(0xFF0F7F38);
+  static const Color noticeSuccessDark = Color(0xFF4ADE80);
+  static const Color noticeSuccessSoft = Color(0xFFE6F6EC);
+  static const Color noticeSuccessDarkSoft = Color(0xFF10331F);
+  static const Color noticeWarning = Color(0xFF9A5B00);
+  static const Color noticeErrorDarkSoft = Color(0xFF3A1A1A);
+  static const Color noticeIconDark = Color(0xFF0B1F1A);
+  static const Color scrim = Color(0x99041413);
 }

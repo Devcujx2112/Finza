@@ -7,6 +7,42 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:726909693389:android:28fd512ed50b1ee7ed6884",
+        "android_client_info": {
+          "package_name": "com.devcujx.finza.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "726909693389-ptb21juse5ro2g2ado2t2ctirf11nrv7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBRNeRUPxGgUaFImSCmLgzTG9DabS1rnAM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "726909693389-ptb21juse5ro2g2ado2t2ctirf11nrv7.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "726909693389-1jstgh6gg32t0sh3vt2jvm5bfmv53pi1.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.duongvu.finza"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:726909693389:android:4a20cdae020eef05ed6884",
         "android_client_info": {
           "package_name": "com.duongvu.finza"

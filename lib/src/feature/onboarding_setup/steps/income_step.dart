@@ -5,7 +5,7 @@ import 'package:app/src/feature/onboarding_setup/widgets/setup_currency.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_fields.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_palette.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:app/src/core/util/design_unit.dart';
 
 class IncomeStep extends StatefulWidget {
   const IncomeStep({
@@ -50,7 +50,7 @@ class _IncomeStepState extends State<IncomeStep> {
           description: l10n.setupIncomeDescription,
           palette: palette,
         ),
-        SizedBox(height: 26.h),
+        SizedBox(height: 22.dp),
         SetupAmountField(
           controller: _amountController,
           palette: palette,

@@ -4,10 +4,13 @@ part 'change_password_request.g.dart';
 
 @JsonSerializable(createFactory: false)
 class ChangePasswordRequest {
-  final String? email;
-  final String? password;
+  final String resetToken;
+  final String password;
 
-  const ChangePasswordRequest({this.email, this.password});
+  const ChangePasswordRequest({
+    required this.resetToken,
+    required this.password,
+  });
 
   Map<String, dynamic> toJson() => _$ChangePasswordRequestToJson(this);
 }

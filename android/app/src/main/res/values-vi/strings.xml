@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="session_push_title">Đã đăng nhập ở máy khác</string>
+    <string name="session_push_body">Tài khoản vừa đăng nhập trên thiết bị khác. Chạm để xem.</string>
+</resources>

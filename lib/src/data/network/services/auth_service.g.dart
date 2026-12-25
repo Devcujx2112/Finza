@@ -54,10 +54,13 @@ class _AuthService implements AuthService {
   @override
   Future<BaseResponseData<UserModel>> loginSocial(
     SocialLoginRequest body,
+    String? authorization,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{r'Authorization': authorization};
+    _headers.removeWhere((k, v) => v == null);
     final _data = <String, dynamic>{};
     _data.addAll(body.toJson());
     final _options = _setStreamType<BaseResponseData<UserModel>>(
@@ -85,11 +88,12 @@ class _AuthService implements AuthService {
   }
 
   @override
-  Future<BaseResponseData<UserModel>> trialAccount() async {
+  Future<BaseResponseData<UserModel>> trialAccount(TrialRequest body) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
+    final _data = <String, dynamic>{};
+    _data.addAll(body.toJson());
     final _options = _setStreamType<BaseResponseData<UserModel>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
@@ -115,7 +119,7 @@ class _AuthService implements AuthService {
   }
 
   @override
-  Future<BaseResponseData<UserModel>> refreshToken(
+  Future<HttpResponse<BaseResponseData<UserModel>>> refreshToken(
     RefreshTokenRequest body,
   ) async {
     final _extra = <String, dynamic>{};
@@ -123,7 +127,7 @@ class _AuthService implements AuthService {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(body.toJson());
-    final _options = _setStreamType<BaseResponseData<UserModel>>(
+    final _options = _setStreamType<HttpResponse<BaseResponseData<UserModel>>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -139,6 +143,40 @@ class _AuthService implements AuthService {
       _value = BaseResponseData<UserModel>.fromJson(
         _result.data!,
         (json) => UserModel.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
+    return httpResponse;
+  }
+
+  @override
+  Future<BaseResponseData<dynamic>> sendRegisterOtp(
+    SendRegisterOtpRequest body,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body.toJson());
+    final _options = _setStreamType<BaseResponseData<dynamic>>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/auth/register/send-otp',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BaseResponseData<dynamic> _value;
+    try {
+      _value = BaseResponseData<dynamic>.fromJson(
+        _result.data!,
+        (json) => json as dynamic,
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
@@ -179,6 +217,67 @@ class _AuthService implements AuthService {
   }
 
   @override
+  Future<BaseResponseData<UserModel>> upgradeTrial(RegisterRequest body) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body.toJson());
+    final _options = _setStreamType<BaseResponseData<UserModel>>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/auth/upgrade-trial',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BaseResponseData<UserModel> _value;
+    try {
+      _value = BaseResponseData<UserModel>.fromJson(
+        _result.data!,
+        (json) => UserModel.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<BaseResponseData<dynamic>> discardTrial() async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<BaseResponseData<dynamic>>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/auth/discard-trial',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BaseResponseData<dynamic> _value;
+    try {
+      _value = BaseResponseData<dynamic>.fromJson(
+        _result.data!,
+        (json) => json as dynamic,
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<BaseResponseData<dynamic>> sendOtp(SendOtpRequest body) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -210,13 +309,15 @@ class _AuthService implements AuthService {
   }
 
   @override
-  Future<BaseResponseData<dynamic>> verifyOtp(VerifyOtpRequest body) async {
+  Future<BaseResponseData<ResetTokenModel>> verifyOtp(
+    VerifyOtpRequest body,
+  ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(body.toJson());
-    final _options = _setStreamType<BaseResponseData<dynamic>>(
+    final _options = _setStreamType<BaseResponseData<ResetTokenModel>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -227,11 +328,11 @@ class _AuthService implements AuthService {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late BaseResponseData<dynamic> _value;
+    late BaseResponseData<ResetTokenModel> _value;
     try {
-      _value = BaseResponseData<dynamic>.fromJson(
+      _value = BaseResponseData<ResetTokenModel>.fromJson(
         _result.data!,
-        (json) => json as dynamic,
+        (json) => ResetTokenModel.fromJson(json as Map<String, dynamic>),
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
@@ -254,6 +355,39 @@ class _AuthService implements AuthService {
           .compose(
             _dio.options,
             '/auth/change-password',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BaseResponseData<dynamic> _value;
+    try {
+      _value = BaseResponseData<dynamic>.fromJson(
+        _result.data!,
+        (json) => json as dynamic,
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<BaseResponseData<dynamic>> confirmSession(
+    RefreshTokenRequest body,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(body.toJson());
+    final _options = _setStreamType<BaseResponseData<dynamic>>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/auth/session/confirm',
             queryParameters: queryParameters,
             data: _data,
           )

@@ -12,7 +12,6 @@ enum SpendingPatternIssue {
   commitmentsExceedIncome,
   customCategoryNameMissing,
   allocationOverBudget,
-  allocationUnderBudget,
 }
 
 /// What the plan looks like around [currentMonth].
@@ -108,13 +107,10 @@ class SpendingPatternUsecase {
     if (draft.customCategories.any((item) => item.name.trim().isEmpty)) {
       issues.add(SpendingPatternIssue.customCategoryNameMissing);
     }
-    // Same rule as the manual allocation in setup: every dong of the budget
-    // left after fixed costs goes to a category, no more and no less.
+    // Same rule as the allocation in setup: money may stay unallocated, but
+    // the categories can never take more than there is.
     if (draft.unallocatedAmount < -amountTolerance) {
       issues.add(SpendingPatternIssue.allocationOverBudget);
-    } else if (draft.allocatableBudget > amountTolerance &&
-        draft.unallocatedAmount > amountTolerance) {
-      issues.add(SpendingPatternIssue.allocationUnderBudget);
     }
     return issues;
   }

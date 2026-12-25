@@ -9,7 +9,7 @@ import 'package:app/src/core/widget/adaptive_page.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/category_icons.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_labels.dart';
 import 'package:app/src/feature/spending_pattern/spending_pattern_edit_controller.dart';
-import 'package:app/src/feature/spending_pattern/widgets/plan_amount_field.dart';
+import 'package:app/src/feature/spending_pattern/widgets/plan_overview.dart';
 import 'package:app/src/feature/spending_pattern/widgets/plan_sheets.dart';
 import 'package:app/src/feature/spending_pattern/widgets/spending_pattern_labels.dart';
 import 'package:app/src/feature/spending_pattern/widgets/spending_pattern_tokens.dart';
@@ -172,161 +172,165 @@ class _SpendingPatternEditViewState extends State<SpendingPatternEditView>
       _controller.allocationIssue,
       draft,
     );
-    final isGuidance =
-        _controller.allocationIssue ==
-        SpendingPatternIssue.allocationUnderBudget;
-    final allocatable = draft.allocatableBudget < 0
-        ? 0.0
-        : draft.allocatableBudget;
+    final budget = draft.spendingBudget;
+    double shareOf(double amount) => budget > 0 ? amount / budget : 0;
+
+    final rows = <Widget>[
+      for (final item in draft.fixedExpenses)
+        PlanRow(
+          tokens: t,
+          color: PlanColors.fixed,
+          icon: Icon(
+            Icons.receipt_long_rounded,
+            size: 20.sp,
+            color: PlanColors.fixed,
+          ),
+          label: item.name,
+          amount: item.amount,
+          share: shareOf(item.amount),
+          onTap: () => _editFixed(item),
+        ),
+      for (final category in SetupCategory.values)
+        PlanRow(
+          tokens: t,
+          color: PlanColors.category(category),
+          icon: Icon(
+            PlanColors.icon(category),
+            size: 20.sp,
+            color: PlanColors.category(category),
+          ),
+          label: SetupLabels.category(l10n, category),
+          amount: draft.amountFor(category),
+          share: shareOf(draft.amountFor(category)),
+          onTap: () => _editAmount(
+            SetupLabels.category(l10n, category),
+            draft.amountFor(category),
+            (value) => _controller.setCategoryAmount(category, value),
+          ),
+        ),
+      for (final (index, category) in draft.customCategories.indexed)
+        PlanRow(
+          tokens: t,
+          color: PlanColors.custom(index),
+          icon: CategoryEmoji(category.iconKey, size: 19),
+          label: category.name,
+          amount: category.amount,
+          share: shareOf(category.amount),
+          onTap: () => _editCustom(category),
+        ),
+    ];
 
     return ListView(
       physics: const BouncingScrollPhysics(),
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: EdgeInsets.fromLTRB(gutter, 4.h, gutter, 28.h),
+      padding: EdgeInsets.fromLTRB(gutter, 8.h, gutter, 28.h),
       children: <Widget>[
-        // The figure the whole screen is about.
-        Text(
-          l10n.spendingPatternSpendingBudget,
-          style: t.text(13, weight: FontWeight.w600, color: t.secondaryText),
+        PlanDonut(tokens: t, draft: draft),
+        SizedBox(height: 18.h),
+        PlanIncomeCard(
+          tokens: t,
+          items: <PlanIncomeItem>[
+            PlanIncomeItem(
+              label: l10n.setupIncomeFieldLabel,
+              amount: draft.monthlyIncome,
+              hasError:
+                  _controller.budgetIssue ==
+                  SpendingPatternIssue.incomeNotPositive,
+              onTap: () => _editAmount(
+                l10n.setupIncomeFieldLabel,
+                draft.monthlyIncome,
+                _controller.setIncome,
+              ),
+            ),
+            PlanIncomeItem(
+              label: l10n.setupSavingFieldLabel,
+              amount: draft.monthlySavingGoal,
+              hasError:
+                  _controller.budgetIssue ==
+                  SpendingPatternIssue.savingGoalNotBelowIncome,
+              onTap: () => _editAmount(
+                l10n.setupSavingFieldLabel,
+                draft.monthlySavingGoal,
+                _controller.setSavingGoal,
+              ),
+            ),
+          ],
         ),
-        SizedBox(height: 2.h),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: Text.rich(
-            TextSpan(
-              children: <InlineSpan>[
-                TextSpan(
-                  text: SpendingPatternLabels.amount(
-                    draft.spendingBudget < 0 ? 0 : draft.spendingBudget,
-                  ),
-                  style: t.text(30, weight: FontWeight.w700, height: 1.15),
+        if (budgetIssue != null) _InlineMessage(tokens: t, text: budgetIssue),
+        SizedBox(height: 18.h),
+        Row(
+          children: <Widget>[
+            Expanded(
+              child: Text(
+                l10n.spendingPatternAllocationSection,
+                style: t.text(15.5, weight: FontWeight.w700),
+              ),
+            ),
+            TextButton.icon(
+              onPressed: draft.allocatableBudget > 0
+                  ? _controller.splitAutomatically
+                  : null,
+              style: TextButton.styleFrom(
+                foregroundColor: t.link,
+                disabledForegroundColor: t.actionDisabledLabel,
+              ),
+              icon: Icon(Icons.auto_awesome_rounded, size: 15.sp),
+              label: Text(
+                l10n.spendingPatternAutoSplit,
+                style: GoogleFonts.poppins(
+                  fontSize: 12.5.sp,
+                  fontWeight: FontWeight.w600,
                 ),
-                TextSpan(
-                  text: '  ${l10n.spendingPatternPerMonth}',
-                  style: t.text(13, color: t.secondaryText),
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: 4.h),
+        Container(
+          decoration: t.card(),
+          clipBehavior: Clip.antiAlias,
+          child: Material(
+            type: MaterialType.transparency,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                SizedBox(height: 4.h),
+                for (final row in rows) ...<Widget>[
+                  row,
+                  Divider(height: 1, color: t.border, indent: 68.w),
+                ],
+                _AddRow(tokens: t, label: l10n.setupFixedAdd, onTap: _addFixed),
+                _AddRow(
+                  tokens: t,
+                  label: l10n.setupCustomCategoryAdd,
+                  onTap: _addCustom,
                 ),
+                SizedBox(height: 4.h),
               ],
             ),
           ),
         ),
-        Text(
-          l10n.spendingPatternSpendingBudgetHint,
-          style: t.text(12, color: t.secondaryText),
-        ),
-        SizedBox(height: 18.h),
-        _FieldLabel(tokens: t, text: l10n.setupIncomeFieldLabel),
-        PlanAmountField(
-          tokens: t,
-          value: draft.monthlyIncome,
-          semanticLabel: l10n.setupIncomeFieldLabel,
-          hasError:
-              _controller.budgetIssue == SpendingPatternIssue.incomeNotPositive,
-          onChanged: _controller.setIncome,
-        ),
-        SizedBox(height: 14.h),
-        _FieldLabel(tokens: t, text: l10n.setupSavingFieldLabel),
-        PlanAmountField(
-          tokens: t,
-          value: draft.monthlySavingGoal,
-          semanticLabel: l10n.setupSavingFieldLabel,
-          hasError:
-              _controller.budgetIssue ==
-              SpendingPatternIssue.savingGoalNotBelowIncome,
-          onChanged: _controller.setSavingGoal,
-        ),
-        if (budgetIssue != null) _InlineMessage(tokens: t, text: budgetIssue),
-
-        // --- Fixed costs ---
-        _SectionTitle(
-          tokens: t,
-          text: l10n.setupLedgerFixed,
-          trailing: SpendingPatternLabels.amount(draft.totalFixedExpenses),
-        ),
-        for (final item in draft.fixedExpenses)
-          _TappableRow(
-            tokens: t,
-            icon: Icons.receipt_long_outlined,
-            label: item.name,
-            amount: item.amount,
-            onTap: () => _editFixed(item),
-          ),
-        _AddRow(tokens: t, label: l10n.setupFixedAdd, onTap: _addFixed),
         if (fixedIssue != null) _InlineMessage(tokens: t, text: fixedIssue),
-
-        // --- Categories ---
-        _SectionTitle(
-          tokens: t,
-          text: l10n.spendingPatternAllocationSection,
-          action: l10n.spendingPatternAutoSplit,
-          onAction: draft.allocatableBudget > 0
-              ? () {
-                  FocusScope.of(context).unfocus();
-                  _controller.splitAutomatically();
-                }
-              : null,
-        ),
-        Text(
-          l10n.spendingPatternAllocationHint(
-            SpendingPatternLabels.amount(allocatable),
-          ),
-          style: t.text(12.5, color: t.secondaryText),
-        ),
-        SizedBox(height: 4.h),
-        for (final category in SetupCategory.values)
-          _AmountRow(
-            tokens: t,
-            emoji: SetupLabels.categoryEmoji(category),
-            label: SetupLabels.category(l10n, category),
-            field: PlanAmountField(
-              tokens: t,
-              compact: true,
-              value: draft.amountFor(category),
-              semanticLabel: SetupLabels.category(l10n, category),
-              onChanged: (value) =>
-                  _controller.setCategoryAmount(category, value),
-            ),
-          ),
-        for (final category in draft.customCategories)
-          _AmountRow(
-            tokens: t,
-            emoji: category.iconKey,
-            label: category.name,
-            onLabelTap: () => _editCustom(category),
-            field: PlanAmountField(
-              tokens: t,
-              compact: true,
-              value: category.amount,
-              semanticLabel: category.name,
-              onChanged: (value) =>
-                  _controller.updateCustomCategory(category.id, amount: value),
-            ),
-          ),
-        _AddRow(
-          tokens: t,
-          label: l10n.setupCustomCategoryAdd,
-          onTap: _addCustom,
-        ),
-        SizedBox(height: 6.h),
-        Text(
-          l10n.spendingPatternAllocated(
-            SpendingPatternLabels.amount(draft.allocatedTotal),
-            SpendingPatternLabels.amount(allocatable),
-          ),
-          style: t.text(12.5, weight: FontWeight.w600),
-        ),
         if (allocationIssue != null)
-          _InlineMessage(
-            tokens: t,
-            text: allocationIssue,
-            color: isGuidance ? t.guidance : null,
-            icon: isGuidance ? Icons.pie_chart_outline_rounded : null,
-          ),
+          _InlineMessage(tokens: t, text: allocationIssue),
       ],
     );
   }
 
   // --- Sheets --------------------------------------------------------------
+
+  Future<void> _editAmount(
+    String title,
+    double current,
+    ValueChanged<double> apply,
+  ) async {
+    final value = await showPlanAmountSheet(
+      context,
+      tokens: SpendingPatternTokens.of(context),
+      title: title,
+      initialAmount: current,
+    );
+    if (value != null) apply(value);
+  }
 
   Future<void> _addFixed() async {
     final l10n = AppLocalizations.of(context)!;
@@ -486,119 +490,21 @@ class _SpendingPatternEditViewState extends State<SpendingPatternEditView>
 
 // --- Building blocks --------------------------------------------------------
 
-/// A section heading separated from the one above by a hairline, instead of
-/// wrapping every group in its own card.
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({
-    required this.tokens,
-    required this.text,
-    this.trailing,
-    this.action,
-    this.onAction,
-  });
-
-  final SpendingPatternTokens tokens;
-  final String text;
-  final String? trailing;
-  final String? action;
-  final VoidCallback? onAction;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = tokens;
-    return Padding(
-      padding: EdgeInsets.only(top: 22.h, bottom: 6.h),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          Divider(height: 1, thickness: 0.6, color: t.border),
-          SizedBox(height: 16.h),
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(text, style: t.text(15.5, weight: FontWeight.w700)),
-              ),
-              if (trailing != null)
-                Text(
-                  trailing!,
-                  style: t.text(
-                    13.5,
-                    weight: FontWeight.w700,
-                    color: t.secondaryText,
-                  ),
-                ),
-              if (action != null)
-                TextButton(
-                  onPressed: onAction,
-                  style: TextButton.styleFrom(
-                    padding: EdgeInsets.symmetric(horizontal: 8.w),
-                    minimumSize: Size(0, 36.h),
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                  child: Text(
-                    action!,
-                    style: t.text(
-                      13,
-                      weight: FontWeight.w600,
-                      color: onAction == null ? t.actionDisabledLabel : t.link,
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _FieldLabel extends StatelessWidget {
-  const _FieldLabel({required this.tokens, required this.text});
-
-  final SpendingPatternTokens tokens;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 8.h),
-      child: Text(
-        text,
-        style: tokens.text(
-          12.5,
-          weight: FontWeight.w600,
-          color: tokens.secondaryText,
-        ),
-      ),
-    );
-  }
-}
-
 class _InlineMessage extends StatelessWidget {
-  const _InlineMessage({
-    required this.tokens,
-    required this.text,
-    this.color,
-    this.icon,
-  });
+  const _InlineMessage({required this.tokens, required this.text});
 
   final SpendingPatternTokens tokens;
   final String text;
 
-  /// Defaults to the error colour; budget still waiting to be split passes
-  /// the guidance colour instead.
-  final Color? color;
-  final IconData? icon;
-
   @override
   Widget build(BuildContext context) {
-    final tone = color ?? tokens.danger;
+    final tone = tokens.danger;
     return Padding(
       padding: EdgeInsets.only(top: 8.h),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Icon(icon ?? Icons.error_outline_rounded, size: 15.sp, color: tone),
+          Icon(Icons.error_outline_rounded, size: 15.sp, color: tone),
           SizedBox(width: 6.w),
           Expanded(
             child: Text(
@@ -607,129 +513,6 @@ class _InlineMessage extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// A category with its amount field on the right. Long names wrap to two
-/// lines before the field gives up any width.
-class _AmountRow extends StatelessWidget {
-  const _AmountRow({
-    required this.tokens,
-    required this.emoji,
-    required this.label,
-    required this.field,
-    this.onLabelTap,
-  });
-
-  final SpendingPatternTokens tokens;
-  final String emoji;
-  final String label;
-  final Widget field;
-  final VoidCallback? onLabelTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = tokens;
-    final name = Row(
-      children: <Widget>[
-        Container(
-          width: 34.r,
-          height: 34.r,
-          decoration: BoxDecoration(
-            color: t.accentSoft,
-            borderRadius: BorderRadius.circular(11.r),
-          ),
-          alignment: Alignment.center,
-          child: CategoryEmoji(emoji, size: 17),
-        ),
-        SizedBox(width: 10.w),
-        Expanded(
-          child: Text(
-            label,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: t.text(13.5, weight: FontWeight.w600),
-          ),
-        ),
-        if (onLabelTap != null)
-          Icon(Icons.more_horiz_rounded, size: 18.sp, color: t.secondaryText),
-      ],
-    );
-
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 6.h),
-      child: Row(
-        children: <Widget>[
-          Expanded(
-            child: onLabelTap == null
-                ? name
-                : InkWell(
-                    onTap: onLabelTap,
-                    borderRadius: BorderRadius.circular(12.r),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 4.h),
-                      child: name,
-                    ),
-                  ),
-          ),
-          SizedBox(width: 10.w),
-          SizedBox(width: 150.w, child: field),
-        ],
-      ),
-    );
-  }
-}
-
-class _TappableRow extends StatelessWidget {
-  const _TappableRow({
-    required this.tokens,
-    required this.icon,
-    required this.label,
-    required this.amount,
-    required this.onTap,
-  });
-
-  final SpendingPatternTokens tokens;
-  final IconData icon;
-  final String label;
-  final double amount;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = tokens;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16.r),
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 11.h),
-        child: Row(
-          children: <Widget>[
-            Icon(icon, size: 18.sp, color: t.accent),
-            SizedBox(width: 12.w),
-            Expanded(
-              child: Text(
-                label,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: t.text(13.5, weight: FontWeight.w600),
-              ),
-            ),
-            SizedBox(width: 10.w),
-            Text(
-              SpendingPatternLabels.amount(amount),
-              style: t.text(13.5, weight: FontWeight.w700),
-            ),
-            SizedBox(width: 4.w),
-            Icon(
-              Icons.chevron_right_rounded,
-              size: 18.sp,
-              color: t.secondaryText,
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -751,20 +534,20 @@ class _AddRow extends StatelessWidget {
     final t = tokens;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(16.r),
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 12.h),
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 13.h),
         child: Row(
           children: <Widget>[
-            Icon(
-              Icons.add_circle_outline_rounded,
-              size: 18.sp,
-              color: t.accent,
+            SizedBox(
+              width: 40.r,
+              child: Icon(Icons.add_rounded, size: 22.sp, color: t.link),
             ),
-            SizedBox(width: 10.w),
-            Text(
-              label,
-              style: t.text(13.5, weight: FontWeight.w600, color: t.accent),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: Text(
+                label,
+                style: t.text(13.5, weight: FontWeight.w600, color: t.link),
+              ),
             ),
           ],
         ),
@@ -801,7 +584,6 @@ class _SaveBar extends StatelessWidget {
     final t = tokens;
     final l10n = AppLocalizations.of(context)!;
     final message = SpendingPatternLabels.issue(l10n, issue, draft);
-    final isGuidance = issue == SpendingPatternIssue.allocationUnderBudget;
 
     return Container(
       padding: EdgeInsets.fromLTRB(
@@ -828,7 +610,7 @@ class _SaveBar extends StatelessWidget {
               style: t.text(
                 12.5,
                 weight: FontWeight.w600,
-                color: isGuidance ? t.guidance : t.danger,
+                color: t.danger,
                 height: 1.35,
               ),
             ),

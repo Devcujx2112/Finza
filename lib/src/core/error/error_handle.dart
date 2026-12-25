@@ -1,13 +1,28 @@
 // error_handler.dart
 import 'package:app/l10n/app_localizations.dart';
+import 'package:app/src/core/error/api_messages.dart';
 import 'package:app/src/core/error/app_exception.dart';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 
 class ErrorHandler {
-  static AppException handle(dynamic error) {
+  static AppLocalizations? get _l10n {
     final context = Get.context;
-    final appLocal = context != null ? AppLocalizations.of(context) : null;
+    return context != null ? AppLocalizations.of(context) : null;
+  }
+
+  /// An envelope that carries an error `statusCode`.
+  static AppException business(int code, String? message, [Object? data]) {
+    final l10n = _l10n;
+    return AppException(
+      statusCode: code,
+      data: data,
+      message: l10n == null ? message ?? '' : apiMessage(l10n, code, message),
+    );
+  }
+
+  static AppException handle(dynamic error) {
+    final appLocal = _l10n;
 
     if (error is DioException) {
       return _handleDioError(error, appLocal);
@@ -19,15 +34,28 @@ class ErrorHandler {
     DioException error,
     AppLocalizations? appLocal,
   ) {
+    // The envelope is read first, whatever the HTTP status.
+    final body = error.response?.data;
+    if (body is Map && body['statusCode'] is int) {
+      return business(
+        body['statusCode'] as int,
+        body['message'] as String?,
+        body['data'],
+      );
+    }
     switch (error.type) {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
         return AppException(
+          isNetwork: true,
           message: appLocal?.connectionTimeoutPleaseTryAgain ?? '',
         );
       case DioExceptionType.connectionError:
-        return AppException(message: appLocal?.noNetworkConnection ?? '');
+        return AppException(
+          isNetwork: true,
+          message: appLocal?.noNetworkConnection ?? '',
+        );
       case DioExceptionType.cancel:
         return AppException(message: appLocal?.requestCancelled ?? '');
       case DioExceptionType.badResponse:
@@ -43,47 +71,16 @@ class ErrorHandler {
     int? statusCode,
     AppLocalizations? appLocal,
   ) {
-    switch (statusCode) {
-      case 400:
-        return AppException(
-          statusCode: 400,
-          message: appLocal?.invalidData ?? '',
-        );
-      case 401:
-        return AppException(
-          statusCode: 401,
-          message: appLocal?.sessionExpired ?? '',
-        );
-      case 403:
-        return AppException(
-          statusCode: 403,
-          message: appLocal?.unauthorizedAction ?? '',
-        );
-      case 404:
-        return AppException(
-          statusCode: 404,
-          message: appLocal?.dataNotFound ?? '',
-        );
-      case 409:
-        return AppException(
-          statusCode: 409,
-          message: appLocal?.emailAlreadyExists ?? '',
-        );
-      case 422:
-        return AppException(
-          statusCode: 422,
-          message: appLocal?.invalidDataFormat ?? '',
-        );
-      case 500:
-        return AppException(
-          statusCode: 500,
-          message: appLocal?.serverErrorPleaseTryAgainLater ?? '',
-        );
-      default:
-        return AppException(
-          statusCode: statusCode,
-          message: appLocal?.anErrorOccurred ?? '',
-        );
-    }
+    final message = switch (statusCode) {
+      400 => appLocal?.invalidData,
+      401 => appLocal?.sessionExpired,
+      403 => appLocal?.unauthorizedAction,
+      404 => appLocal?.dataNotFound,
+      409 => appLocal?.emailAlreadyExists,
+      422 => appLocal?.invalidDataFormat,
+      500 => appLocal?.serverErrorPleaseTryAgainLater,
+      _ => appLocal?.anErrorOccurred,
+    };
+    return AppException(statusCode: statusCode, message: message ?? '');
   }
 }

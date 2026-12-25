@@ -1,14 +1,9 @@
 import 'package:app/router/router_name.dart';
 import 'package:app/src/feature/navigation/navigation_binding.dart';
 import 'package:app/src/feature/navigation/navigation_view.dart';
-import 'package:app/src/feature/auth/forgot_password/forgot_password_binding.dart';
 import 'package:app/src/feature/auth/forgot_password/forgot_password_view.dart';
-import 'package:app/src/feature/auth/login/login_binding.dart';
 import 'package:app/src/feature/auth/main_auth/main_auth_binding.dart';
-import 'package:app/src/feature/auth/new_password/new_password_binding.dart';
 import 'package:app/src/feature/auth/new_password/new_password_view.dart';
-import 'package:app/src/feature/auth/signup/signup_binding.dart';
-import 'package:app/src/feature/auth/verify_code/verify_code_binding.dart';
 import 'package:app/src/feature/auth/verify_code/verify_code_view.dart';
 import 'package:app/src/feature/auth/login/login_view.dart';
 import 'package:app/src/feature/auth/main_auth/main_auth_view.dart';
@@ -43,24 +38,20 @@ class Pages {
     ),
     GetPage(
       name: RouterName.login,
-      page: () => LoginView(),
-      binding: LoginBinding(),
+      page: () => const LoginView(),
     ),
     GetPage(
       name: RouterName.signUp,
-      page: () => SignUpView(),
-      binding: SignupBinding(),
+      page: () => const SignUpView(),
     ),
     GetPage(name: RouterName.notification, page: () => NotificationView()),
     GetPage(
       name: RouterName.forgotPassword,
-      page: () => ForgotPasswordView(),
-      binding: ForgotPasswordBinding(),
+      page: () => const ForgotPasswordView(),
     ),
     GetPage(
       name: RouterName.newPassword,
-      page: () => NewPasswordView(),
-      binding: NewPasswordBinding(),
+      page: () => const NewPasswordView(),
     ),
     // GetPage(name: RouterName.profile, page: () => ProfileView()),
     // GetPage(name: RouterName.setting, page: () => SettingView()),
@@ -93,8 +84,7 @@ class Pages {
     GetPage(name: RouterName.schedule, page: () => ScheduleView()),
     GetPage(
       name: RouterName.verifyCode,
-      page: () => VerifyCodeView(),
-      binding: VerifyCodeBinding(),
+      page: () => const VerifyCodeView(),
     ),
     GetPage(
       name: RouterName.trialNotice,

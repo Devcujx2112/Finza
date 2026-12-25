@@ -110,7 +110,7 @@ class _FixedExpenseSheetState extends State<_FixedExpenseSheet> {
                       isEditing ? l10n.setupFixedEditTitle : l10n.setupFixedAdd,
                       style: SetupText.sectionTitle(
                         palette,
-                      ).copyWith(fontSize: 18.sp, fontWeight: FontWeight.w700),
+                      ).copyWith(fontSize: 20.0, fontWeight: FontWeight.w700),
                     ),
                   ),
                   SetupPressable(

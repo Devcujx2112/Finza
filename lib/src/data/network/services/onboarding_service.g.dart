@@ -21,41 +21,7 @@ class _OnboardingService implements OnboardingService {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<BaseResponseData<dynamic>> saveBudget(
-    List<SetupUserBudgetRequestModel> body,
-  ) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final _data = body.map((e) => e.toJson()).toList();
-    final _options = _setStreamType<BaseResponseData<dynamic>>(
-      Options(method: 'POST', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            '/onboarding/save-budget',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late BaseResponseData<dynamic> _value;
-    try {
-      _value = BaseResponseData<dynamic>.fromJson(
-        _result.data!,
-        (json) => json as dynamic,
-      );
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<BaseResponseData<dynamic>> saveSpendingConfig(
-    SpendingConfigModel body,
-  ) async {
+  Future<BaseResponseData<dynamic>> complete(CompleteSetupRequest body) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -65,7 +31,7 @@ class _OnboardingService implements OnboardingService {
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            '/onboarding/save-spendingConfig',
+            '/onboarding/complete',
             queryParameters: queryParameters,
             data: _data,
           )

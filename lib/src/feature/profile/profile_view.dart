@@ -2,6 +2,7 @@ import 'package:app/l10n/app_localizations.dart';
 import 'package:app/router/router_name.dart';
 import 'package:app/src/core/color/app_colors.dart';
 import 'package:app/src/core/widget/adaptive_page.dart';
+import 'package:app/src/data/network/session_manager.dart';
 import 'package:app/src/feature/profile/profile_controller.dart';
 import 'package:app/src/feature/widget/bottom_navigation.dart';
 import 'package:flutter/cupertino.dart';
@@ -201,7 +202,7 @@ class _ProfileViewState extends State<ProfileView> with AdaptivePage {
                 icon: CupertinoIcons.square_arrow_right_fill,
                 title: appLocalizations.logout,
                 isDestructive: true,
-                onTap: () {},
+                onTap: () => _confirmLogout(context),
               ),
               _buildSettingTile(
                 icon: CupertinoIcons.trash_fill,
@@ -548,5 +549,32 @@ class _ProfileViewState extends State<ProfileView> with AdaptivePage {
 
     if (currency == null) return;
     _controller.setSelectedCurrency(currency);
+  }
+
+  Future<void> _confirmLogout(BuildContext context) async {
+    final appLocalizations = AppLocalizations.of(context)!;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(appLocalizations.logout),
+        content: Text(appLocalizations.logoutConfirmMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(appLocalizations.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(
+              appLocalizations.logout,
+              style: const TextStyle(color: Colors.red),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await SessionManager.instance.logout();
+    }
   }
 }

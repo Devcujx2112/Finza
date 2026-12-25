@@ -10,10 +10,13 @@ import 'package:app/src/feature/onboarding_setup/widgets/setup_fields.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_labels.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_palette.dart';
 import 'package:app/src/feature/onboarding_setup/widgets/setup_typography.dart';
+import 'package:app/domain/entities/onboarding_setup/allocation_percent.dart';
+import 'package:app/src/core/util/design_unit.dart';
+import 'package:app/src/feature/onboarding_setup/widgets/allocation_list.dart';
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AllocationStep extends StatefulWidget {
   const AllocationStep({
@@ -89,7 +92,8 @@ class _AllocationStepState extends State<AllocationStep> {
           backgroundColor: palette.primaryText,
           content: Text(
             l10n.setupFixedRemoved(category.name),
-            style: GoogleFonts.poppins(
+            style: TextStyle(
+              fontFamily: 'Roboto',
               color: palette.pageBackground,
               fontSize: 13.sp,
               fontWeight: FontWeight.w500,
@@ -104,6 +108,18 @@ class _AllocationStepState extends State<AllocationStep> {
         ),
       );
   }
+
+  Widget _list() => Obx(() {
+    // Read here so the list follows every amount it is computed from.
+    widget.controller.customCategories.length;
+    widget.controller.manualAllocations.length;
+    return AllocationList(
+      controller: widget.controller,
+      palette: widget.palette,
+      onEdit: _editCustom,
+      onRemove: _removeCustom,
+    );
+  });
 
   Widget _customSection() => _CustomCategoriesSection(
     palette: widget.palette,
@@ -122,31 +138,43 @@ class _AllocationStepState extends State<AllocationStep> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        SetupStepHeader(
-          title: l10n.setupAllocationTitle,
-          description: l10n.setupAllocationDescription,
-          palette: palette,
-        ),
-        SizedBox(height: 28.h),
         Obx(
-          () => _BudgetLedger(
+          () => SetupStepHeader(
+            title:
+                controller.allocationMode.value == BudgetAllocationMode.manual
+                ? l10n.setupAllocationManualHeading(
+                    SetupCurrency.format(controller.remainingBudget),
+                  )
+                : l10n.setupAllocationTitle,
+            description:
+                controller.allocationMode.value == BudgetAllocationMode.manual
+                ? l10n.setupAllocationManualHint
+                : null,
             palette: palette,
-            income: controller.monthlyIncome.value,
-            saving: controller.monthlySavingGoal.value,
-            fixed: controller.totalFixedExpenses,
-            remaining: controller.remainingBudget,
           ),
         ),
-        SizedBox(height: 28.h),
+        SizedBox(height: 22.dp),
+        Obx(
+          () => controller.allocationMode.value == BudgetAllocationMode.manual
+              ? const SizedBox.shrink()
+              : Padding(
+                  padding: EdgeInsets.only(bottom: 14.dp),
+                  child: _BudgetLedger(
+                    palette: palette,
+                    income: controller.monthlyIncome.value,
+                    saving: controller.monthlySavingGoal.value,
+                    fixed: controller.totalFixedExpenses,
+                    remaining: controller.remainingBudget,
+                  ),
+                ),
+        ),
         Obx(() {
           if (controller.hasNothingToAllocate) {
             return Column(
               children: <Widget>[
                 _NothingToAllocate(palette: palette),
-                if (controller.customCategories.isNotEmpty) ...<Widget>[
-                  SizedBox(height: 24.h),
-                  _customSection(),
-                ],
+                SizedBox(height: 16.dp),
+                _list(),
               ],
             );
           }
@@ -156,7 +184,8 @@ class _AllocationStepState extends State<AllocationStep> {
             children: <Widget>[
               SetupSelectionTile(
                 palette: palette,
-                icon: Icons.auto_awesome_outlined,
+                compact: true,
+                icon: CupertinoIcons.sparkles,
                 title: l10n.setupAllocationAutoTitle,
                 description: l10n.setupAllocationAutoDescription,
                 isSelected: mode == BudgetAllocationMode.automatic,
@@ -167,7 +196,8 @@ class _AllocationStepState extends State<AllocationStep> {
               SizedBox(height: 12.h),
               SetupSelectionTile(
                 palette: palette,
-                icon: Icons.tune_rounded,
+                compact: true,
+                icon: CupertinoIcons.slider_horizontal_3,
                 title: l10n.setupAllocationManualTitle,
                 description: l10n.setupAllocationManualDescription,
                 isSelected: mode == BudgetAllocationMode.manual,
@@ -182,15 +212,12 @@ class _AllocationStepState extends State<AllocationStep> {
                 child: switch (mode) {
                   null => const SizedBox(width: double.infinity),
                   BudgetAllocationMode.automatic => Padding(
-                    padding: EdgeInsets.only(top: 20.h),
+                    padding: EdgeInsets.only(top: 2.dp),
                     child: Column(
                       children: <Widget>[
-                        _SuggestedSplit(
-                          palette: palette,
-                          allocations: controller.automaticAllocations,
-                        ),
-                        SizedBox(height: 24.h),
-                        _customSection(),
+                        _list(),
+                        SizedBox(height: 12.dp),
+                        _AddCustomTile(palette: palette, onTap: _addCustom),
                       ],
                     ),
                   ),
@@ -234,31 +261,34 @@ class _BudgetLedger extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Column(
-      children: <Widget>[
-        SetupLedgerRow(
-          palette: palette,
-          label: l10n.setupLedgerIncome,
-          value: SetupCurrency.format(income),
-        ),
-        SetupLedgerRow(
-          palette: palette,
-          label: l10n.setupLedgerSaving,
-          value: _signed(saving),
-        ),
-        SetupLedgerRow(
-          palette: palette,
-          label: l10n.setupLedgerFixed,
-          value: _signed(fixed),
-        ),
-        SetupHairline(palette: palette),
-        SetupLedgerRow(
-          palette: palette,
-          label: l10n.setupLedgerRemaining,
-          value: SetupCurrency.format(remaining < 0 ? 0 : remaining),
-          isTotal: true,
-        ),
-      ],
+    return SetupPanel(
+      palette: palette,
+      child: Column(
+        children: <Widget>[
+          SetupLedgerRow(
+            palette: palette,
+            label: l10n.setupLedgerIncome,
+            value: SetupCurrency.format(income),
+          ),
+          SetupLedgerRow(
+            palette: palette,
+            label: l10n.setupLedgerSaving,
+            value: _signed(saving),
+          ),
+          SetupLedgerRow(
+            palette: palette,
+            label: l10n.setupLedgerFixed,
+            value: _signed(fixed),
+          ),
+          SetupHairline(palette: palette),
+          SetupLedgerRow(
+            palette: palette,
+            label: l10n.setupLedgerRemaining,
+            value: SetupCurrency.format(remaining < 0 ? 0 : remaining),
+            isTotal: true,
+          ),
+        ],
+      ),
     );
   }
 }
@@ -298,45 +328,6 @@ class _NothingToAllocate extends StatelessWidget {
   }
 }
 
-class _SuggestedSplit extends StatelessWidget {
-  const _SuggestedSplit({required this.palette, required this.allocations});
-
-  final SetupPalette palette;
-  final Map<String, double> allocations;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return SetupPanel(
-      palette: palette,
-      child: Column(
-        children: <Widget>[
-          for (final category in SetupCategory.values)
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: 10.h),
-              child: Row(
-                children: <Widget>[
-                  CategoryEmoji(SetupLabels.categoryEmoji(category)),
-                  SizedBox(width: 12.w),
-                  Expanded(
-                    child: Text(
-                      SetupLabels.category(l10n, category),
-                      style: SetupText.ledgerValue(palette),
-                    ),
-                  ),
-                  Text(
-                    SetupCurrency.format(allocations[category.id] ?? 0),
-                    style: SetupText.ledgerValue(palette),
-                  ),
-                ],
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
 class _ManualSplit extends StatelessWidget {
   const _ManualSplit({
     required this.controller,
@@ -362,21 +353,34 @@ class _ManualSplit extends StatelessWidget {
               padding: EdgeInsets.zero,
               child: Row(
                 children: <Widget>[
-                  CategoryEmoji(SetupLabels.categoryEmoji(category)),
+                  Container(
+                    width: 40.dp,
+                    height: 40.dp,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: palette.accentSoft,
+                      borderRadius: BorderRadius.circular(12.dp),
+                    ),
+                    child: Icon(
+                      SetupLabels.categoryIcon(category),
+                      size: 20.dp,
+                      color: palette.accent,
+                    ),
+                  ),
                   SizedBox(width: 10.w),
                   Expanded(
                     flex: 4,
                     child: Text(
                       SetupLabels.category(l10n, category),
                       maxLines: 2,
-                      style: SetupText.optionTitle(
+                      style: SetupText.ledgerValue(
                         palette,
-                      ).copyWith(fontSize: 13.5.sp),
+                      ).copyWith(fontSize: 15.dp),
                     ),
                   ),
                   SizedBox(width: 10.w),
                   Expanded(
-                    flex: 5,
+                    flex: 6,
                     child: SetupAmountField(
                       controller: amountControllers[category]!,
                       palette: palette,
@@ -392,76 +396,23 @@ class _ManualSplit extends StatelessWidget {
         SizedBox(height: 12.h),
         customSection,
         SizedBox(height: 16.h),
-        Obx(
-          () => _AllocationTotals(
+        Obx(() {
+          final total = controller.remainingBudget;
+          final rest = controller.unallocatedAmount;
+          return SetupPanel(
             palette: palette,
-            allocated: controller.allocatedTotal,
-            unallocated: controller.unallocatedAmount,
-          ),
-        ),
+            padding: EdgeInsets.all(10.dp),
+            child: UnallocatedRow(
+              palette: palette,
+              amount: rest,
+              percent: allocationPercents(<double>[
+                controller.allocatedTotal,
+                rest < 0 ? 0 : rest,
+              ], total).last,
+            ),
+          );
+        }),
       ],
-    );
-  }
-}
-
-class _AllocationTotals extends StatelessWidget {
-  const _AllocationTotals({
-    required this.palette,
-    required this.allocated,
-    required this.unallocated,
-  });
-
-  final SetupPalette palette;
-  final double allocated;
-  final double unallocated;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final remainingColor = unallocated < 0
-        ? palette.errorText
-        : unallocated == 0
-        ? palette.accentStrong
-        : palette.primaryText;
-
-    return SetupPanel(
-      palette: palette,
-      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 14.h),
-      child: Column(
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  l10n.setupAllocatedLabel,
-                  style: SetupText.ledgerLabel(palette),
-                ),
-              ),
-              Text(
-                SetupCurrency.format(allocated),
-                style: SetupText.ledgerValue(palette),
-              ),
-            ],
-          ),
-          SizedBox(height: 8.h),
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  l10n.setupUnallocatedLabel,
-                  style: SetupText.ledgerLabel(palette),
-                ),
-              ),
-              Text(
-                SetupCurrency.format(unallocated),
-                style: SetupText.ledgerValue(
-                  palette,
-                ).copyWith(color: remainingColor, fontSize: 15.sp),
-              ),
-            ],
-          ),
-        ],
-      ),
     );
   }
 }
@@ -566,13 +517,13 @@ class _CustomCategoryRow extends StatelessWidget {
           ),
           _RowAction(
             palette: palette,
-            icon: Icons.edit_outlined,
+            icon: CupertinoIcons.pencil,
             label: l10n.edit,
             onTap: onEdit,
           ),
           _RowAction(
             palette: palette,
-            icon: Icons.delete_outline_rounded,
+            icon: CupertinoIcons.trash,
             label: l10n.delete,
             onTap: onRemove,
             color: palette.errorText,
@@ -638,7 +589,11 @@ class _AddCustomTile extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              Icon(Icons.add_rounded, size: 20.sp, color: palette.accentStrong),
+              Icon(
+                CupertinoIcons.add,
+                size: 20.sp,
+                color: palette.accentStrong,
+              ),
               SizedBox(width: 8.w),
               Text(
                 l10n.setupCustomCategoryAdd,

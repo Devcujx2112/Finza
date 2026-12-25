@@ -8,9 +8,10 @@ part of 'register_request.dart';
 
 Map<String, dynamic> _$RegisterRequestToJson(RegisterRequest instance) =>
     <String, dynamic>{
-      'email': instance.email,
-      'password': instance.password,
       'fullName': instance.fullName,
+      'email': instance.email,
       'phoneNumber': instance.phoneNumber,
       'dateOfBirth': instance.dateOfBirth,
+      'password': instance.password,
+      'otp': instance.otp,
     };

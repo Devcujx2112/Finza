@@ -33,12 +33,14 @@ class Constants {
   static const List<String> apiPublicPaths = [
     ApiPath.login,
     ApiPath.register,
+    ApiPath.registerSendOtp,
     ApiPath.refreshToken,
     ApiPath.loginSocialMedia,
     ApiPath.trialAccount,
     ApiPath.sendOtp,
     ApiPath.verifyOtp,
     ApiPath.changePassword,
+    ApiPath.sessionConfirm,
   ];
 
   static const String expenditureAnalysis = 'EXPENDITURE_ANALYSIS';

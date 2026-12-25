@@ -171,8 +171,6 @@ class SpendingPatternLabels {
     SpendingPatternIssue.allocationOverBudget => l10n.setupErrorAllocationOver(
       amount(draft.unallocatedAmount.abs()),
     ),
-    SpendingPatternIssue.allocationUnderBudget =>
-      l10n.setupErrorAllocationUnder(amount(draft.unallocatedAmount.abs())),
   };
 }
 

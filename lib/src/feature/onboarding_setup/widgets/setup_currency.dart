@@ -11,7 +11,7 @@ class SetupCurrency {
   static final NumberFormat _grouped = NumberFormat.decimalPattern('vi_VN');
 
   static String format(double amount) =>
-      '${_grouped.format(amount.round())}$symbol';
+      '${_grouped.format(amount.round())} $symbol';
 
   static String formatPlain(double amount) => _grouped.format(amount.round());
 
