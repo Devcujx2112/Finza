@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-class BottomNavigation extends StatefulWidget {
-  const BottomNavigation({super.key});
+class BottomNavigation {
+  const BottomNavigation._();
 
   static Future<T?> showPicker<T>({
     required BuildContext context,
@@ -206,16 +206,6 @@ class BottomNavigation extends StatefulWidget {
         );
       },
     );
-  }
-
-  @override
-  State<BottomNavigation> createState() => _BottomNavigationState();
-}
-
-class _BottomNavigationState extends State<BottomNavigation> {
-  @override
-  Widget build(BuildContext context) {
-    return const Placeholder();
   }
 }
 

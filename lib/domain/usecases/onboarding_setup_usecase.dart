@@ -54,8 +54,6 @@ class OnboardingSetupUsecase {
     );
   }
 
-  Future<OnboardingSetupConfig?> readSetup() => _repository.read();
-
   Future<bool> hasCompletedSetup() => _repository.hasCompleted();
 
   Future<void> resetSetup() => _repository.clear();

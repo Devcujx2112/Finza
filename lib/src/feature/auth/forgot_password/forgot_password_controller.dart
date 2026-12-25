@@ -34,9 +34,8 @@ class ForgotPasswordController {
         arguments: <String, dynamic>{'purpose': 'reset', 'email': address},
       );
     } on AppException catch (e) {
-      final data = e.data;
-      final wait = data is Map ? data['retryAfterSeconds'] : null;
-      if (wait is int && wait > 0) {
+      final wait = e.retryAfterSeconds;
+      if (wait != null) {
         AppNotice.warning(l10n.otpTooManyWait(wait));
       } else {
         AppNotice.exception(e);

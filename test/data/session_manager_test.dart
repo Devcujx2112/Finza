@@ -137,4 +137,12 @@ void main() {
     expect(loginVisits, 1);
     expect(sheets, isEmpty);
   });
+
+  test('logging out clears the session once and shows no sheet', () async {
+    await Future.wait([session.logout(), session.logout()]);
+
+    expect(storage.cleared, 1);
+    expect(loginVisits, 1);
+    expect(sheets, isEmpty);
+  });
 }

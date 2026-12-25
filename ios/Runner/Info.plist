@@ -54,6 +54,8 @@
 	<string>5bb6785818405f1941998a067d5528e1</string>
 	<key>FacebookDisplayName</key>
 	<string>Finza</string>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<false/>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>fbapi</string>

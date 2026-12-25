@@ -4,8 +4,7 @@ import 'package:get/get.dart';
 class ProfileBinding extends Bindings {
   @override
   void dependencies() {
-    if (!Get.isRegistered<ProfileController>()) {
-      Get.lazyPut<ProfileController>(() => ProfileController());
-    }
+    // No isRegistered check, see NavigationBinding.
+    Get.lazyPut<ProfileController>(() => ProfileController());
   }
 }
