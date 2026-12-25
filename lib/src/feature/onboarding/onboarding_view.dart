@@ -89,18 +89,18 @@ class _OnboardingViewState extends State<OnboardingView> with AdaptivePage {
     );
   }
 
-  Widget _buildPortraitContent(BuildContext context, bool isDark) {
+  List<_OnboardingPageData> _pages(BuildContext context, double imageSize) {
     final app = AppLocalizations.of(context);
 
-    final pages = [
+    return [
       _OnboardingPageData(
         title: app?.introduction ?? 'Welcome to Expense Manager Finza',
         description:
             app?.introductionSecond ??
             'One place to manage your time and finances',
         imageWidget: Assets.images.imgOnboard.image(
-          width: 240.w,
-          height: 240.h,
+          width: imageSize.w,
+          height: imageSize.h,
           fit: BoxFit.contain,
         ),
         tagline: app?.finzaAppTagline ?? 'FINZA APP',
@@ -112,13 +112,17 @@ class _OnboardingViewState extends State<OnboardingView> with AdaptivePage {
         description:
             app?.textSignature ?? 'Balance your time. Balance your life.',
         imageWidget: Assets.images.imgOnboard2.image(
-          width: 240.w,
-          height: 240.h,
+          width: imageSize.w,
+          height: imageSize.h,
           fit: BoxFit.contain,
         ),
         tagline: app?.smartManagementTagline ?? 'SMART MANAGEMENT',
       ),
     ];
+  }
+
+  Widget _buildPortraitContent(BuildContext context, bool isDark) {
+    final pages = _pages(context, 240);
 
     return Column(
       children: [
@@ -146,35 +150,7 @@ class _OnboardingViewState extends State<OnboardingView> with AdaptivePage {
   }
 
   Widget _buildLandscapeContent(BuildContext context, bool isDark) {
-    final app = AppLocalizations.of(context);
-
-    final pages = [
-      _OnboardingPageData(
-        title: app?.introduction ?? 'Welcome to Expense Manager Finza',
-        description:
-            app?.introductionSecond ??
-            'One place to manage your time and finances',
-        imageWidget: Assets.images.imgOnboard.image(
-          width: 180.w,
-          height: 180.h,
-          fit: BoxFit.contain,
-        ),
-        tagline: app?.finzaAppTagline ?? 'FINZA APP',
-      ),
-      _OnboardingPageData(
-        title:
-            app?.createAccountIntroduction ??
-            'Join Finza today and start managing your finances better.',
-        description:
-            app?.textSignature ?? 'Balance your time. Balance your life.',
-        imageWidget: Assets.images.imgOnboard2.image(
-          width: 180.w,
-          height: 180.h,
-          fit: BoxFit.contain,
-        ),
-        tagline: app?.smartManagementTagline ?? 'SMART MANAGEMENT',
-      ),
-    ];
+    final pages = _pages(context, 180);
 
     return Column(
       children: [

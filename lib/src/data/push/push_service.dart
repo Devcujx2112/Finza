@@ -40,6 +40,12 @@ Future<void> pushBackgroundHandler(RemoteMessage message) async {
   }
 }
 
+/// Strings in the language the user saved; there is no BuildContext here.
+Future<AppLocalizations> _savedL10n() async {
+  final language = await SecureTokenStorage.instance.getLanguage();
+  return lookupAppLocalizations(ui.Locale(language == 'vi' ? 'vi' : 'en'));
+}
+
 Future<FlutterLocalNotificationsPlugin> _initialiseNotifications(
   void Function()? onTap,
 ) async {
@@ -58,10 +64,7 @@ Future<FlutterLocalNotificationsPlugin> _initialiseNotifications(
   // The server's remote pushes (SESSION_REPLACED, and any future alert-type
   // one) name this channel directly, so it must exist before the first one
   // arrives rather than only once a local notification happens to create it.
-  final language = await SecureTokenStorage.instance.getLanguage();
-  final l10n = lookupAppLocalizations(
-    ui.Locale(language == 'vi' ? 'vi' : 'en'),
-  );
+  final l10n = await _savedL10n();
   await plugin
       .resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin
@@ -79,10 +82,7 @@ Future<FlutterLocalNotificationsPlugin> _initialiseNotifications(
 Future<void> _showTrialNotification(
   FlutterLocalNotificationsPlugin plugin,
 ) async {
-  final language = await SecureTokenStorage.instance.getLanguage();
-  final l10n = lookupAppLocalizations(
-    ui.Locale(language == 'vi' ? 'vi' : 'en'),
-  );
+  final l10n = await _savedL10n();
   await plugin.show(
     id: _trialNotificationId,
     title: l10n.trialPushTitle,

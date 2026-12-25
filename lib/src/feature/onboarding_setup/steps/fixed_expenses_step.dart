@@ -110,7 +110,11 @@ class FixedExpensesStep extends StatelessWidget {
           );
         }),
         SizedBox(height: 16.h),
-        _AddTile(palette: palette, onTap: () => _add(context)),
+        SetupAddTile(
+          palette: palette,
+          label: l10n.setupFixedAdd,
+          onTap: () => _add(context),
+        ),
       ],
     );
   }
@@ -228,13 +232,13 @@ class _FixedExpenseRow extends StatelessWidget {
               ],
             ),
           ),
-          _RowAction(
+          SetupRowAction(
             palette: palette,
             icon: CupertinoIcons.pencil,
             label: l10n.edit,
             onTap: onEdit,
           ),
-          _RowAction(
+          SetupRowAction(
             palette: palette,
             icon: CupertinoIcons.trash,
             label: l10n.delete,
@@ -242,38 +246,6 @@ class _FixedExpenseRow extends StatelessWidget {
             color: palette.errorText,
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _RowAction extends StatelessWidget {
-  const _RowAction({
-    required this.palette,
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.color,
-  });
-
-  final SetupPalette palette;
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: label,
-      child: SetupPressable(
-        onTap: onTap,
-        scale: 0.88,
-        child: Padding(
-          padding: EdgeInsets.all(10.w),
-          child: Icon(icon, size: 20.sp, color: color ?? palette.secondaryText),
-        ),
       ),
     );
   }
@@ -307,49 +279,6 @@ class _TotalRow extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _AddTile extends StatelessWidget {
-  const _AddTile({required this.palette, required this.onTap});
-
-  final SetupPalette palette;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Semantics(
-      button: true,
-      child: SetupPressable(
-        onTap: onTap,
-        child: Container(
-          width: double.infinity,
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(color: palette.accent, width: 1.2.w),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Icon(
-                CupertinoIcons.add,
-                size: 20.sp,
-                color: palette.accentStrong,
-              ),
-              SizedBox(width: 8.w),
-              Text(
-                l10n.setupFixedAdd,
-                style: SetupText.optionTitle(
-                  palette,
-                ).copyWith(color: palette.accentStrong),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

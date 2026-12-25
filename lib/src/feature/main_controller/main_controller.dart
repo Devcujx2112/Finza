@@ -29,7 +29,6 @@ class MainController extends GetxController {
   bool get isChatWithAIEnabled => _isChatWithAIEnabled.value;
 
   final RxBool _isLoggedIn = false.obs;
-  bool get isLoggedIn => _isLoggedIn.value;
   bool get shouldShowAiChatButton =>
       _isLoggedIn.value &&
       _isChatWithAIEnabled.value &&

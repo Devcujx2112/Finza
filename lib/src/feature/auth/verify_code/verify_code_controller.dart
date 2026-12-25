@@ -101,9 +101,8 @@ class VerifyCodeController {
       focus.requestFocus();
       AppNotice.success(l10n.resendOtpSuccess);
     } on AppException catch (e) {
-      final data = e.data;
-      final wait = data is Map ? data['retryAfterSeconds'] : null;
-      if (wait is int && wait > 0) {
+      final wait = e.retryAfterSeconds;
+      if (wait != null) {
         // The server says how long; the button counts that down.
         _resendAt = _clock().add(Duration(seconds: wait));
         tick();

@@ -164,24 +164,6 @@ class ScheduleController extends GetxController {
     ]);
   }
 
-  List<ScheduleItemModel> get selectedDateItems {
-    final sel = selectedDate.value;
-    return items.where((item) {
-      return item.date.year == sel.year &&
-          item.date.month == sel.month &&
-          item.date.day == sel.day;
-    }).toList()..sort((a, b) => a.startTime.compareTo(b.startTime));
-  }
-
-  bool hasEventsOnDate(DateTime day) {
-    return items.any(
-      (item) =>
-          item.date.year == day.year &&
-          item.date.month == day.month &&
-          item.date.day == day.day,
-    );
-  }
-
   List<ScheduleItemModel> scheduleItemsOn(DateTime day) {
     return items.where((item) => _sameDay(item.date, day)).toList()
       ..sort((a, b) => a.startTime.compareTo(b.startTime));
@@ -197,8 +179,6 @@ class ScheduleController extends GetxController {
       ...userEvents.where((event) => event.occursOn(day)),
     ];
   }
-
-  List<DayEventModel> get selectedDateEvents => dayEventsOn(selectedDate.value);
 
   /// Markers for every day of [month], keyed by day of month. Built once per
   /// render instead of scanning every list for each of the 42 cells.

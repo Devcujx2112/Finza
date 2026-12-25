@@ -53,8 +53,6 @@ class Pages {
       name: RouterName.newPassword,
       page: () => const NewPasswordView(),
     ),
-    // GetPage(name: RouterName.profile, page: () => ProfileView()),
-    // GetPage(name: RouterName.setting, page: () => SettingView()),
     GetPage(name: RouterName.onboarding, page: () => OnboardingView()),
     GetPage(
       name: RouterName.onboardingSetup,

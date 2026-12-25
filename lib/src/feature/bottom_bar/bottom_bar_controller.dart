@@ -10,14 +10,6 @@ class BottomBarController extends GetxController {
     MenubarItem(menuId: 3, location: RouterName.profile),
   ];
 
-  List<MenubarItem> menuAdmin = [
-    MenubarItem(menuId: 0, location: RouterName.home),
-    MenubarItem(menuId: 1, location: RouterName.schedule),
-    MenubarItem(menuId: 2, location: RouterName.budget),
-    MenubarItem(menuId: 3, location: RouterName.profile),
-    MenubarItem(menuId: 4, location: RouterName.admin),
-  ];
-
   RxInt previousIndex = 0.obs;
   RxInt currentIndex = 0.obs;
 

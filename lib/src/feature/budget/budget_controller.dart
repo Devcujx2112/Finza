@@ -60,12 +60,6 @@ class BudgetController extends GetxController {
     }
   }
 
-  bool get isViewingCurrentMonth {
-    final now = _clock();
-    return selectedMonth.value.year == now.year &&
-        selectedMonth.value.month == now.month;
-  }
-
   void _seedInitialData() {
     final now = DateTime(2026, 9, 7);
 
@@ -170,18 +164,6 @@ class BudgetController extends GetxController {
 
   double get budgetProgressPercentage {
     return double.parse((budgetProgressRatio * 100).toStringAsFixed(1));
-  }
-
-  double get maxDailyTotalInMonth {
-    final groups = groupedExpensesByDay;
-    if (groups.isEmpty) return 1.0;
-    double maxVal = 0.0;
-    for (final group in groups.values) {
-      if (group.totalAmount > maxVal) {
-        maxVal = group.totalAmount;
-      }
-    }
-    return maxVal > 0 ? maxVal : 1.0;
   }
 
   Map<String, DailyExpensesGroup> get groupedExpensesByDay {
@@ -313,14 +295,15 @@ class BudgetController extends GetxController {
 
   // --- Formatting Helpers ---
 
+  static final NumberFormat _currency = NumberFormat.currency(
+    locale: 'vi_VN',
+    symbol: '₫',
+    decimalDigits: 0,
+  );
+
   String formatCurrency(double amount) {
     if (amount == 0) return '0 ₫';
-    final formatter = NumberFormat.currency(
-      locale: 'vi_VN',
-      symbol: '₫',
-      decimalDigits: 0,
-    );
-    return formatter.format(amount).replaceAll('VND', '₫');
+    return _currency.format(amount).replaceAll('VND', '₫');
   }
 
   String formatMonthHeader(DateTime date) {

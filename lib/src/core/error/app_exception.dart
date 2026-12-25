@@ -17,6 +17,13 @@ class AppException implements Exception {
 
   bool get isRetryable => isNetwork || statusCode == ApiCode.otpTooMany;
 
+  /// Seconds to wait before asking for a new code, when the server says so.
+  int? get retryAfterSeconds {
+    final body = data;
+    final wait = body is Map ? body['retryAfterSeconds'] : null;
+    return wait is int && wait > 0 ? wait : null;
+  }
+
   @override
   String toString() => 'AppException($statusCode): $message';
 }

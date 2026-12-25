@@ -79,23 +79,9 @@ class SpendingPatternTokens {
   Color get danger =>
       isDark ? AppColors.profileDestructiveDark : AppColors.setupErrorText;
 
-  Color get dangerSoft => isDark
-      ? AppColors.profileDestructiveDarkBg
-      : AppColors.profileDestructiveLightBg;
-
   /// Budget still waiting to be split is guidance, not an error.
   Color get guidance =>
       isDark ? AppColors.notificationWarning : AppColors.planGuidanceText;
-
-  /// The "applies from next month" block. It has to stay the most visible
-  /// thing on the edit screen in both themes, so dark mode gets an outline.
-  Color get noticeSurface => isDark
-      ? AppColors.primarySecondaryColor.withValues(alpha: 0.12)
-      : AppColors.softGreenBg;
-
-  Color get noticeBorder => isDark
-      ? AppColors.primarySecondaryColor.withValues(alpha: 0.35)
-      : AppColors.primarySecondaryColor.withValues(alpha: 0.25);
 
   List<BoxShadow> get cardShadow => <BoxShadow>[
     BoxShadow(
